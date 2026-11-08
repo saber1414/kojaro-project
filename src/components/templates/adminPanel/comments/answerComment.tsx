@@ -1,11 +1,57 @@
-import React from 'react'
+"use client"
+import { fetchAllComments, replyToComment } from '@/features/comments/comments';
+import { useAppDispatch, useAppSelector } from '@/features/hooks';
+import React, { useState } from 'react'
+import toast from 'react-hot-toast';
 
 type AnswerCommentProps = {
-    _id?: string
+    _id: string
     onClose: () => void;
-}
+    author: {
+        _id: string,
+        fullname?: string,
+        username?: string,
+        image?: string,
+    };
+};
 
-const AnswerComment = ({ _id, onClose }: AnswerCommentProps) => {
+const getImageUrl = (image?: string): string => {
+    if (!image) return "/images/emptyProfile.png";
+
+    if (image.startsWith("http://") || image.startsWith("https://")) {
+        return image
+    };
+
+    return image.startsWith("/") ? image : `/${image}`
+};
+
+const AnswerComment = ({ _id, onClose, author }: AnswerCommentProps) => {
+    const dispatch = useAppDispatch();
+    const { isUpdating } = useAppSelector(state => state.comments);
+
+    const [content, setContent] = useState("");
+    const [isSpoiler, setIsSpoiler] = useState(false);
+    const [error, setError] = useState("");
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!content.trim()) {
+            setError("متن پاسخ الزامی می باشد")
+            return
+        };
+        try {
+            await dispatch(replyToComment({ _id, content, isSpoiler })).unwrap();
+            dispatch(fetchAllComments({}))
+            toast.success("پاسخ با موفقیت ثبت شد");
+            setContent("");
+            setIsSpoiler(false);
+            onClose()
+        } catch (err: any) {
+            toast.error(err)
+            return
+        }
+    };
+
     return (
         <div onClick={onClose} className='fixed bg-overview top-0 right-0 left-0 bottom-0 z-50'>
             <div onClick={(e) => e.stopPropagation()} className="2xl:w-[70%] xl:w-[40%] lg:w-[50%] md:w-[60%] sm:w-[70%] w-[95%] absolute top-[10%] right-0 left-0 mx-auto my-0 bg-white flex flex-col">
@@ -25,16 +71,27 @@ const AnswerComment = ({ _id, onClose }: AnswerCommentProps) => {
                 <div className="mt-5 mb-2 px-4">
                     <div className="mb-5">
                         <div className="flex items-center gap-x-1 relative">
-                            <img src="/images/profile21.png" alt="user image" className='w-8' />
+                            <img src={getImageUrl(author?.image)} alt="user image" className='w-8' />
                             <span className='block absolute w-2 h-2 rounded-full bottom-0 bg-green-500'></span>
-                            <small className='text-gray-400'>saber__dev</small>
+                            <small className='text-gray-400'>{author.fullname || author.username}</small>
                         </div>
                     </div>
-                    <form className=''>
+                    <form onSubmit={handleSubmit}>
                         <label className='text-[13px] pb-2 block'>متن پاسخ</label>
-                        <textarea placeholder='متن پاسخ' className='w-full h-50 bg-gray-50 pt-1 pr-2 placeholder:text-[13px] text-[14px]'></textarea>
+                        <textarea
+                            placeholder='متن پاسخ'
+                            name='content'
+                            value={content}
+                            onChange={(e) => setContent(e.target.value)}
+                            className='w-full h-50 bg-gray-50 pt-1 pr-2 placeholder:text-[13px] text-[14px]'></textarea>
+                        {error && <small className='text-red-500'>{error}</small>}
                         <div className="mt-5 flex items-center justify-end">
-                            <button type="submit" className='bg-blueMenu cursor-pointer text-white text-[14px] flex items-center justify-center rounded-sm w-35 h-10'>ارسال</button>
+                            <button
+                                type="submit"
+                                disabled={isUpdating}
+                                className='bg-blueMenu cursor-pointer text-white text-[14px] flex items-center justify-center rounded-sm w-35 h-10 disabled:cursor-no-drop disabled:opacity-50'>
+                                {isUpdating ? <div className='dots'></div> : "ارسال"}
+                            </button>
                         </div>
                     </form>
                 </div>

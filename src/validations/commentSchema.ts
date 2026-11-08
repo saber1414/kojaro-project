@@ -127,3 +127,13 @@ export const pinCommentSchema = yup.object().shape({
 export const markAsAnswerSchema = yup.object().shape({
     isAnswer: yup.boolean().required("وضعیت پاسخ الزامی است"),
 });
+
+export const replySchema = yup.object().shape({
+    content: yup
+        .string()
+        .trim()
+        .required("متن پاسخ الزامی است")
+        .min(1, "متن پاسخ نباید خالی باشد")
+        .max(2000, "متن پاسخ نباید بیشتر از ۲۰۰۰ کاراکتر باشد"),
+    isSpoiler: yup.boolean().optional().default(false),
+});

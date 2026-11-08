@@ -140,6 +140,19 @@ export const reactionToComment = createAsyncThunk("comments/reactionToComment", 
     }
 });
 
+export const replyToComment = createAsyncThunk("comments/replyToComment", async (
+    { _id, content, isSpoiler }: { _id: string, content: string, isSpoiler?: boolean },
+    { rejectWithValue }
+) => {
+    try {
+        const response = await axios.post(`/api/comments/${_id}/reply`, { content, isSpoiler }, { withCredentials: true });
+        return response.data
+    } catch (err: any) {
+        const axiosError = err as AxiosError<any>;
+        return rejectWithValue(axiosError.response?.data?.message)
+    }
+});
+
 const updateCommentInList = (list: Comment[], _id: string, updater: (comment: Comment) => Comment): Comment[] => {
     return list.map((comment) => {
         if (comment._id === _id) return updater(comment);
@@ -350,6 +363,45 @@ const commentsSlice = createSlice({
             .addCase(reactionToComment.rejected, (state, action) => {
                 state.isUpdating = false;
                 state.errors = action.payload as string
+            })
+            .addCase(replyToComment.pending, (state) => {
+                state.isUpdating = true,
+                    state.errors = null
+            })
+            .addCase(replyToComment.fulfilled, (state, action) => {
+                state.isUpdating = false;
+                state.successMessage = action.payload?.message;
+
+                const newReply = action.payload.data;
+                if (!newReply) return;
+
+                const parentId = typeof newReply.parentComment === "string" ? newReply.parentComment : newReply.parentComment?._id;
+
+                if (!parentId) return;
+
+                state.articleComments = updateCommentInList(
+                    state.articleComments,
+                    parentId,
+                    (comment) => ({
+                        ...comment,
+                        isAnswer: true,
+                        replies: [...(comment.replies || []), newReply],
+                    })
+                );
+
+                state.allComments = state.allComments.map((comment: any) =>
+                    comment._id === parentId
+                        ? {
+                            ...comment,
+                            isAnswer: true,
+                            replies: [...(comment.replies || []), newReply],
+                        }
+                        : comment
+                );
+            })
+            .addCase(replyToComment.rejected, (state, action) => {
+                state.isUpdating = false,
+                    state.errors = action.payload as string
             })
     },
 });

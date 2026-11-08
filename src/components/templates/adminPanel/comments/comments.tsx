@@ -52,16 +52,21 @@ const CommentsList = () => {
     const [commentId, setCommentId] = useState<string | null>(null);
     const [deleteModal, setDeleteModal] = useState<boolean>(false);
     const newCommentCount = useReactionItems(allComments, 7);
+    const [deleteType, setDeleteType] = useState<"comment" | "reply">("comment");
+    const [replyId, setReplyId] = useState<string | null>(null);
 
     useEffect(() => {
         dispatch(fetchAllComments({})).unwrap();
     }, [dispatch]);
 
     const comments = useMemo(() => {
+        const onlyRootComments = allComments.filter(
+            (comment) => !comment.parentComment
+        );
         const q = search.trim().toLowerCase();
-        if (!q) return allComments;
+        if (!q) return onlyRootComments;
 
-        return allComments.filter((comment) => {
+        return onlyRootComments.filter((comment) => {
             const authorName = (
                 comment.author?.fullname ||
                 comment.author?.username ||
@@ -154,18 +159,38 @@ const CommentsList = () => {
             toast.error(err || "خطا در تغییر وضعیت دیدگاه");
         }
     };
-
     const handelDeleteComfirm = async () => {
         try {
-            await dispatch(deleteComment(commentId!)).unwrap();
-            dispatch(fetchAllComments({}));
+            const idToDelete = deleteType === "reply" ? replyId : commentId;
+
+            if (!idToDelete) {
+                toast.error("شناسه یافت نشد");
+                return;
+            };
+
+            await dispatch(deleteComment(idToDelete)).unwrap();
+            await dispatch(fetchAllComments({})).unwrap();
+
             setDeleteModal(false);
             setCommentId(null);
-            toast.success("دیدگاه باموفقیت حذف شد")
+            setReplyId(null);
+            setDeleteType("comment");
+            setShowCommentBody(false);
+
+            toast.success(
+                deleteType === "reply"
+                    ? "پاسخ با موفقیت حذف شد"
+                    : "دیدگاه با موفقیت حذف شد"
+            );
         } catch (err: any) {
-            toast.error(err);
-            return
+            toast.error(err || "خطا در حذف");
         }
+    };
+
+    const handleDeleteReply = (replyId: string) => {
+        setReplyId(replyId);
+        setDeleteType("reply");
+        setDeleteModal(true);
     };
 
     return (
@@ -386,7 +411,11 @@ const CommentsList = () => {
                                         </button>
                                         <button
                                             type="button"
-                                            onClick={() => setShowAnswerComment(true)}
+                                            onClick={() => {
+                                                setShowAnswerComment(true);
+                                                setSelectedComment(comment);
+                                                setCommentId(comment._id)
+                                            }}
                                             className="cursor-pointer bg-sky-100 w-8 h-8 rounded-md flex items-center justify-center hover:bg-sky-200 transition-colors"
                                         >
                                             <svg
@@ -503,22 +532,31 @@ const CommentsList = () => {
                 <CommentBody
                     body={commentBody!}
                     author={selectedComment?.author}
+                    replies={selectedComment?.replies}
                     onClose={() => setShowCommentBody(false)}
+                    onDelete={handleDeleteReply}
                 />
             )}
             {showAnswerComment && (
-                <AnswerComment onClose={() => setShowAnswerComment(false)} />
+                <AnswerComment
+                    onClose={() => setShowAnswerComment(false)}
+                    author={selectedComment?.author}
+                    _id={commentId!}
+                />
             )}
-            {
-                deleteModal && (
-                    <DeleteModal
-                        closeBtn={() => setDeleteModal(false)}
-                        confirmBtn={handelDeleteComfirm}
-                        text="حذف"
-                        loading={isUpdating}
-                    />
-                )
-            }
+            {deleteModal && (
+                <DeleteModal
+                    closeBtn={() => {
+                        setDeleteModal(false);
+                        setCommentId(null);
+                        setReplyId(null);
+                        setDeleteType("comment");
+                    }}
+                    confirmBtn={handelDeleteComfirm}
+                    text={deleteType === "reply" ? "پاسخ" : "دیدگاه"}
+                    loading={isUpdating}
+                />
+            )}
         </>
     );
 };

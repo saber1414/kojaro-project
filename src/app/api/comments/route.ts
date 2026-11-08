@@ -59,6 +59,20 @@ export async function GET(req: NextRequest) {
                 .populate("article", "title slug")
                 .populate("approvedBy", "fullname username")
                 .populate("rejectedBy", "fullname username")
+                .populate({
+                    path: "replies",
+                    select: "content author isSpoiler isAnswer createdAt approvedBy approvedAt",
+                    populate: [
+                        {
+                            path: "author",
+                            select: "fullname username image role",
+                        },
+                        {
+                            path: "approvedBy",
+                            select: "fullname username image",
+                        },
+                    ],
+                })
                 .select("-__v")
                 .lean(),
 
