@@ -2,7 +2,6 @@ import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "./auth/authSlice";
 import userReducer from "./users/users";
 import articlesReducer from "./articles/articles";
-import listsReducer from "./lists/lists";
 import bannersReducer from "./banners/banners";
 import commentsReducer from "./comments/comments";
 import followsReducer from "./follows/follows";
@@ -13,14 +12,14 @@ import notificationReducer from "./notifications/notifications";
 import articleCategoriesReducer from "./articleCategories/articleCategories";
 import menuReducer from "./menus/menus";
 import ticketReducer from "./tickets/tickets";
-import advertisementReducer from "./advertisement/advertisement"
+import advertisementReducer from "./advertisement/advertisement";
+import showcasesReducer from "@/features/showcases/showcases";
 
 export const store = configureStore({
     reducer: {
         auth: authReducer,
         users: userReducer,
         articles: articlesReducer,
-        lists: listsReducer,
         banners: bannersReducer,
         comments: commentsReducer,
         follows: followsReducer,
@@ -31,7 +30,8 @@ export const store = configureStore({
         articleCategories: articleCategoriesReducer,
         menus: menuReducer,
         tickets: ticketReducer,
-        advertisement: advertisementReducer
+        advertisement: advertisementReducer,
+        showcases: showcasesReducer,
     },
     devTools: process.env.NODE_ENV !== "production"
 });

@@ -77,7 +77,7 @@ const CommentBody = ({ onClose, body, author, replies, onDelete }: CommentBodyPr
                                     className="p-3 bg-gray-50 rounded-lg"
                                 >
                                     {!isSameAuthor && (
-                                        <div className="flex items-center flex-row-reverse justify-start mb-5 gap-x-2 mb-2">
+                                        <div className="flex items-center flex-row-reverse justify-start mb-5 gap-x-2">
                                             <img
                                                 src={getImageUrl(
                                                     typeof reply.author === "object"
