@@ -69,7 +69,7 @@ const Aside = () => {
             ),
             subMenu: [
                 { name: "دسته بندی", href: "/adminPanel/articlesCategories" },
-                { name: "لیست", href: "/adminPanel/showcases" }
+                { name: "لیست", href: "/adminPanel/showcases" },
             ]
         },
         {

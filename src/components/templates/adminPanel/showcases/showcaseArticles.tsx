@@ -1,6 +1,9 @@
 "use client";
-
+import { useAppDispatch, useAppSelector } from "@/features/hooks";
+import { fetchShowcases, removeArticleFromShowcase } from "@/features/showcases/showcases";
 import Link from "next/link";
+import { useMemo, useState } from "react";
+import toast from "react-hot-toast";
 
 type ShowcaseArticleItem = {
     order?: number;
@@ -21,19 +24,47 @@ type ShowcaseArticlesProps = {
     onClose: () => void;
 };
 
-const ShowcaseArticles = ({ articles, onClose }: ShowcaseArticlesProps) => {
-    const items = (articles || [])
-        .map((item) => {
-            const article =
-                typeof item.article === "object" && item.article !== null
-                    ? item.article
-                    : null;
-            return article
-                ? { order: item.order ?? 0, article }
-                : null;
-        })
-        .filter(Boolean)
-        .sort((a, b) => (a!.order ?? 0) - (b!.order ?? 0));
+const ShowcaseArticles = ({ articles, onClose, _id }: ShowcaseArticlesProps) => {
+    const dispatch = useAppDispatch();
+    const { isUpdating } = useAppSelector(state => state.showcases);
+
+    const [list, setList] = useState<ShowcaseArticleItem[]>(articles || []);
+    const [deletingId, setDeletingId] = useState<string | null>(null);
+
+    const items = useMemo(() => {
+        return (list || [])
+            .map((item) => {
+                const article =
+                    typeof item.article === "object" && item.article !== null
+                        ? item.article
+                        : null;
+                return article ? { order: item.order ?? 0, article } : null;
+            })
+            .filter(Boolean)
+            .sort((a, b) => (a!.order ?? 0) - (b!.order ?? 0));
+    }, [list]);
+
+    const deleteArticleHandel = async (articleId: string) => {
+        try {
+            setDeletingId(articleId);
+            await dispatch(removeArticleFromShowcase({ showcaseId: _id, articleId })).unwrap();
+            await dispatch(fetchShowcases({}));
+            setList((prev) =>
+                prev.filter((item) => {
+                    const id =
+                        typeof item.article === "object"
+                            ? item.article?._id
+                            : item.article;
+                    return id !== articleId;
+                })
+            );
+            toast.success("مقاله از لیست حذف شد");
+            setDeletingId(null);
+        } catch (err: any) {
+            toast.error(err || "مقاله حذف نشد")
+            return;
+        }
+    };
 
     return (
         <div
@@ -80,6 +111,23 @@ const ShowcaseArticles = ({ articles, onClose }: ShowcaseArticlesProps) => {
                                 </Link>
                                 <span className="text-[12px] text-gray-400">
                                     {item!.article.status || "-"}
+                                    <button
+                                        type="button"
+                                        disabled={isUpdating || deletingId === item!.article._id}
+                                        onClick={() => deleteArticleHandel(item!.article._id)}
+                                        className="cursor-pointer mr-4">
+                                        <svg
+                                            xmlns='http://www.w3.org/2000/svg'
+                                            width='16'
+                                            height='16'
+                                            fill='currentColor'
+                                            className='bi bi-trash fill-red-500'
+                                            viewBox='0 0 16 16'
+                                        >
+                                            <path d='M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z'></path>
+                                            <path d='M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z'></path>
+                                        </svg>
+                                    </button>
                                 </span>
                             </li>
                         ))}
