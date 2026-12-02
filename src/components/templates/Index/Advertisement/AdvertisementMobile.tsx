@@ -1,10 +1,21 @@
 "use client"
+import { useAppSelector } from '@/features/hooks';
 import Link from 'next/link';
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import Loading from '../../Loading/Loading';
 
 const AdvertisementMobile = () => {
+  const { advertisement, isLoading } = useAppSelector(state => state.advertisement);
+
   const [close, setClose] = useState<boolean>(true);
   const [closeBtn, setCloseBtn] = useState<boolean>(true);
+
+  const advertisementList = useMemo(() => {
+    return advertisement.filter((ads) => ads.position === "custom")
+  }, [advertisement]);
+
+  const adTop = advertisementList[0] ?? null;
+  const adBottom = advertisementList[1] ?? null;
 
   const closeAdvertisementHandle = () => {
     setClose(false)
@@ -13,6 +24,7 @@ const AdvertisementMobile = () => {
   const closeAdvertisementBtnHandle = () => {
     setCloseBtn(false);
   };
+
 
   return (
     <>
@@ -25,21 +37,36 @@ const AdvertisementMobile = () => {
           <span className='block h-px w-full bg-gray-200'></span>
         </div>
         <div className="flex items-center gap-x-4 mt-2">
-          <Link href="#" className='w-full'>
-            <img src="/images/advertisement01.gif" className='w-[inherit] rounded-md' alt="Advertisement img" />
-          </Link>
+          {isLoading ? (
+            <Loading />
+          ) : adTop ? (
+            <Link
+              href={adTop.link ?? "#"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full"
+            >
+              <img src={adTop.image} className="w-[inherit] rounded-md" alt="Advertisement img" />
+            </Link>
+          ) : null}
         </div>
       </div>
       <div className={`fixed bottom-0 right-0 left-0 z-10 ${closeBtn ? "block" : "hidden"}`}>
         <button onClick={closeAdvertisementBtnHandle} type="button" className='cursor-pointer absolute w-6 h-6 bg-gray-500'>
           <span>x</span>
         </button>
-        <Link href="#" className='w-full'>
-            <img src="/images/advertisement02.jpg" className='w-[inherit] h-25 object-cover rounded-md' alt="Advertisement img" />
-          </Link>
+        {
+          isLoading ? (
+            <Loading />
+          ) : adBottom ? (
+            <Link href={adBottom.link ?? "#"} className='w-full'>
+              <img src={adBottom.image} className='w-[inherit] h-25 object-cover rounded-md' alt="Advertisement img" />
+            </Link>
+          ) : null
+        }
       </div>
     </>
   )
 }
 
-export default AdvertisementMobile
+export default AdvertisementMobile;

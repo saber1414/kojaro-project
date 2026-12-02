@@ -4,6 +4,10 @@ import { useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
 import "swiper/css"
+import HotArticles from '@/components/modules/SlideSections/HotArticles';
+import Theater from '@/components/modules/SlideSections/Theater';
+import TravelGuide from '@/components/modules/SlideSections/TravelGuide';
+import Excursion from '@/components/modules/SlideSections/Excursion';
 
 const LatestPosts = () => {
     const [tab, setTab] = useState("latest");
@@ -78,8 +82,8 @@ const LatestPosts = () => {
                         <SwiperSlide>
                             <button
                                 type='button'
-                                className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer ${tab === "travel guide" ? "bg-dark2 text-white" : "text-dark bg-white"}`}
-                                onClick={() => setTab("travel guide")}
+                                className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer ${tab === "travel-guide" ? "bg-dark2 text-white" : "text-dark bg-white"}`}
+                                onClick={() => setTab("travel-guide")}
                             >
                                 <span className='text-[14px] flex items-center justify-center'>راهنمای سفر ✈️</span>
                             </button>
@@ -106,6 +110,18 @@ const LatestPosts = () => {
             {
                 tab === "latest" && (
                     <Latest />
+                ) ||
+                tab === "hot" && (
+                    <HotArticles />
+                ) ||
+                tab === "theater" && (
+                    <Theater />
+                ) ||
+                tab === "travel-guide" && (
+                    <TravelGuide />
+                ) || 
+                tab === "excursion" && (
+                    <Excursion />
                 )
             }
         </>

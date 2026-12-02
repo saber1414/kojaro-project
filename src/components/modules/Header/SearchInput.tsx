@@ -1,14 +1,20 @@
-import React from 'react'
+import React, { FormEvent } from 'react'
 
 type SearchInputProps = {
     value: string;
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
     closeBtn: () => void;
+    onSubmit?: () => void;
 }
 
-const SearchInput = ({ value, onChange, closeBtn }: SearchInputProps) => {
+const SearchInput = ({ value, onChange, closeBtn, onSubmit }: SearchInputProps) => {
+    const handleSubmit = (e:React.FormEvent) => {
+        e.preventDefault();
+        onSubmit?.();
+    };
+
     return (
-        <div className='relative'>
+        <form onSubmit={handleSubmit} className='relative'>
             <div className='w-162.5 rounded-full h-9 border border-dark overflow-hidden px-1 flex items-center gap-x-2'>
                 {
                     value.length > 0 ? (
@@ -32,7 +38,7 @@ const SearchInput = ({ value, onChange, closeBtn }: SearchInputProps) => {
                     placeholder='جستجو در مقاصد، جاهای دیدنی، هتل‌ها و رستوران‌ها ...'
                     className='w-full h-[inherit] text-[14px] placeholder:text-[14px] pr-2' />
             </div>
-        </div>
+        </form>
     )
 }
 

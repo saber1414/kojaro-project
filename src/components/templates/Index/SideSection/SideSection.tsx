@@ -4,6 +4,7 @@ import Theater from './Theater'
 import NotableFigures from './NotableFigures'
 import LocalFood from './LocalFood'
 import LatestPosts from './LatestPosts'
+import AdvertisementBox from '../Advertisement/AdvertisementBox'
 
 const SideSection = () => {
     return (
@@ -17,10 +18,11 @@ const SideSection = () => {
                 </div>
                 <div className="lg:w-[50%] lg:basis-[50%] w-full basis-full">
                     <LatestPosts />
+                    <AdvertisementBox />
                 </div>
             </div>
         </div>
     )
-}
+};
 
 export default SideSection;

@@ -8,14 +8,25 @@ import Profile from './Profile';
 import { useAppDispatch, useAppSelector } from '@/features/hooks';
 import { getCurrentUser } from '@/features/auth/authSlice';
 import Loading from '@/components/templates/Loading/Loading';
+import { useSearch } from '@/hooks/useSearch';
+import { useRouter } from 'next/navigation';
 
 const Navbar = () => {
-    const [searchContents, setSearchContents] = useState<string>("");
-    const [showThemeMenu, setShowThemeMenu] = useState<boolean>(false);
+    const router = useRouter();
     const dispath = useAppDispatch();
     const { isLoading, user } = useAppSelector(state => state.auth);
 
+    const [searchContents, setSearchContents] = useState<string>("");
+    const [showThemeMenu, setShowThemeMenu] = useState<boolean>(false);
+
     const { theme, setDarkMode, setLightMode, setSystemMode } = useDarkMode();
+    const {
+        articles: searchArticles,
+        articleCategory: searchCategories,
+        total: searchTotal,
+        isLoading: searchLoading,
+        error: searchError,
+    } = useSearch(searchContents, 6);
 
     useEffect(() => {
         dispath(getCurrentUser())
@@ -24,6 +35,14 @@ const Navbar = () => {
     const inputChangeHandle = (e: React.ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
         setSearchContents(value)
+    };
+
+    const handleSearchSubmit = () => {
+        const q = searchContents.trim();
+        if (q.length < 2) return;
+
+        router.push(`/search?q=${encodeURIComponent(searchContents)}`);
+        setSearchContents("")
     };
 
     const handleThemeSelect = (callback: () => void) => {
@@ -54,6 +73,7 @@ const Navbar = () => {
                     value={searchContents}
                     onChange={inputChangeHandle}
                     closeBtn={() => setSearchContents("")}
+                    onSubmit={handleSearchSubmit}
                 />
                 <div className='flex items-center gap-x-6 pl-8 relative'>
                     <button onClick={() => setShowThemeMenu(!showThemeMenu)} type="button" className='cursor-pointer'>
@@ -118,109 +138,87 @@ const Navbar = () => {
                 {
                     searchContents.length > 0 && (
                         <div className="absolute w-full h-110 bg-white z-20 top-10 transition-all">
-                            {/* category */}
-                            <div className="w-[33%] mx-auto my-0 pt-5">
-                                <div className="flex">
-                                    <div className="flex gap-x-2 w-33.75">
-                                        <svg width="16" height="16" fill="var(--text)" viewBox="0 0 256 256"><path d="M246.15,133.18,146.83,33.86A19.85,19.85,0,0,0,132.69,28H40A12,12,0,0,0,28,40v92.69a19.85,19.85,0,0,0,5.86,14.14l99.32,99.32a20,20,0,0,0,28.28,0l84.69-84.69A20,20,0,0,0,246.15,133.18Zm-98.83,93.17L52,131V52h79l95.32,95.32ZM104,88A16,16,0,1,1,88,72,16,16,0,0,1,104,88Z"></path></svg>
-                                        <span className='text-[13.5px] font-IRANYekan-Bold'>دسته مطالب</span>
-                                    </div>
-                                    <ul>
-                                        <li className='mb-2'>
-                                            <Link href="/" className='text-[13px] font-IRANYekan-Light flex items-center gap-x-2'>
-                                                <span className='block w-1 h-1 bg-blueMenu rounded-full'></span>
-                                                <span className='pt-px'>دبی</span>
+                            {
+                                searchContents.length < 2 ? (
+                                    <p className="mt-5 text-[13px] text-gray-400 text-center">
+                                        حداقل ۲ حرف برای جست‌وجو وارد کنید
+                                    </p>
+                                ) : searchLoading ? (
+                                    <p className="mt-5 text-[13px] text-gray-400 text-center">
+                                        در حال جست‌وجو...
+                                    </p>
+                                ) : searchError ? (
+                                    <p className="mt-5 text-[13px] text-red-500 text-center">{searchError}</p>
+                                ) : searchTotal === 0 ? (
+                                    <p className="mt-5 text-[13px] text-gray-400 text-center">
+                                        نتیجه‌ای یافت نشد
+                                    </p>
+                                ) : (
+                                    <>
+                                        {/* category */}
+                                        {
+                                            searchCategories.length > 0 && (
+                                                <div className="w-[33%] mx-auto my-0 pt-5">
+                                                    <div className="flex">
+                                                        <div className="flex gap-x-2 w-33.75">
+                                                            <svg width="16" height="16" fill="var(--text)" viewBox="0 0 256 256"><path d="M246.15,133.18,146.83,33.86A19.85,19.85,0,0,0,132.69,28H40A12,12,0,0,0,28,40v92.69a19.85,19.85,0,0,0,5.86,14.14l99.32,99.32a20,20,0,0,0,28.28,0l84.69-84.69A20,20,0,0,0,246.15,133.18Zm-98.83,93.17L52,131V52h79l95.32,95.32ZM104,88A16,16,0,1,1,88,72,16,16,0,0,1,104,88Z"></path></svg>
+                                                            <span className='text-[13.5px] font-IRANYekan-Bold'>دسته مطالب</span>
+                                                        </div>
+                                                        <ul>
+                                                            {
+                                                                searchCategories.map((cat) => (
+                                                                    <li key={cat._id} className='mb-2'>
+                                                                        <Link href={`/category/${cat.slug}`} className='text-[13px] font-IRANYekan-Light flex items-center gap-x-2'>
+                                                                            <span className='block w-1 h-1 bg-blueMenu rounded-full'></span>
+                                                                            <span className='pt-px'>{cat.name}</span>
+                                                                        </Link>
+                                                                    </li>
+                                                                ))
+                                                            }
+                                                        </ul>
+                                                    </div>
+                                                    <span className='block h-px bg-gray-200'></span>
+                                                </div>
+                                            )
+                                        }
+                                        {/* contents */}
+                                        {
+                                            searchArticles.length > 0 && (
+                                                <div className="w-[33%] mx-auto my-0 pt-5">
+                                                    <div className="flex">
+                                                        <div className="flex gap-x-2 w-33.75">
+                                                            <svg width="16" height="16" fill="var(--text)" viewBox="0 0 256 256"><path d="M208,136H48a20,20,0,0,0-20,20v36a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V156A20,20,0,0,0,208,136Zm-4,52H52V160H204Zm4-144H48A20,20,0,0,0,28,64v36a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V64A20,20,0,0,0,208,44Zm-4,52H52V68H204Z"></path></svg>
+                                                            <span className='text-[13.5px] font-IRANYekan-Bold'>مطالب</span>
+                                                        </div>
+                                                        <ul>
+                                                            {
+                                                                searchArticles.map((article) => (
+                                                                    <li key={article._id} className='mb-2'>
+                                                                        <Link href={`/article/${article.slug}`} className='text-[13px] font-IRANYekan-Light flex items-center gap-x-2'>
+                                                                            <span className='block w-1 h-1 bg-blueMenu rounded-full'></span>
+                                                                            <span className='pt-px'>{article.title}</span>
+                                                                        </Link>
+                                                                    </li>
+                                                                ))
+                                                            }
+                                                        </ul>
+                                                    </div>
+                                                    <span className='block h-px bg-gray-200'></span>
+                                                </div>
+                                            )
+                                        }
+                                        {/* all contents */}
+                                        <div className="w-[33%] mx-auto my-0 pt-5">
+                                            <Link href={`/search?q=${encodeURIComponent(searchContents)}`} className='text-[13px] flex gap-x-2 w-50 items-center font-IRANYekan-Bold'>
+                                                <span className='text-[14px]'>
+                                                    مشاهده همه نتایج ({searchTotal})
+                                                </span>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="var(--grey-1)" viewBox="0 0 256 256" className="fill-blueMenu"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"></path></svg>
                                             </Link>
-                                        </li>
-                                        <li className='mb-2'>
-                                            <Link href="/" className='text-[13px] font-IRANYekan-Light flex items-center gap-x-2'>
-                                                <span className='block w-1 h-1 bg-blueMenu rounded-full'></span>
-                                                <span className='pt-px'>کیش</span>
-                                            </Link>
-                                        </li>
-                                        <li className='mb-2'>
-                                            <Link href="/" className='text-[13px] font-IRANYekan-Light flex items-center gap-x-2'>
-                                                <span className='block w-1 h-1 bg-blueMenu rounded-full'></span>
-                                                <span className='pt-px'>امارات</span>
-                                            </Link>
-                                        </li>
-                                    </ul>
-                                </div>
-                                <span className='block h-px bg-gray-200'></span>
-                            </div>
-                            {/* contents */}
-                            <div className="w-[33%] mx-auto my-0 pt-5">
-                                <div className="flex">
-                                    <div className="flex gap-x-2 w-33.75">
-                                        <svg width="16" height="16" fill="var(--text)" viewBox="0 0 256 256"><path d="M208,136H48a20,20,0,0,0-20,20v36a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V156A20,20,0,0,0,208,136Zm-4,52H52V160H204Zm4-144H48A20,20,0,0,0,28,64v36a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V64A20,20,0,0,0,208,44Zm-4,52H52V68H204Z"></path></svg>
-                                        <span className='text-[13.5px] font-IRANYekan-Bold'>مطالب</span>
-                                    </div>
-                                    <ul>
-                                        <li className='mb-2'>
-                                            <Link href="/" className='text-[13px] font-IRANYekan-Light flex items-center gap-x-2'>
-                                                <span className='block w-1 h-1 bg-blueMenu rounded-full'></span>
-                                                <span className='pt-px'>دبی چگونه دبی شد؟</span>
-                                            </Link>
-                                        </li>
-                                        <li className='mb-2'>
-                                            <Link href="/" className='text-[13px] font-IRANYekan-Light flex items-center gap-x-2'>
-                                                <span className='block w-1 h-1 bg-blueMenu rounded-full'></span>
-                                                <span className='pt-px'>قاب دبی (دبی فریم)</span>
-                                            </Link>
-                                        </li>
-                                        <li className='mb-2'>
-                                            <Link href="/" className='text-[13px] font-IRANYekan-Light flex items-center gap-x-2'>
-                                                <span className='block w-1 h-1 bg-blueMenu rounded-full'></span>
-                                                <span className='pt-px'>برقراری پرواز جدید دبی- لار- دبی</span>
-                                            </Link>
-                                        </li>
-                                        <li className='mb-2'>
-                                            <Link href="/" className='text-[13px] font-IRANYekan-Light flex items-center gap-x-2'>
-                                                <span className='block w-1 h-1 bg-blueMenu rounded-full'></span>
-                                                <span className='pt-px'></span>
-                                            </Link>
-                                        </li>
-                                        <li className='mb-2'>
-                                            <Link href="/" className='text-[13px] font-IRANYekan-Light flex items-center gap-x-2'>
-                                                <span className='block w-1 h-1 bg-blueMenu rounded-full'></span>
-                                                <span className='pt-px'>تفرجگاه ساحلی دبی (دبی مارینا)</span>
-                                            </Link>
-                                        </li>
-                                        <li className='mb-2'>
-                                            <Link href="/" className='text-[13px] font-IRANYekan-Light flex items-center gap-x-2'>
-                                                <span className='block w-1 h-1 bg-blueMenu rounded-full'></span>
-                                                <span className='pt-px'>کریسمس در دبی؛ در کریسمس دبی کجا بریم؟</span>
-                                            </Link>
-                                        </li>
-                                        <li className='mb-2'>
-                                            <Link href="/" className='text-[13px] font-IRANYekan-Light flex items-center gap-x-2'>
-                                                <span className='block w-1 h-1 bg-blueMenu rounded-full'></span>
-                                                <span className='pt-px'>بهترین رستوران های دبی</span>
-                                            </Link>
-                                        </li>
-                                        <li className='mb-2'>
-                                            <Link href="/" className='text-[13px] font-IRANYekan-Light flex items-center gap-x-2'>
-                                                <span className='block w-1 h-1 bg-blueMenu rounded-full'></span>
-                                                <span className='pt-px'>سوغات دبی چیست؟</span>
-                                            </Link>
-                                        </li>
-                                        <li className='mb-2'>
-                                            <Link href="/" className='text-[13px] font-IRANYekan-Light flex items-center gap-x-2'>
-                                                <span className='block w-1 h-1 bg-blueMenu rounded-full'></span>
-                                                <span className='pt-px'>دبی در یک نگاه</span>
-                                            </Link>
-                                        </li>
-                                    </ul>
-                                </div>
-                                <span className='block h-px bg-gray-200'></span>
-                            </div>
-                            {/* all contents */}
-                            <div className="w-[33%] mx-auto my-0 pt-5">
-                                <Link href="/" className='text-[13px] flex gap-x-2 w-33.75 items-center font-IRANYekan-Bold'>
-                                    <span>مشاهده تمامی نتایج</span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="var(--grey-1)" viewBox="0 0 256 256" className="fill-blueMenu"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"></path></svg>
-                                </Link>
-                            </div>
+                                        </div>
+                                    </>
+                                )
+                            }
                         </div>
                     )
                 }

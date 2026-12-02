@@ -12,7 +12,7 @@ export const bannerSchema = yup.object().shape({
         .trim()
         .min(3, "حداقل 3 کاراکتر")
         .max(200)
-        .matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+        // .matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
         .nullable()
         .required("لینک الزامی می باشد"),
     image: yup

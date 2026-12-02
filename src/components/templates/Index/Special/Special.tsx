@@ -4,6 +4,8 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
 import "swiper/css";
 import MosViewed from '@/components/modules/Special/MosViewed';
+import MostDiscussed from '@/components/modules/Special/MostDiscussed';
+import MostPopular from '@/components/modules/Special/MostPopular';
 
 const Special = () => {
   const [tab, setTab] = useState<string>("mosViewed");
@@ -65,7 +67,9 @@ const Special = () => {
       </div>
       {/* tab */}
       {
-        tab === "mosViewed" && <MosViewed />
+        tab === "mosViewed" && <MosViewed /> ||
+        tab === "mostDiscussed" && <MostDiscussed /> ||
+        tab === "mostPopular" && <MostPopular />
       }
     </div>
   )

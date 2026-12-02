@@ -1,13 +1,21 @@
 "use client"
+import { useAppSelector } from '@/features/hooks'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import Loading from '../../Loading/Loading'
 
 const Advertisement = () => {
+    const { advertisement, isLoading } = useAppSelector(state => state.advertisement);
+
     const [close, setClose] = useState<boolean>(true);
 
     const closeAdvertisementHandle = () => {
         setClose(false)
     };
+
+    const advertisementList = useMemo(() => {
+        return advertisement.filter((ads) => ads.position === "custom")
+    }, [advertisement]);
 
     return (
         <div className={`${close ? "block" : "hidden"} container w-full pt-8 pb-2 px-8`}>
@@ -18,14 +26,21 @@ const Advertisement = () => {
                 <span className='text-[13px] text-gray-500'>تبلیغات</span>
                 <span className='block h-px w-full bg-gray-200'></span>
             </div>
-            <div className="flex items-center gap-x-4 mt-2">
-                <Link href="#" className='w-full'>
-                    <img src="/images/advertisement01.gif" className='w-[inherit] rounded-md' alt="Advertisement img" />
-                </Link>
-                <Link href="#" className='w-full'>
-                    <img src="/images/advertisement02.jpg" className='w-[inherit] rounded-md' alt="Advertisement img" />
-                </Link>
-            </div>
+            {
+                isLoading ? (
+                    <Loading />
+                ) : (
+                    <div className="flex items-center gap-x-4 mt-2">
+                        {
+                            advertisementList.map((ads) => (
+                                <Link key={ads._id} target='_blank' rel="noopener noreferrer" href={ads.link!} className='w-full'>
+                                    <img src={ads.image} className='w-[inherit] rounded-md' alt={ads.title} />
+                                </Link>
+                            ))
+                        }
+                    </div>
+                )
+            }
         </div>
     )
 }
