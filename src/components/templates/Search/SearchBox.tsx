@@ -9,7 +9,6 @@ import { formatDate } from '@/types/formatDate';
 
 const PAGE_SIZE = 10;
 
-
 const SearchBox = () => {
     const dispath = useAppDispatch();
     const { articles, isLoading, pagination, errors } = useAppSelector(state => state.articles);
@@ -83,8 +82,6 @@ const SearchBox = () => {
         router.push(`/search?q=${encodeURIComponent(q)}`)
     };
 
-
-
     return (
         <div className='w-full pt-8 pb-2 xl:px-8 lg:px-4 px-2 container'>
             <div className="flex items-center justify-between">
@@ -135,7 +132,7 @@ const SearchBox = () => {
                                                         <img src={article.coverImage} alt={article.title} className='w-18.75 h-12 rounded-md' />
                                                     </Link>
                                                     <div>
-                                                        <Link href="#" className='text-[14px] font-IRANYekan-Bold'>{article.title}</Link>
+                                                        <Link href={`/article/${article.slug}`} className='text-[14px] font-IRANYekan-Bold'>{article.title}</Link>
                                                         <div className="flex items-center gap-x-4">
                                                             <div className="flex items-center mt-2">
                                                                 <span className='text-[13px] text-gray-400'>{formatDate(article.publishedAt || article.createdAt)}</span>

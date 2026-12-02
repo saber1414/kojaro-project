@@ -12,7 +12,6 @@ import SliderBannerMobile from "@/components/templates/Index/SiderBanner/SliderB
 import SideSection from "@/components/templates/Index/SideSection/SideSection";
 import Special from "@/components/templates/Index/Special/Special";
 
-
 export default function Home() {
   return (
     <>

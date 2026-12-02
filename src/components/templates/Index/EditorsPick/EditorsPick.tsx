@@ -6,7 +6,7 @@ import 'swiper/css';
 import { useAppDispatch, useAppSelector } from '@/features/hooks';
 import { useEffect, useMemo, useState } from 'react';
 import { fetchShowcases } from '@/features/showcases/showcases';
-import Loading from '../../Loading/Loading';
+import ArticleSkeleton from "@/components/modules/Skeleton/ArticleSkeleton"
 import Bookmark from '../../Article/Bookmark';
 
 const formatDate = (date?: string | null) => {
@@ -81,7 +81,11 @@ const EditorsPick = () => {
           >
             {
               isLoading ? (
-                <Loading />
+                Array.from({ length: 5 }).map((_, i) => (
+                  <SwiperSlide key={`skeleton-${i}`}>
+                    <ArticleSkeleton />
+                  </SwiperSlide>
+                ))
               ) : (
                 first?.articles.map((showcase) => (
                   <SwiperSlide key={showcase.article._id}>

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { fetchArticles } from '@/features/articles/articles';
 import Loading from '@/components/templates/Loading/Loading';
 import Bookmark from '@/components/templates/Article/Bookmark';
+import LatestPostsSkeleton from '../Skeleton/LatestPostsSkeleton';
 
 const Excursion = () => {
     const dispatch = useAppDispatch();
@@ -41,7 +42,7 @@ const Excursion = () => {
         <div className='mt-10'>
             {
                 isLoading ? (
-                    <Loading />
+                    <LatestPostsSkeleton />
                 ) : (
                     excursionList?.articles.map((article) => (
                         <div key={article._id} className="border-b border-gray-200 pb-4 pt-4 flex flex-col-reverse sm:flex-row gap-x-4 lg:justify-normal justify-between">

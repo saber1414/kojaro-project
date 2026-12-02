@@ -6,7 +6,8 @@ import 'swiper/css';
 import { useAppSelector } from '@/features/hooks';
 import { formatDate } from '@/types/formatDate';
 import { useMemo } from 'react';
-import Loading from '../../Loading/Loading';
+import ArticleSkeleton from "@/components/modules/Skeleton/ArticleSkeleton";
+import BoxSkeleton from '@/components/modules/Skeleton/BoxSkeleton';
 
 const NotableFigures = () => {
     const { isLoading, showcases } = useAppSelector(state => state.showcases);
@@ -63,7 +64,7 @@ const NotableFigures = () => {
                         >
                             {
                                 isLoading ? (
-                                    <Loading />
+                                    <BoxSkeleton />
                                 ) : (
                                     notableFigures?.articles.map((item) => (
                                         <SwiperSlide key={item._id}>

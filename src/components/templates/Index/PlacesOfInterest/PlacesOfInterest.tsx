@@ -5,7 +5,7 @@ import { Navigation } from 'swiper/modules';
 import 'swiper/css';
 import { useAppSelector } from '@/features/hooks';
 import { useMemo } from 'react';
-import Loading from '../../Loading/Loading';
+import ArticleSkeleton from "@/components/modules/Skeleton/ArticleSkeleton"
 
 const formatDate = (date?: string | null) => {
     if (!date) return "-";
@@ -76,7 +76,11 @@ const PlacesOfInterest = () => {
                     >
                         {
                             isLoading ? (
-                                <Loading />
+                                Array.from({ length: 5 }).map((_, i) => (
+                                    <SwiperSlide key={`skeleton-${i}`}>
+                                        <ArticleSkeleton />
+                                    </SwiperSlide>
+                                ))
                             ) : (
                                 popularShowcase?.articles.map((showcase) => (
                                     <SwiperSlide key={showcase.article._id}>

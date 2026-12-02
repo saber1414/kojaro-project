@@ -4,6 +4,7 @@ import { formatDate } from '@/types/formatDate';
 import { useAppSelector } from '@/features/hooks';
 import { useMemo } from 'react';
 import Loading from '../../Loading/Loading';
+import BoxSkeleton from '@/components/modules/Skeleton/BoxSkeleton';
 
 const LocalFood = () => {
     const { isLoading, showcases } = useAppSelector(state => state.showcases);
@@ -67,7 +68,7 @@ const LocalFood = () => {
                     <h4 className="font-IRANYekan-Bold">کافه رستوران و غذای محلی</h4>
                 </div>
                 <div className="mt-10 h-100 flex items-center justify-center">
-                    <Loading />
+                    <BoxSkeleton />
                 </div>
             </div>
         )

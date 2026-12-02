@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useMemo } from 'react';
 import Loading from '../../Loading/Loading';
 import { formatDate } from '@/types/formatDate';
+import BoxSkeleton from '@/components/modules/Skeleton/BoxSkeleton';
 
 const Theater = () => {
     const { isLoading, showcases } = useAppSelector(state => state.showcases);
@@ -71,7 +72,7 @@ const Theater = () => {
                     <h4 className="font-IRANYekan-Bold">تماشاخانه</h4>
                 </div>
                 <div className="mt-10 h-100 flex items-center justify-center">
-                    <Loading />
+                    <BoxSkeleton />
                 </div>
             </div>
         );
