@@ -18,7 +18,7 @@ const SideSection = () => {
                 </div>
                 <div className="lg:w-[50%] lg:basis-[50%] w-full basis-full">
                     <LatestPosts />
-                    <AdvertisementBox />
+                    <AdvertisementBox limit={4} />
                 </div>
             </div>
         </div>

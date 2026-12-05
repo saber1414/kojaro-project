@@ -3,11 +3,10 @@ import Footer from '@/components/modules/Footer/Footer'
 import MobileNavbar from '@/components/modules/Header/MobileNavbar'
 import Navbar from '@/components/modules/Header/Navbar'
 import CategoryList from '@/components/templates/Categories/CategoryList'
+import CategorySection from '@/components/templates/Categories/CategorySection'
 import HeadCategory from '@/components/templates/Categories/HeadCategory'
 import Advertisement from '@/components/templates/Index/Advertisement/Advertisement'
 import AdvertisementMobile from '@/components/templates/Index/Advertisement/AdvertisementMobile'
-import PlacesOfInterest from '@/components/templates/Index/PlacesOfInterest/PlacesOfInterest'
-import SideSection from '@/components/templates/Index/SideSection/SideSection'
 import Special from '@/components/templates/Index/Special/Special'
 
 const Category = () => {
@@ -26,7 +25,7 @@ const Category = () => {
             <div className="w-full pt-8 pb-2 xl:px-8 lg:px-4 px-2 container">
                 <CategoryList />
                 <Advertisement />
-                <SideSection />
+                <CategorySection />
                 <Special />
             </div>
             <div className="block lg:hidden">

@@ -12,12 +12,14 @@ export interface Article {
         image: string;
         fullname: string
     };
-    category?: {
-        _id: string;
-        name: string;
-        slug: string;
-        icon: string | null
-    };
+    categories?: [
+        {
+            _id: string;
+            name: string;
+            slug: string;
+            icon: string | null
+        }
+    ];
     tags?: string[];
     status?: "draft" | "published" | "archived";
     articleCategory?: {

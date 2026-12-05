@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import MobileNavbar from '@/components/modules/Header/MobileNavbar'
 import Navbar from '@/components/modules/Header/Navbar'
 import SearchBox from '@/components/templates/Search/SearchBox'
@@ -14,7 +15,9 @@ const Search = () => {
                 <MobileNavbar />
             </div>
             {/* search box */}
-            <SearchBox />
+            <Suspense >
+                <SearchBox />
+            </Suspense>
         </>
     )
 }

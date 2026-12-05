@@ -93,7 +93,7 @@ const Profile = ({ user }: GetMeProps) => {
                             {
                                 user.role === "admin" ? (
                                     <div className="mt-5">
-                                        <Link href="adminPanel" className='flex items-center gap-x-2 mb-4'>
+                                        <Link href="/adminPanel" className='flex items-center gap-x-2 mb-4'>
                                             <svg
                                                 xmlns='http://www.w3.org/2000/svg'
                                                 width='16'

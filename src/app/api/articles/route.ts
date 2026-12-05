@@ -239,6 +239,7 @@ export async function GET(req: NextRequest) {
 
         const search = searchParams.get("search")?.trim() || "";
         const category = searchParams.get("category")?.trim() || "";
+        const categorySlug = searchParams.get("categorySlug")?.trim() || "";
         const status = searchParams.get("status")?.trim() || "";
         const author = searchParams.get("author")?.trim() || "";
         const isFeatured = searchParams.get("isFeatured");
@@ -256,7 +257,49 @@ export async function GET(req: NextRequest) {
             andConditions.push({
                 $or: [{ status: "published" }, { author: user._id }],
             });
-        }
+        };
+
+        if (categorySlug) {
+            const cat = await Category.findOne({ slug: categorySlug }).select("_id").lean();
+
+            if (!cat) {
+                return NextResponse.json({
+                    success: true,
+                    data: {
+                        articles: [],
+                        pagination: {
+                            total: 0, page, limit, totalPages: 1,
+                            hasNextPage: false, hasPrevPage: false,
+                        },
+                    },
+                }, { status: 200 });
+            };
+
+            const collectDescendants = async (parentId: any): Promise<any[]> => {
+                const children = await Category.find({ parentId }).select("_id").lean();
+                const ids: any[] = [];
+                for (const child of children) {
+                    ids.push(child._id);
+                    const grand = await collectDescendants(child._id);
+                    ids.push(...grand);
+                }
+                return ids;
+            };
+
+            const descendants = await collectDescendants(cat._id);
+            const ids = [cat._id, ...descendants];
+
+            andConditions.push({
+                $or: [
+                    { category: { $in: ids } },
+                    { categories: { $in: ids } },
+                ],
+            });
+        } else if (category && Types.ObjectId.isValid(category)) {
+            andConditions.push({
+                $or: [{ category }, { categories: category }],
+            });
+        };
 
         if (search) {
             andConditions.push({
@@ -266,17 +309,11 @@ export async function GET(req: NextRequest) {
                     { excerpt: { $regex: search, $options: "i" } },
                 ],
             });
-        }
-
-        if (category && Types.ObjectId.isValid(category)) {
-            andConditions.push({
-                $or: [{ category }, { categories: category }],
-            });
-        }
+        };
 
         if (author && Types.ObjectId.isValid(author)) {
             andConditions.push({ author });
-        }
+        };
 
         if (isFeatured === "true") andConditions.push({ isFeatured: true });
         if (isFeatured === "false") andConditions.push({ isFeatured: false });
@@ -301,33 +338,25 @@ export async function GET(req: NextRequest) {
                 .lean(),
         ]);
 
-        return NextResponse.json(
-            {
-                success: true,
-                data: {
-                    articles,
-                    pagination: {
-                        total,
-                        page,
-                        limit,
-                        totalPages: Math.ceil(total / limit) || 1,
-                        hasNextPage: page * limit < total,
-                        hasPrevPage: page > 1,
-                    },
+        return NextResponse.json({
+            success: true,
+            data: {
+                articles,
+                pagination: {
+                    total, page, limit,
+                    totalPages: Math.ceil(total / limit) || 1,
+                    hasNextPage: page * limit < total,
+                    hasPrevPage: page > 1,
                 },
             },
-            { status: 200 }
-        );
+        }, { status: 200 });
     } catch (err: any) {
         console.error("GET articles error:", err);
-        return NextResponse.json(
-            {
-                success: false,
-                message: "خطا در دریافت مقالات",
-                error: err?.message,
-            },
-            { status: 500 }
-        );
+        return NextResponse.json({
+            success: false,
+            message: "خطا در دریافت مقالات",
+            error: err?.message,
+        }, { status: 500 });
     }
 };
 

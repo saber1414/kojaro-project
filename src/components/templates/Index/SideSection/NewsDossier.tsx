@@ -2,7 +2,6 @@
 import { useAppSelector } from '@/features/hooks';
 import Link from 'next/link'
 import { useMemo } from 'react';
-import Loading from '../../Loading/Loading';
 import { formatDate } from '@/types/formatDate';
 import BoxSkeleton from '@/components/modules/Skeleton/BoxSkeleton';
 

@@ -1,9 +1,10 @@
 import ConnectedDB from "@/lib/db";
-import { Follow, User, ArticleCategory } from "@/models/Index";
+import { Follow, User, Category } from "@/models/Index";
 import { authenticate } from "@/middlewares/auth";
 import { followSchema } from "@/validations/followSchema";
 import { NextRequest, NextResponse } from "next/server";
-import { Types } from "mongoose";
+import * as yup from "yup";
+import { FollowTargetType } from "@/utils/follow";
 
 export async function POST(req: NextRequest) {
     try {
@@ -11,81 +12,86 @@ export async function POST(req: NextRequest) {
 
         const user = await authenticate(req);
         if (!user) {
-            return NextResponse.json({
-                success: false,
-                message: "لطفا وارد حساب کاربری خود شوید"
-            }, { status: 401 })
-        };
+            return NextResponse.json(
+                { success: false, message: "لطفا وارد حساب کاربری خود شوید" },
+                { status: 401 }
+            );
+        }
 
         const body = await req.json();
-        const { targetId, targetType } = body;
 
-        await followSchema.validate(body, { abortEarly: false });
-
-        if (!Types.ObjectId.isValid(targetId)) {
-            return NextResponse.json({
-                success: false,
-                message: "شناسه معتبر نیست"
-            }, { status: 400 })
-        };
-
-        if (targetType === "author" && targetId === user._id.toString()) {
-            return NextResponse.json({
-                success: false,
-                message: "نمی توانید خودتان را دنبال کنید"
-            }, { status: 400 })
-        };
-
-        if (targetType === "author") {
-            const auhtor = await User.findById(targetId).select("_id");
-            if (!auhtor) {
-                return NextResponse.json({
-                    success: false,
-                    message: "نویسنده یافت نشد"
-                }, { status: 404 })
+        let data: { targetType: FollowTargetType; targetId: string };
+        try {
+            data = await followSchema.validate(body, { abortEarly: false, stripUnknown: true });
+        } catch (err) {
+            if (err instanceof yup.ValidationError) {
+                return NextResponse.json(
+                    {
+                        success: false,
+                        message: "داده‌های ورودی نامعتبر است",
+                        errors: err.errors
+                    },
+                    { status: 400 }
+                );
             }
-        } else {
-            const category = await ArticleCategory.findById(targetId).select("_id");
-            if (!category) {
-                return NextResponse.json({
+            throw err;
+        }
+
+        const { targetType, targetId } = data;
+
+        if (targetType === "User" && targetId === user._id.toString()) {
+            return NextResponse.json(
+                { success: false, message: "نمی توانید خودتان را دنبال کنید" },
+                { status: 400 }
+            );
+        };
+
+        const targetExists = targetType === "User"
+            ? await User.exists({ _id: targetId })
+            : await Category.exists({ _id: targetId });
+
+        if (!targetExists) {
+            return NextResponse.json(
+                {
                     success: false,
-                    message: "دسته بندی یافت نشد"
-                }, { status: 404 })
+                    message: targetType === "User" ? "نویسنده یافت نشد" : "دسته بندی یافت نشد",
+                },
+                { status: 404 }
+            );
+        };
+
+        try {
+            const follow = await Follow.create({
+                user: user._id,
+                targetType,
+                targetId,
+            });
+
+            return NextResponse.json(
+                {
+                    success: true,
+                    message: targetType === "User" ? "نویسنده دنبال شد" : "دسته بندی دنبال شد",
+                    data: follow,
+                },
+                { status: 201 }
+            );
+        } catch (err: unknown) {
+            if (typeof err === "object" && err && (err as any).code === 11000) {
+                return NextResponse.json(
+                    { success: false, message: "قبلا این مورد را دنبال کرده اید" },
+                    { status: 409 }
+                );
             }
-        };
-
-        const existing = await Follow.findOne({
-            user: user._id,
-            targetType,
-            targetId
-        });
-        if (existing) {
-            return NextResponse.json({
-                success: false,
-                message: "قبلا این مورد را دنبال کرده اید"
-            }, { status: 409 })
-        };
-
-        const follow = await Follow.create({
-            user: user._id,
-            targetType,
-            targetId
-        });
-
-        return NextResponse.json({
-            success: true,
-            message: targetType === "author" ? "نویسنده دنبال شد" : "دسته بندی دنبال شد",
-            data: follow
-        }, { status: 201 })
-
-    } catch (err: any) {
-        console.log("Error Follow =>", err);
-        return NextResponse.json({
-            success: false,
-            message: "خطا در دنبال کردن"
-        }, { status: 500 })
+            throw err;
+        }
+    } catch (err: unknown) {
+        console.error("Error Follow =>", err);
+        return NextResponse.json(
+            { success: false, message: "خطا در دنبال کردن" },
+            { status: 500 }
+        );
     }
-};
+}
 
 export async function DELETE(req: NextRequest) {
     try {
@@ -101,7 +107,7 @@ export async function DELETE(req: NextRequest) {
 
         const body = await req.json();
         await followSchema.validate(body, { abortEarly: false });
-        
+
         const { targetId, targetType } = body;
 
 
@@ -114,7 +120,7 @@ export async function DELETE(req: NextRequest) {
         if (!unfollow) {
             return NextResponse.json({
                 success: false,
-                message: "این مورد را نبال نکرده اید"
+                message: "این مورد را دنبال نکرده اید"
             }, { status: 404 })
         };
 
