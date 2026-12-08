@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { formatDate } from '@/types/formatDate';
 import { useEffect, useMemo, useState } from 'react';
 import { fetchArticles } from '@/features/articles/articles';
-import Loading from '@/components/templates/Loading/Loading';
 import Bookmark from '@/components/templates/Article/Bookmark';
 import LatestPostsSkeleton from '../Skeleton/LatestPostsSkeleton';
 
@@ -15,7 +14,11 @@ const Theater = () => {
     const [isBookmark, setIsBookmark] = useState<boolean>(false);
 
     useEffect(() => {
-        dispatch(fetchArticles({}))
+        dispatch(fetchArticles({
+            page: 1,
+            limit: 10,
+            categorySlug: "theater"
+        }))
     }, [dispatch]);
 
     const theaterList = useMemo(() => {
@@ -42,7 +45,7 @@ const Theater = () => {
         <div className='mt-10'>
             {
                 isLoading ? (
-                   <LatestPostsSkeleton />
+                    <LatestPostsSkeleton />
                 ) : (
                     theaterList?.articles.map((article) => (
                         <div key={article._id} className="border-b border-gray-200 pb-4 pt-4 flex flex-col-reverse sm:flex-row gap-x-4 lg:justify-normal justify-between">
@@ -78,7 +81,7 @@ const Theater = () => {
                 )
             }
             <div className="mt-5">
-                <Link href="#" className='flex items-center gap-x-2'>
+                <Link href="/archive?category=theater" className='flex items-center gap-x-2'>
                     <span className='text-[13px] font-IRANYekan-Bold'>مشاهده مطالب بیشتر</span>
                     <svg width="12" height="12" viewBox="0 0 256 256" className="fill-blueMenu"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"></path></svg>
                 </Link>

@@ -239,11 +239,17 @@ export async function GET(req: NextRequest) {
 
         const search = searchParams.get("search")?.trim() || "";
         const category = searchParams.get("category")?.trim() || "";
-        const categorySlug = searchParams.get("categorySlug")?.trim() || "";
         const status = searchParams.get("status")?.trim() || "";
         const author = searchParams.get("author")?.trim() || "";
         const isFeatured = searchParams.get("isFeatured");
         const sort = searchParams.get("sort") || "newest";
+        const time = searchParams.get("time")?.trim() || "";
+        const reading = searchParams.get("reading")?.trim() || "";
+
+        const categorySlugRaw = searchParams.get("categorySlug")?.trim() || "";
+        const categorySlugs = categorySlugRaw
+            ? categorySlugRaw.split(",").map((s) => s.trim()).filter(Boolean)
+            : [];
 
         const user = await authenticate(req).catch(() => null);
 
@@ -259,10 +265,27 @@ export async function GET(req: NextRequest) {
             });
         };
 
-        if (categorySlug) {
-            const cat = await Category.findOne({ slug: categorySlug }).select("_id").lean();
+        if (time && ["last24Hours", "lastWeek", "lastMonth"].includes(time)) {
+            const now = new Date();
+            let from: Date | null = null;
+            if (time === "last24Hours") from = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+            if (time === "lastWeek") from = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+            if (time === "lastMonth") from = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+            if (from) andConditions.push({ publishedAt: { $gte: from } });
+        };
 
-            if (!cat) {
+        if (reading && ["under5", "5to30", "over30"].includes(reading)) {
+            if (reading === "under5") andConditions.push({ readingTime: { $lt: 5 } });
+            if (reading === "5to30") andConditions.push({ readingTime: { $gte: 5, $lte: 30 } });
+            if (reading === "over30") andConditions.push({ readingTime: { $gt: 30 } });
+        };
+
+        if (categorySlugs.length > 0) {
+            const cats = await Category.find({ slug: { $in: categorySlugs } })
+                .select("_id")
+                .lean();
+
+            if (cats.length === 0) {
                 return NextResponse.json({
                     success: true,
                     data: {
@@ -286,13 +309,17 @@ export async function GET(req: NextRequest) {
                 return ids;
             };
 
-            const descendants = await collectDescendants(cat._id);
-            const ids = [cat._id, ...descendants];
+            const allIds: any[] = [];
+            for (const cat of cats) {
+                allIds.push(cat._id);
+                const descendants = await collectDescendants(cat._id);
+                allIds.push(...descendants);
+            };
 
             andConditions.push({
                 $or: [
-                    { category: { $in: ids } },
-                    { categories: { $in: ids } },
+                    { category: { $in: allIds } },
+                    { categories: { $in: allIds } },
                 ],
             });
         } else if (category && Types.ObjectId.isValid(category)) {

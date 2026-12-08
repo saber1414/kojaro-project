@@ -91,8 +91,8 @@ const LatestPosts = () => {
                         <SwiperSlide>
                             <button
                                 type='button'
-                                className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer ${tab === "excursion" ? "bg-dark2 text-white" : "text-dark bg-white"}`}
-                                onClick={() => setTab("excursion")}
+                                className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer ${tab === "tourism-magazine" ? "bg-dark2 text-white" : "text-dark bg-white"}`}
+                                onClick={() => setTab("tourism-magazine")}
                             >
                                 <span className='text-[14px] flex items-center justify-center'>گردش ⛺️</span>
                             </button>
@@ -120,7 +120,7 @@ const LatestPosts = () => {
                 tab === "travel-guide" && (
                     <TravelGuide />
                 ) || 
-                tab === "excursion" && (
+                tab === "tourism-magazine" && (
                     <Excursion />
                 )
             }

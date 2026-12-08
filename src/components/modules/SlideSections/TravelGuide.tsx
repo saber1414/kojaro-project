@@ -15,7 +15,11 @@ const TravelGuide = () => {
     const [isBookmark, setIsBookmark] = useState<boolean>(false);
 
     useEffect(() => {
-        dispatch(fetchArticles({}))
+        dispatch(fetchArticles({
+            page: 1,
+            limit: 10,
+            categorySlug: "travel-guide"
+        }))
     }, [dispatch]);
 
     const travelGuideList = useMemo(() => {
@@ -78,7 +82,7 @@ const TravelGuide = () => {
                 )
             }
             <div className="mt-5">
-                <Link href="#" className='flex items-center gap-x-2'>
+                <Link href="/archive?category=travel-guide" className='flex items-center gap-x-2'>
                     <span className='text-[13px] font-IRANYekan-Bold'>مشاهده مطالب بیشتر</span>
                     <svg width="12" height="12" viewBox="0 0 256 256" className="fill-blueMenu"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"></path></svg>
                 </Link>

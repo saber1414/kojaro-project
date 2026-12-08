@@ -21,7 +21,18 @@ const initialState: ArticleState = {
 };
 
 export const fetchArticles = createAsyncThunk("articles/fetchArticles", async (
-    params: { page?: number; categorySlug?: string, limit?: number; search?: string; category?: string; isValid?: string, author?: string },
+    params: {
+        page?: number;
+        categorySlug?: string,
+        limit?: number;
+        search?: string;
+        category?: string;
+        isValid?: string,
+        author?: string,
+        sort?: string,
+        time?: string,
+        reading?: string
+    },
     { rejectWithValue }
 ) => {
     try {
@@ -32,7 +43,10 @@ export const fetchArticles = createAsyncThunk("articles/fetchArticles", async (
         if (params.category) query.append("category", params.category);
         if (params.isValid) query.append("isValid", params.isValid);
         if (params.author) query.append("author", params.author);
-        if(params.categorySlug) query.append("categorySlug", params.categorySlug);
+        if (params.categorySlug) query.append("categorySlug", params.categorySlug);
+        if (params.sort) query.append("sort", params.sort);
+        if (params.time) query.append("time", params.time);
+        if (params.reading) query.append("reading", params.reading);
 
         const response = await axios.get(`/api/articles?${query.toString()}`);
         return response.data;
