@@ -27,9 +27,11 @@ const initialState: CommentState = {
     successMessage: null
 };
 
-export const fetchArticleComments = createAsyncThunk("comments/fetchArticleComments", async ({ articleId, page = 1, limit = 20 }: { articleId: string, page?: number, limit?: number }, { rejectWithValue }) => {
+export const fetchArticleComments = createAsyncThunk("comments/fetchArticleComments", async (
+    { param, page = 1, limit = 20 }: { param: string, page?: number, limit?: number }, { rejectWithValue }
+) => {
     try {
-        const response = await axios.get(`/api/comments/${articleId}/comments?=${page}&limit=${limit}`);
+        const response = await axios.get(`/api/comments/${param}/comments?page=${page}&limit=${limit}`);
         return response.data;
     } catch (err: any) {
         const axiosError = err as AxiosError<any>;
@@ -207,6 +209,7 @@ const commentsSlice = createSlice({
                 state.isLoading = false;
                 state.articleComments = action.payload.data?.comments || [];
                 state.allPagination = action.payload.data?.pagination || null;
+                state.articlePagination = action.payload.data?.pagination || null;
             })
             .addCase(fetchArticleComments.rejected, (state, action) => {
                 state.isLoading = false;
@@ -318,19 +321,25 @@ const commentsSlice = createSlice({
                 const updated = action.payload.data;
                 if (!updated) return;
 
-                state.allComments = state.allComments.map((comment) => comment._id === updated._id ? { ...comment, ...updated } : comment);
+                state.allComments = state.allComments.map((comment) =>
+                    comment._id === updated._id ? { ...comment, ...updated } : comment
+                );
 
                 if (updated.status === "approved") {
-                    state.articleComments = updateCommentInList(
-                        state.articleComments,
-                        updated._id,
-                        (comment) => ({ ...comment, ...updated._id })
-                    )
+                    const exists = state.articleComments.some((c) => c._id === updated._id);
+                    if (exists) {
+                        state.articleComments = updateCommentInList(
+                            state.articleComments,
+                            updated._id,
+                            (comment) => ({ ...comment, ...updated }) 
+                        );
+                    } else {
+                        if (!updated.parentComment) {
+                            state.articleComments.unshift(updated);
+                        }
+                    }
                 } else {
-                    state.articleComments = removeCommentFromList(
-                        state.articleComments,
-                        updated._id
-                    )
+                    state.articleComments = removeCommentFromList(state.articleComments, updated._id);
                 }
             })
             .addCase(moderateComment.rejected, (state, action) => {
@@ -343,22 +352,18 @@ const commentsSlice = createSlice({
             })
             .addCase(reactionToComment.fulfilled, (state, action) => {
                 state.isUpdating = false;
-
-                const id = action.payload.data;
-                const { reactionCounts, reactions } = action.payload.data || {};
+                const id = action.meta.arg._id;
+                const data = action.payload.data || {};
+                const { reactionCounts, reactions } = data;
 
                 const updater = (comment: Comment) => ({
                     ...comment,
                     reactionCounts: reactionCounts || comment.reactionCounts,
-                    reactions: reactions || comment.reactions
+                    reactions: reactions || comment.reactions,
                 });
 
-                state.articleComments = updateCommentInList(
-                    state.articleComments,
-                    id,
-                    updater
-                );
-                state.allComments = state.allComments.map((comment) => comment._id === id ? updater(comment) : comment)
+                state.articleComments = updateCommentInList(state.articleComments, id, updater);
+                state.allComments = state.allComments.map((c) => c._id === id ? updater(c) : c);
             })
             .addCase(reactionToComment.rejected, (state, action) => {
                 state.isUpdating = false;

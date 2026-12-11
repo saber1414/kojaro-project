@@ -1,9 +1,25 @@
 "use client"
-import React, { useState, useRef, useEffect } from 'react'
+import { createComment } from '@/features/comments/comments';
+import { useAppDispatch, useAppSelector } from '@/features/hooks';
+import { CommentType } from '@/types/comment';
+import { useRouter } from 'next/navigation';
+import React, { useState, useRef, useEffect } from 'react';
+import toast from 'react-hot-toast';
 
-const CommentBox = () => {
-  const [tab, setTab] = useState<string>("comment");
-  const [comment, setComment] = useState<string>("");
+type CommentBoxProps = {
+  numberOfComments: number;
+  articleId: string;
+}
+
+const CommentBox = ({ numberOfComments, articleId }: CommentBoxProps) => {
+  const router = useRouter();
+
+  const dispatch = useAppDispatch();
+  const { isLoading } = useAppSelector(state => state.comments);
+  const { user } = useAppSelector(state => state.auth);
+
+  const [tab, setTab] = useState<CommentType>("comment");
+  const [content, setContent] = useState<string>("");
   const [isSpoiler, setIsSpoiler] = useState<boolean>(false);
   const [maxLength] = useState<number>(2000);
   const [isRedo, setIsRedo] = useState<boolean>(false);
@@ -12,45 +28,45 @@ const CommentBox = () => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    if (comment && !isRedo) {
-      const newHistory = [...history.slice(0, historyIndex + 1), comment];
+    if (content && !isRedo) {
+      const newHistory = [...history.slice(0, historyIndex + 1), content];
       setHistory(newHistory);
       setHistoryIndex(newHistory.length - 1);
     }
     setIsRedo(false);
-  }, [comment]);
+  }, [content]);
 
   useEffect(() => {
     if (textareaRef.current) {
       textareaRef.current.style.height = 'auto';
       textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
     }
-  }, [comment]);
+  }, [content]);
 
   const handleCommentChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const value = e.target.value;
     if (value.length <= maxLength) {
-      setComment(value);
+      setContent(value);
     }
   };
 
   const handleUndo = () => {
     if (historyIndex > 0) {
       setHistoryIndex(historyIndex - 1);
-      setComment(history[historyIndex - 1]);
+      setContent(history[historyIndex - 1]);
     }
   };
 
   const handleRedo = () => {
     if (historyIndex < history.length - 1) {
       setHistoryIndex(historyIndex + 1);
-      setComment(history[historyIndex + 1]);
+      setContent(history[historyIndex + 1]);
       setIsRedo(true);
     }
   };
 
   const handleClear = () => {
-    setComment("");
+    setContent("");
     setHistory([]);
     setHistoryIndex(-1);
   };
@@ -60,24 +76,38 @@ const CommentBox = () => {
   };
 
 
-  const handleSubmit = () => {
-    if (comment.trim()) {
-      console.log("دیدگاه ارسال شد:", comment);
+  const handleSubmit = async () => {
+    if (!user) {
+      router.push("/signIn");
+      return
+    }
+    try {
+      dispatch(createComment({
+        content,
+        articleId,
+        type: tab,
+        isSpoiler
+      })).unwrap();
+      toast.success("دیدگاه باموفقیت ثبت شد");
+      setContent("");
+    } catch (err: any) {
+      toast.error(err);
+      return
     }
   };
 
-  const remainingChars = maxLength - comment.length;
+  const remainingChars = maxLength - content.length;
 
   return (
     <div className="mt-10">
       <div className="flex items-center gap-x-4">
         <img src="/images/profile04.png" className='w-10' alt="profile image" />
-        <p className='text-[14px] font-IRANYekan-Light'>3 دیدگاه ثبت شده، نظر تو چیه؟</p>
+        <p className='text-[14px] font-IRANYekan-Light'>{numberOfComments} دیدگاه ثبت شده، نظر تو چیه؟</p>
       </div>
       <div className="relative border border-gray-200  rounded-md mt-4 w-full p-4 bg-white transition-colors">
         <textarea
           ref={textareaRef}
-          value={comment}
+          value={content}
           onChange={handleCommentChange}
           placeholder='دیدگاهت رو اینجا بنویس ...'
           className={`w-full text-[14px] font-IRANYekan-Light bg-transparent outline-none resize-none min-h-30 placeholder:text-gray-400`}
@@ -90,8 +120,8 @@ const CommentBox = () => {
                 type="button"
                 onClick={() => setTab("comment")}
                 className={`cursor-pointer w-16.75 h-7.5 rounded-full text-[14px] transition-colors ${tab === "comment"
-                    ? "bg-white text-gray-800"
-                    : "text-gray-600"
+                  ? "bg-white text-gray-800"
+                  : "text-gray-600"
                   }`}
               >
                 دیدگاه
@@ -100,8 +130,8 @@ const CommentBox = () => {
                 type="button"
                 onClick={() => setTab("question")}
                 className={`cursor-pointer w-16.75 h-7.5 rounded-full text-[14px] transition-colors ${tab === "question"
-                    ? "bg-white text-gray-800"
-                    : "text-gray-600 "
+                  ? "bg-white text-gray-800"
+                  : "text-gray-600 "
                   }`}
               >
                 سوال
@@ -115,8 +145,8 @@ const CommentBox = () => {
                 onClick={handleRedo}
                 disabled={historyIndex >= history.length - 1 || !history.length}
                 className={`cursor-pointer mr-2 mt-1 transition-colors ${historyIndex >= history.length - 1 || !history.length
-                    ? 'opacity-40 cursor-not-allowed'
-                    : 'hover:text-blueMenu'
+                  ? 'opacity-40 cursor-not-allowed'
+                  : 'hover:text-blueMenu'
                   }`}
               >
                 <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
@@ -129,8 +159,8 @@ const CommentBox = () => {
                 onClick={handleUndo}
                 disabled={historyIndex <= 0}
                 className={`cursor-pointer mt-1 transition-colors ${historyIndex <= 0
-                    ? 'opacity-40 cursor-not-allowed'
-                    : 'hover:text-blue-600'
+                  ? 'opacity-40 cursor-not-allowed'
+                  : 'hover:text-blue-600'
                   }`}
               >
                 <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
@@ -144,8 +174,8 @@ const CommentBox = () => {
               type="button"
               onClick={toggleSpoiler}
               className={`cursor-pointer transition-colors ${isSpoiler
-                  ? 'text-blue-600 dark:text-blue-400'
-                  : 'text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400'
+                ? 'text-blue-600 dark:text-blue-400'
+                : 'text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400'
                 }`}
             >
               <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
@@ -155,10 +185,10 @@ const CommentBox = () => {
             <button
               type="button"
               onClick={handleClear}
-              disabled={!comment}
-              className={`cursor-pointer text-sm transition-colors ${!comment
-                  ? 'opacity-40 cursor-not-allowed'
-                  : 'text-red-500 hover:text-red-600'
+              disabled={!content}
+              className={`cursor-pointer text-sm transition-colors ${!content
+                ? 'opacity-40 cursor-not-allowed'
+                : 'text-red-500 hover:text-red-600'
                 }`}
             >
               پاک کردن
@@ -171,15 +201,21 @@ const CommentBox = () => {
             <button
               type="button"
               onClick={handleSubmit}
-              disabled={!comment.trim()}
-              className={`cursor-pointer w-10 h-10 rounded-full flex items-center justify-center transition-colors ${comment.trim()
-                  ? 'bg-blueMenu hover:bg-blue-600 cursor-auto'
-                  : 'bg-gray-400 cursor-no-drop'
+              disabled={!content.trim()}
+              className={`cursor-pointer w-10 h-10 rounded-full flex items-center justify-center transition-colors ${content.trim()
+                ? 'bg-blueMenu hover:bg-blue-600 cursor-auto'
+                : 'bg-gray-400 cursor-no-drop'
                 }`}
             >
-              <svg width="16" height="16" className='fill-white' viewBox="0 0 256 256">
-                <path d="M230.14,25.86a20,20,0,0,0-19.57-5.11l-.22.07L18.44,79a20,20,0,0,0-3.06,37.25L99,157l40.71,83.65a19.81,19.81,0,0,0,18,11.38c.57,0,1.15,0,1.73-.07A19.82,19.82,0,0,0,177,237.56L235.18,45.65a1.42,1.42,0,0,0,.07-.22A20,20,0,0,0,230.14,25.86ZM156.91,221.07l-34.37-70.64,46-45.95a12,12,0,0,0-17-17l-46,46L34.93,99.09,210,46Z" />
-              </svg>
+              {
+                isLoading ? (
+                  <div className="spinner"></div>
+                ) : (
+                  <svg width="16" height="16" className='fill-white' viewBox="0 0 256 256">
+                    <path d="M230.14,25.86a20,20,0,0,0-19.57-5.11l-.22.07L18.44,79a20,20,0,0,0-3.06,37.25L99,157l40.71,83.65a19.81,19.81,0,0,0,18,11.38c.57,0,1.15,0,1.73-.07A19.82,19.82,0,0,0,177,237.56L235.18,45.65a1.42,1.42,0,0,0,.07-.22A20,20,0,0,0,230.14,25.86ZM156.91,221.07l-34.37-70.64,46-45.95a12,12,0,0,0-17-17l-46,46L34.93,99.09,210,46Z" />
+                  </svg>
+                )
+              }
             </button>
           </div>
         </div>

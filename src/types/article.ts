@@ -27,6 +27,7 @@ export interface Article {
         name: string;
         slug: string
     };
+    comments?: string[];
     views?: number;
     readingTime?: number;
     metaTitle?: string | null;

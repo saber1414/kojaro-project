@@ -8,13 +8,13 @@ import { reactionSchema } from "@/validations/commentSchema";
 
 const isValidObject = (value: string) => Types.ObjectId.isValid(value);
 
-export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function POST(req: NextRequest, { params }: { params: Promise<{ param: string }> }) {
     try {
         await ConnectedDB();
 
-        const { id } = await params;
+        const { param } = await params;
 
-        if (!isValidObject(id)) {
+        if (!isValidObject(param)) {
             return NextResponse.json({
                 success: false,
                 message: "شناسه معتبر نیست"
@@ -34,7 +34,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
         await reactionSchema.validate(body, { recursive: false });
 
-        const comment = await Comment.findById(id);
+        const comment = await Comment.findById(param);
         if (!comment || comment.isDeleted) {
             return NextResponse.json({
                 success: false,

@@ -1,5 +1,3 @@
-import React from 'react'
-
 const EmptyComments = () => {
     return (
         <div className="flex flex-col items-center justify-center w-full h-63">
@@ -10,4 +8,4 @@ const EmptyComments = () => {
     )
 }
 
-export default EmptyComments
+export default EmptyComments;

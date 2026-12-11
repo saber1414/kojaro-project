@@ -18,11 +18,11 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ para
 
         if (isObjectId(param)) {
             current = await Article.findById(param)
-                .select("_id category tags author status")
+                .select("_id articleCategory tags author status")
                 .lean();
         } else {
             current = await Article.findOne({ slug: param })
-                .select("_id category tags author status")
+                .select("_id articleCategory tags author status")
                 .lean();
         };
 
@@ -51,9 +51,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ para
                 .sort({ publishedAt: -1, views: -1 })
                 .limit(limit)
                 .populate("author", "fullname username image")
-                .populate("category", "name slug icon")
+                .populate("articleCategory", "name slug icon")
                 .select(
-                    "title slug excerpt coverImage author category tags views readingTime publishedAt likeCount"
+                    "title slug excerpt coverImage author articleCategory tags views readingTime publishedAt likeCount"
                 )
                 .lean();
         };
@@ -63,14 +63,14 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ para
             const more = await Article.find({
                 _id: { $ne: excludeId, $nin: existingIds },
                 status: "published",
-                category: current.category,
+                articleCategory: current.articleCategory,
             })
                 .sort({ publishedAt: -1, views: -1 })
                 .limit(limit - related.length)
                 .populate("author", "fullname username image")
-                .populate("category", "name slug icon")
+                .populate("articleCategory", "name slug icon")
                 .select(
-                    "title slug excerpt coverImage author category tags views readingTime publishedAt likeCount"
+                    "title slug excerpt coverImage author articleCategory tags views readingTime publishedAt likeCount"
                 )
                 .lean();
 
@@ -87,9 +87,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ para
                 .sort({ publishedAt: -1 })
                 .limit(limit - related.length)
                 .populate("author", "fullname username image")
-                .populate("category", "name slug icon")
+                .populate("articleCategory", "name slug icon")
                 .select(
-                    "title slug excerpt coverImage author category tags views readingTime publishedAt likeCount"
+                    "title slug excerpt coverImage author articleCategory tags views readingTime publishedAt likeCount"
                 )
                 .lean();
 
@@ -105,9 +105,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ para
                 .sort({ publishedAt: -1 })
                 .limit(limit - related.length)
                 .populate("author", "fullname username image")
-                .populate("category", "name slug icon")
+                .populate("articleCategory", "name slug icon")
                 .select(
-                    "title slug excerpt coverImage author category tags views readingTime publishedAt likeCount"
+                    "title slug excerpt coverImage author articleCategory tags views readingTime publishedAt likeCount"
                 )
                 .lean();
 
@@ -131,4 +131,4 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ para
             { status: 500 }
         );
     }
-}
+};

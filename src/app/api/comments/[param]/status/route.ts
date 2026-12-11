@@ -8,13 +8,13 @@ import { NextRequest, NextResponse } from "next/server";
 
 const isValidObject = (value: string) => Types.ObjectId.isValid(value);
 
-export async function PUT(req: NextRequest,{ params }: { params: Promise<{ id: string }> }) {
+export async function PUT(req: NextRequest,{ params }: { params: Promise<{ param: string }> }) {
   try {
     await ConnectedDB();
 
-    const { id } = await params;
+    const { param } = await params;
 
-    if (!isValidObject(id)) {
+    if (!isValidObject(param)) {
       return NextResponse.json(
         { success: false, message: "شناسه معتبر نیست" },
         { status: 400 }
@@ -44,7 +44,7 @@ export async function PUT(req: NextRequest,{ params }: { params: Promise<{ id: s
       );
     };
 
-    const comment = await Comment.findById(id);
+    const comment = await Comment.findById(param);
     if (!comment || comment.isDeleted) {
       return NextResponse.json(
         { success: false, message: "دیدگاه یافت نشد" },
@@ -96,7 +96,7 @@ export async function PUT(req: NextRequest,{ params }: { params: Promise<{ id: s
 
     await comment.save();
 
-    const populated = await Comment.findById(id)
+    const populated = await Comment.findById(param)
       .populate("author", "fullname username image")
       .populate("approvedBy", "fullname username image")
       .populate("rejectedBy", "fullname username image")

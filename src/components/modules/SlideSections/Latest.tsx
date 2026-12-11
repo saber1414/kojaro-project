@@ -38,7 +38,7 @@ const Latest = () => {
                                     </div>
                                     <div className='flex items-center gap-x-2'>
                                         <svg width="16" height="16" className="fill-gray-400" viewBox="0 0 256 256"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Z"></path></svg>
-                                        <span className='text-gray-400 text-[13px]'>{formatDate(article.publishedAt || article.createdAt)}</span>
+                                        <span className='text-gray-400 text-[13px]'>{formatDate(article.publishedAt)}</span>
                                     </div>
                                     <button
                                         onClick={() => setIsBookmark(true)}

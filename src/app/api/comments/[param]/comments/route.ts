@@ -7,20 +7,19 @@ import { Types } from "mongoose";
 
 const isValidObject = (value: string) => Types.ObjectId.isValid(value);
 
-export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ param: string }> }) {
     try {
         await ConnectedDB();
 
-        const { id } = await params;
+        const { param } = await params;
+        let article: any;
 
-        if (!isValidObject(id)) {
-            return NextResponse.json({
-                success: false,
-                message: "شناسه معتبر نیست"
-            }, { status: 400 })
+        if (isValidObject(param)) {
+            article = await Article.findById(param).select("_id author").lean()
+        } else {
+             article = await Article.findOne({ slug: param }).select("_id author").lean();
         };
 
-        const article = await Article.findById(id).select("_id author");
         if (!article) {
             return NextResponse.json({
                 success: false,
@@ -31,7 +30,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
         const { searchParams } = new URL(req.url);
 
         const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
-        const limit = Math.min(50, Math.max(1, parseInt(searchParams.get("page") || "10", 10)));
+        const limit = Math.min(50, Math.max(1, parseInt(searchParams.get("limit") || "10", 10)));
         const skip = (page - 1) * limit;
 
         const user = await authenticate(req);
@@ -41,15 +40,18 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
 
         const statusFilter = isAdmin || isAuthor ? { $in: [CommentStatus.APPROVED, CommentStatus.PENDING] } : CommentStatus.APPROVED;
 
+        const articleId = article._id;
+
         const filter: any = {
-            article: id,
+            article: articleId,
             parentComment: null,
+            isDeleted: false,
             status: statusFilter
         };
 
         const [comments, total] = await Promise.all([
             Comment.find(filter)
-                .sort({ isPinned: -1, createdAt: -1 })
+                .sort({ isPinned: -1, createdAt: -1 }) 
                 .limit(limit)
                 .skip(skip)
                 .select("-__v")

@@ -15,13 +15,13 @@ const initialState: RelatedArticlesState = {
 };
 
 export const fetchRelatedArticles = createAsyncThunk("relatedArticles/fetchRelatedArticles", async (
-    { _id, limit = 6 }: { _id: string, limit: number },
+    { param, limit = 6 }: { param: string, limit: number },
     { rejectWithValue }
 ) => {
     try {
-        const response = await axios.get(`/api/articles/${_id}/related?limit=${limit}`);
+        const response = await axios.get(`/api/articles/${param}/related?limit=${limit}`);
         return {
-            _id,
+            param,
             articles: (response.data?.data || []) as RelatedArticle[]
         }
     } catch (err: any) {
@@ -52,9 +52,9 @@ const relatedArticlesSlice = createSlice({
             })
             .addCase(fetchRelatedArticles.fulfilled, (state, action) => {
                 state.isLoading = false;
-                const { _id, articles } = action.payload;
+                const { param, articles } = action.payload;
 
-                state.byArticleKey[_id] = articles
+                state.byArticleKey[param] = articles
             })
             .addCase(fetchRelatedArticles.rejected, (state, action) => {
                 state.isLoading = false;

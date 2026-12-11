@@ -8,6 +8,7 @@ import { logout } from '@/features/auth/authSlice';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
 import { timeAgo } from '@/utils/timeAgo';
+import { getImageSrc } from '@/utils/getImageSrc';
 
 type GetMeProps = {
     user: User
@@ -58,13 +59,13 @@ const Profile = ({ user }: GetMeProps) => {
                 onMouseLeave={() => setShowMenu(false)}
             >
                 <Link href={user.role === "admin" ? "/adminPanel" : "/userPanel"}>
-                    <img src={user?.image} className='w-6 h-6' alt="profile img" />
+                    <img src={getImageSrc(user?.image!)} className='w-6 h-6' alt="profile img" />
                 </Link>
                 <div className={`absolute left-0 top-5 bg-transparent p-4 w-83 h-111.25 ${showMenu ? "visible opacity-100" : " opacity-0 invisible"}`}>
                     <div className={`absolute left-0 top-5 transition-all duration-300 origin-top-right opacity-0 ${showMenu ? "visible opacity-100" : " opacity-0 invisible"}`}>
                         <div className="w-83  bg-white rounded-sm shadow shadow-gray-200 p-4">
                             <div className="flex items-center gap-x-4">
-                                <img src={user?.image} className='w-12 h-12' alt="profile img" />
+                                <img src={getImageSrc(user?.image!)} className='w-12 h-12' alt="profile img" />
                                 <span className='font-IRANYekan-Bold text-[14px] pt-2'>{user.fullname || user.username}</span>
                             </div>
                             <div className="mt-5 border border-gray-100 rounded-sm p-4">

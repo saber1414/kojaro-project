@@ -157,7 +157,7 @@ const articlesSlice = createSlice({
             })
             .addCase(fetchArticle.fulfilled, (state, action) => {
                 state.isLoading = false;
-                state.articles = action.payload.data || null;
+                state.selectedArticle = action.payload.data || null;
             })
             .addCase(fetchArticle.rejected, (state, action) => {
                 state.isLoading = false;

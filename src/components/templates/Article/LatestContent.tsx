@@ -1,7 +1,17 @@
+import NewArticlesSkeleton from '@/components/modules/Skeleton/NewArticlesSkeleton';
+import { fetchArticles } from '@/features/articles/articles';
+import { useAppDispatch, useAppSelector } from '@/features/hooks';
 import Link from 'next/link';
-import React from 'react'
+import { useEffect } from 'react';
 
 const LatestContent = () => {
+    const dispatch = useAppDispatch()
+    const { isLoading, articles } = useAppSelector(state => state.articles);
+
+    useEffect(() => {
+        dispatch(fetchArticles({}))
+    }, [dispatch]);
+
     return (
         <>
             <div className="mt-10">
@@ -10,26 +20,18 @@ const LatestContent = () => {
                     <span className='font-IRANYekan-Bold'>جدید ترین مطالب</span>
                 </div>
                 <div className="mt-10">
-                    <Link href="#" className='flex gap-x-4 mb-2'>
-                        <img src="/images/image14.jpg" className='lg:w-18 lg:h-12 w-[30%] rounded-md' alt="article image" />
-                        <span className='text-[13px] font-IRANYekan-Bold'>دوربین جیبی که پرواز می‌کند؛ انقلابی در ثبت لحظات شگفت‌انگیز سفر</span>
-                    </Link>
-                    <Link href="#" className='flex gap-x-4 mb-2'>
-                        <img src="/images/image10.jpg" className='lg:w-18 lg:h-12 w-[30%] rounded-md' alt="article image" />
-                        <span className='text-[13px] font-IRANYekan-Bold'>دو مجسمه کوچک کشف‌شده در آلمانباستان‌شناسان کوچک‌ترین مجسمه عصر یخبندان را در آلمان پیدا کردند</span>
-                    </Link>
-                    <Link href="#" className='flex gap-x-4 mb-2'>
-                        <img src="/images/image07.jpg" className='lg:w-18 lg:h-12 w-[30%] rounded-md' alt="article image" />
-                        <span className='text-[13px] font-IRANYekan-Bold'>چرا سفر به میراث جهانی یونسکو به ترند جدید گردشگران تبدیل شده است؟</span>
-                    </Link>
-                    <Link href="#" className='flex gap-x-4 mb-2'>
-                        <img src="/images/image24.jpg" className='lg:w-18 lg:h-12 w-[30%] rounded-md' alt="article image" />
-                        <span className='text-[13px] font-IRANYekan-Bold'>کشف انبار مواد غذایی دوره سلجوقیان در شهر تاریخی آنی</span>
-                    </Link>
-                    <Link href="#" className='flex gap-x-4 mb-2'>
-                        <img src="/images/image02.jpg" className='lg:w-18 lg:h-12 w-[30%] rounded-md' alt="article image" />
-                        <span className='text-[13px] font-IRANYekan-Bold'>قوانین نانوشته سرویس بهداشتی در جهان؛ از توالت‌های آسیایی تا بیده اروپایی</span>
-                    </Link>
+                    {
+                        isLoading ? (
+                            <NewArticlesSkeleton />
+                        ) : (
+                            articles.slice(0, 5).map((article) => (
+                                <Link key={article._id} href={`/article/${article.slug}`} className='flex gap-x-4 mb-2'>
+                                    <img src={article.coverImage} className='lg:w-18 lg:h-12 w-[30%] rounded-md' alt={article.title} />
+                                    <span className='text-[13px] font-IRANYekan-Bold'>{article.title}</span>
+                                </Link>
+                            ))
+                        )
+                    }
                 </div>
             </div>
         </>

@@ -8,7 +8,7 @@ import { CommentStatus, CommentType } from "@/models/Comment";
 
 const isValidObject = (value: string) => Types.ObjectId.isValid(value);
 
-export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function POST(req: NextRequest, { params }: { params: Promise<{ param: string }> }) {
     try {
         await ConnectedDB();
 
@@ -21,8 +21,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
             }, { status: 401 })
         };
 
-        const { id } = await params;
-        if (!isValidObject(id)) {
+        const { param } = await params;
+        if (!isValidObject(param)) {
             return NextResponse.json({
                 success: false,
                 message: "شناسه معتبر نیست"
@@ -42,7 +42,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
         const { content, isSpoiler = false } = body;
 
-        const parentComment = await Comment.findById(id);
+        const parentComment = await Comment.findById(param);
         if (!parentComment) {
             return NextResponse.json({
                 success: false,

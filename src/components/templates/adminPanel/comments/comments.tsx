@@ -37,7 +37,7 @@ const getStatusBadgeColor = (status: StatusComment): string => {
 
 const CommentsList = () => {
     const dispatch = useAppDispatch();
-    const { isLoading, allComments, isUpdating } = useAppSelector(
+    const { isLoading, allComments, isUpdating, allPagination } = useAppSelector(
         (state) => state.comments
     );
 
@@ -56,8 +56,8 @@ const CommentsList = () => {
     const [replyId, setReplyId] = useState<string | null>(null);
 
     useEffect(() => {
-        dispatch(fetchAllComments({})).unwrap();
-    }, [dispatch]);
+        dispatch(fetchAllComments({ page, limit, search }));
+    }, [dispatch, page, limit, search]);
 
     const comments = useMemo(() => {
         const onlyRootComments = allComments.filter(
@@ -93,16 +93,14 @@ const CommentsList = () => {
         });
     }, [allComments, search]);
 
-    const total = comments.length;
-    const totalPages = Math.max(1, Math.ceil(total / limit));
-    const currentPage = Math.min(page, totalPages);
-    const startItem = total === 0 ? 0 : (currentPage - 1) * limit + 1;
-    const endItem = Math.min(currentPage * limit, total);
+    const total = allPagination?.total ?? 0;
+    const totalPages = allPagination?.totalPages ?? 1;
+    const currentPage = page
 
-    const paginatedComments = useMemo(() => {
-        const start = (currentPage - 1) * limit;
-        return comments.slice(start, start + limit);
-    }, [comments, currentPage, limit]);
+    const startItem = total === 0 ? 0 : (currentPage - 1) * limit + 1;
+    const endItem = total === 0 ? 0 : Math.min(currentPage * limit, total);
+
+    const paginatedComments = comments;
 
     const pageIds = useMemo(
         () => paginatedComments.map((comment) => comment._id),
@@ -128,20 +126,32 @@ const CommentsList = () => {
         );
     };
 
-    const goPrev = () => setPage((p) => Math.max(1, p - 1));
-    const goNext = () => setPage((p) => Math.min(totalPages, p + 1));
+    const goPrev = () => {
+        if (currentPage <= 1) return;
+        setPage(currentPage - 1);
+    };
+
+    const goNext = () => {
+        if (currentPage >= totalPages) return;
+        setPage(currentPage + 1);
+    };
 
     const limitOptions = useMemo(() => {
-        const totalCount = comments.length;
-        if (totalCount <= 0) return [10];
         const base = [5, 10, 20, 50];
-        const options = base.filter((n) => n <= totalCount);
-        return options.length ? options : [totalCount];
-    }, [comments]);
+
+        if (total <= 0) { return [10] }
+        const options = base.filter((item) => item < total);
+
+        if (!options.includes(total)) {
+            options.push(total);
+        };
+        return options.length ? options : [total];
+    }, [total]);
 
     const handleLimitChange = (value: number) => {
         setLimit(value);
         setPage(1);
+        setSelectedIds([]);
     };
 
     const handleModerate = async (commentId: string, status: StatusComment) => {
@@ -464,11 +474,15 @@ const CommentsList = () => {
                                 <span>{total}</span>
                             </div>
                             <div className="flex items-center gap-x-6">
-                                <div className="flex items-center gap-x-2">
+                                <div className="flex gap-x-2">
                                     <button
-                                        onClick={goNext}
-                                        disabled={currentPage >= totalPages}
                                         type="button"
+                                        onClick={goNext}
+                                        disabled={
+                                            isLoading ||
+                                            currentPage >=
+                                            totalPages
+                                        }
                                         className="cursor-pointer w-7 h-7 bg-gray-10 rounded-sm flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
                                     >
                                         <svg
@@ -481,13 +495,16 @@ const CommentsList = () => {
                                             <path
                                                 fillRule="evenodd"
                                                 d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"
-                                            ></path>
+                                            />
                                         </svg>
                                     </button>
                                     <button
-                                        onClick={goPrev}
-                                        disabled={currentPage <= 1}
                                         type="button"
+                                        onClick={goPrev}
+                                        disabled={
+                                            isLoading ||
+                                            currentPage <= 1
+                                        }
                                         className="cursor-pointer w-7 h-7 bg-gray-10 rounded-sm flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
                                     >
                                         <svg
@@ -500,22 +517,20 @@ const CommentsList = () => {
                                             <path
                                                 fillRule="evenodd"
                                                 d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"
-                                            ></path>
+                                            />
                                         </svg>
                                     </button>
                                 </div>
                                 <div className="flex items-center gap-x-2">
-                                    <span className="text-[13px]">تعداد ردیف در هر صفحه:</span>
+                                    <span className="text-[13px]">
+                                        تعداد ردیف در هر صفحه:
+                                    </span>
                                     <select
                                         value={limit}
                                         onChange={(e) => handleLimitChange(Number(e.target.value))}
                                         className="w-13 h-7 rounded-sm text-[13px] font-IRANYekan-Bold bg-gray-10"
                                     >
-                                        {limitOptions.map((opt) => (
-                                            <option key={opt} value={opt}>
-                                                {opt}
-                                            </option>
-                                        ))}
+                                        {limitOptions.map((opt) => (<option key={opt} value={opt}>{opt}</option>))}
                                     </select>
                                 </div>
                             </div>

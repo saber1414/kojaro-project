@@ -7,13 +7,13 @@ import { Types } from "mongoose";
 
 const isValidObject = (value: string) => Types.ObjectId.isValid(value);
 
-export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function PUT(req: NextRequest, { params }: { params: Promise<{ param: string }> }) {
     try {
         await ConnectedDB();
 
-        const { id } = await params;
+        const { param } = await params;
 
-        if (!isValidObject(id)) {
+        if (!isValidObject(param)) {
             return NextResponse.json({
                 success: false,
                 message: "شناسه معتبر نیست"
@@ -28,7 +28,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
             }, { status: 401 })
         };
 
-        const comment = await Comment.findById(id);
+        const comment = await Comment.findById(param);
         if (!comment || comment.isDeleted) {
             return NextResponse.json({
                 success: false,
@@ -63,7 +63,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
 
         await comment.save();
 
-        const populated = await Comment.findById(id)
+        const populated = await Comment.findById(param)
             .populate("author", "fullname username image role")
             .lean();
 
@@ -82,7 +82,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     }
 };
 
-export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function DELETE(req: NextRequest, { params }: { params: Promise<{ param: string }> }) {
     try {
         await ConnectedDB();
 
@@ -95,16 +95,16 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
             }, { status: 401 })
         };
 
-        const { id } = await params;
+        const { param } = await params;
 
-        if (!isValidObject(id)) {
+        if (!isValidObject(param)) {
             return NextResponse.json({
                 success: false,
                 message: "شناسه معتبر نیست"
             }, { status: 400 })
         };
 
-        const comment = await Comment.findById(id);
+        const comment = await Comment.findById(param);
         if (!comment || comment.isDeleted) {
             return NextResponse.json({
                 success: false,
@@ -125,7 +125,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
             }, { status: 403 })
         };
 
-        await Comment.findByIdAndDelete(id);
+        await Comment.findByIdAndDelete(param);
 
         if (comment.parentComment) {
             await Comment.findByIdAndUpdate(comment.parentComment, {
