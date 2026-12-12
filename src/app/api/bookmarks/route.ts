@@ -1,6 +1,6 @@
 import ConnectedDB from "@/lib/db";
 import { authenticate } from "@/middlewares/auth";
-import { Bookmark } from "@/models/Index";
+import { Article, Bookmark } from "@/models/Index";
 import { bookmarkSchema } from "@/validations/bookmarkSchema";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -10,37 +10,39 @@ export async function GET(req: NextRequest) {
 
         const user = await authenticate(req);
         if (!user) {
-            return NextResponse.json({
-                success: false,
-                message: "وارد حساب کاربری خود شوید"
-            }, { status: 401 })
-        };
+            return NextResponse.json(
+                { success: false, message: "وارد حساب کاربری خود شوید" },
+                { status: 401 }
+            );
+        }
 
-        const bookmarks = await Bookmark.find({ })
+        const { searchParams } = new URL(req.url);
+        const includeInactive = searchParams.get("includeInactive") === "true";
+
+        const filter: any = { user: user._id };
+        if (!includeInactive) filter.isActive = true;
+
+        const bookmarks = await Bookmark.find(filter)
             .populate("user", "fullname username image")
-            .populate("articles", "title slug")
+            .populate("articles", "title slug coverImage excerpt readingTime publishedAt")
             .select("-__v")
+            .sort({ createdAt: -1 })
             .lean();
 
         const data = bookmarks.map((bookmark) => ({
             ...bookmark,
-            articlesCount: bookmark.articles?.length || 0
-        }))
+            articlesCount: bookmark.articles?.length || 0,
+        }));
 
-        return NextResponse.json({
-            success: true,
-            data
-        }, { status: 200 })
-
+        return NextResponse.json({ success: true, data }, { status: 200 });
     } catch (err: any) {
         console.log("Error Response Bookmark =>", err);
-        return NextResponse.json({
-            success: false,
-            message: "خطا در دریافت بوکمارک ها",
-            errors: err
-        }, { status: 500 })
+        return NextResponse.json(
+            { success: false, message: "خطا در دریافت بوکمارک ها", errors: err },
+            { status: 500 }
+        );
     }
-};
+}
 
 export async function POST(req: NextRequest) {
     try {
@@ -48,46 +50,69 @@ export async function POST(req: NextRequest) {
 
         const user = await authenticate(req);
         if (!user) {
-            return NextResponse.json({
-                success: false,
-                message: "وارد حساب کاربری خود شوید"
-            }, { status: 401 })
-        };
+            return NextResponse.json(
+                { success: false, message: "وارد حساب کاربری خود شوید" },
+                { status: 401 }
+            );
+        }
 
         const body = await req.json();
-        await bookmarkSchema.validate(body, { abortEarly: false });
 
-        const { note, articles } = body;
+        try {
+            await bookmarkSchema.validate(body, { abortEarly: false });
+        } catch (err: any) {
+            return NextResponse.json(
+                { success: false, message: "اطلاعات معتبر نیست", errors: err.errors },
+                { status: 400 }
+            );
+        };
+
+        const { note, articles = [] } = body;
+        const trimmedNote = note.trim();
 
         const existing = await Bookmark.findOne({
             user: user._id,
-            note,
+            note: trimmedNote,
         });
         if (existing) {
-            return NextResponse.json({
-                success: false,
-                message: "این عنوان قبلا انتخاب شده است"
-            }, { status: 409 })
+            return NextResponse.json(
+                { success: false, message: "این عنوان قبلا انتخاب شده است" },
+                { status: 409 }
+            );
+        };
+
+        if (articles.length > 0) {
+            const foundCount = await Article.countDocuments({
+                _id: { $in: articles },
+            });
+            if (foundCount !== articles.length) {
+                return NextResponse.json(
+                    { success: false, message: "یک یا چند مقاله یافت نشد" },
+                    { status: 404 }
+                );
+            }
         };
 
         const data = await Bookmark.create({
             user: user._id,
+            note: trimmedNote,
             articles,
-            note
+            isActive: true,
         });
 
-        return NextResponse.json({
-            success: true,
-            message: "لیست بوکمارک باموفقیت ساخته شد",
-            data
-        }, { status: 201 });
-
+        return NextResponse.json(
+            {
+                success: true,
+                message: "لیست بوکمارک باموفقیت ساخته شد",
+                data,
+            },
+            { status: 201 }
+        );
     } catch (err: any) {
-        console.log("Error Crate Bookmark =>", err);
-        return NextResponse.json({
-            success: false,
-            message: "خطا در ایجاد لیست بوکمارک",
-            errors: err
-        }, { status: 500 })
+        console.log("Error Create Bookmark =>", err);
+        return NextResponse.json(
+            { success: false, message: "خطا در ایجاد لیست بوکمارک", errors: err },
+            { status: 500 }
+        );
     }
 };

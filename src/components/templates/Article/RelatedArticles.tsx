@@ -1,17 +1,17 @@
-import ArticleCardSkeleton from '@/components/modules/Skeleton/ArticleSkeleton';
 import RelatedSkeleton from '@/components/modules/Skeleton/RelatedSkeleton';
 import { useAppDispatch, useAppSelector } from '@/features/hooks'
 import { fetchRelatedArticles } from '@/features/relatedArticles/relatedArticles';
 import Link from 'next/link'
-import React, { useEffect, useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 
 type RelatedArticlesProps = {
     slug: string;
-}
+};
 
 const RelatedArticles = ({ slug }: RelatedArticlesProps) => {
     const dispatch = useAppDispatch();
     const { byArticleKey, isLoading: relatedArticleLoading } = useAppSelector(state => state.relatedArticles);
+
 
     useEffect(() => {
         if (!slug) return; 
@@ -30,7 +30,7 @@ const RelatedArticles = ({ slug }: RelatedArticlesProps) => {
                 ) : (
                     relatedArticles.length === 6 && (
                         relatedArticles.map((article) => (
-                            <Link key={article._id} href={`/article/${slug}`} className='flex items-center gap-x-4'>
+                            <Link key={article._id} href={`/article/${article.slug}`} className='flex items-center gap-x-4'>
                                 <img src={article.coverImage!} className='w-44 h-29.25 rounded-sm' alt={article.title} />
                                 <div>
                                     <span className='font-IRANYekan-Bold'>{article.title}</span>

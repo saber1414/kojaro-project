@@ -4,6 +4,7 @@ export interface IBookmark extends Document {
     note: string,
     articles?: Types.ObjectId[];
     user: Types.ObjectId;
+    isActive: boolean;
     createdAt: Date;
     updatedAt: Date;
 };
@@ -25,7 +26,12 @@ const schema: Schema<IBookmark> = new Schema({
         ref: "User",
         required: true,
         index: true
-    }
+    },
+    isActive: {
+        type: Boolean,
+        default: true,
+        index: true,
+    },
 }, { timestamps: true });
 
 schema.index({ user: 1, note: 1 }, { unique: true });

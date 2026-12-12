@@ -16,6 +16,7 @@ import DOMPurify from "dompurify"
 import Loading from '../Loading/Loading';
 import toast from 'react-hot-toast';
 import { fetchArticleReaction, reactionToArticle } from '@/features/articleReaction/articleReaction';
+import { fetchBookmarks, updatedBookmark } from '@/features/bookmarks/bookmarks';
 
 const ArticleBox = () => {
   const params = useParams();
@@ -24,6 +25,7 @@ const ArticleBox = () => {
 
   const { isLoading, selectedArticle: article } = useAppSelector(state => state.articles);
   const { byArticleId, loadingReaction } = useAppSelector(state => state.articleReaction);
+  const { bookmarks } = useAppSelector(state => state.bookmarks);
 
   const articleContentRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState<number>(0);
@@ -41,6 +43,10 @@ const ArticleBox = () => {
     dispatch(fetchArticleReaction(article?._id ?? ""));
 
   }, [dispatch, article?._id]);
+
+  useEffect(() => {
+    dispatch(fetchBookmarks()).unwrap()
+  }, [dispatch]);
 
   const scrollToCommentBox = () => {
     const commentBox = document.getElementById('comment-box');
@@ -133,6 +139,62 @@ const ArticleBox = () => {
     }
   };
 
+  const isArticleBookmarked = useMemo(() => {
+    if (!article?._id || !bookmarks.length) return;
+
+    return bookmarks.some((bookmark) => {
+      if (!bookmark.isActive) return false;
+
+      return bookmark.articles?.some((item) => {
+        const id = typeof item === "string" ? item : item?._id;
+
+        return id === article._id;
+      })
+    })
+  }, [bookmarks, article?._id]);
+
+  const handleBookmarkToggle = async () => {
+    if (!article?._id) return;
+
+    if (!isArticleBookmarked) {
+      setIsBookmark(true)
+      return;
+    };
+
+    try {
+      const listsContainingArticle = bookmarks.map((bookmark) => {
+        if (!bookmark.isActive) return false;
+        return bookmark.articles?.some((item) => {
+          const id = typeof item === "string" ? item : item._id;
+          return id === article._id!
+        })
+      });
+
+      if (listsContainingArticle.length === 0) {
+        setIsBookmark(true)
+        return;
+      };
+
+      for (const bookmark of bookmarks) {
+        const nextIds = (bookmark.articles ?? [])
+          .map((item) => typeof item === "string" ? item : item._id)
+          .filter((id): id is string => Boolean(id) && id !== article._id);
+
+        await dispatch(updatedBookmark({
+          _id: bookmark._id!,
+          data: {
+            articles: nextIds!
+          }
+        }))
+      }
+      toast.success("مقاله از لیست‌ها حذف شد");
+      dispatch(fetchBookmarks());
+    } catch (err: any) {
+      toast.error(err)
+      return;
+    }
+  };
+  
   return (
     <>
       <div className='w-full pt-8 pb-2 xl:px-8 lg:px-4 px-2 container'>
@@ -175,8 +237,8 @@ const ArticleBox = () => {
                 </button>
               </div>
               <div className="flex flex-col gap-y-4 mb-6 items-center">
-                <button onClick={() => setIsBookmark(true)} type="button" className='cursor-pointer flex flex-col items-center gap-y-2'>
-                  <svg width="20" height="20" className='fill-gray-400' viewBox="0 0 256 256"><path d="M184,28H72A20,20,0,0,0,52,48V224a12,12,0,0,0,18.36,10.18l57.63-36,57.65,36A12,12,0,0,0,204,224V48A20,20,0,0,0,184,28Zm-4,174.35-45.65-28.53a12,12,0,0,0-12.72,0L76,202.35V52H180Z"></path></svg>
+                <button onClick={handleBookmarkToggle} type="button" className='cursor-pointer flex flex-col items-center gap-y-2'>
+                  <svg width="20" height="20" className={isArticleBookmarked ? "fill-blueMenu stroke-blueMenu" : "fill-gray-400"} viewBox="0 0 256 256"><path d="M184,28H72A20,20,0,0,0,52,48V224a12,12,0,0,0,18.36,10.18l57.63-36,57.65,36A12,12,0,0,0,204,224V48A20,20,0,0,0,184,28Zm-4,174.35-45.65-28.53a12,12,0,0,0-12.72,0L76,202.35V52H180Z"></path></svg>
                 </button>
               </div>
               <div className="flex flex-col gap-y-4 mb-6 items-center">
@@ -237,20 +299,20 @@ const ArticleBox = () => {
                     </div>
                     <div className="flex items-center xl:gap-x-4 gap-x-2">
                       <span className='text-[14px] font-IRANYekan-Bold'>نظرت چیه؟</span>
-                      <button 
-                      type="button" 
-                      onClick={scrollToCommentBox}
-                      className='cursor-pointer flex gap-x-2'>
+                      <button
+                        type="button"
+                        onClick={scrollToCommentBox}
+                        className='cursor-pointer flex gap-x-2'>
                         <svg width="12" height="12" className='fill-gray-500 mt-0.5' viewBox="0 0 256 256" stroke="var(--text)"><path d="M120,128a16,16,0,1,1-16-16A16,16,0,0,1,120,128Zm32-16a16,16,0,1,0,16,16A16,16,0,0,0,152,112Zm84,16A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"></path></svg>
                         <span className='text-[13px] text-gray-500'>ارسال نظر</span>
                       </button>
                     </div>
                   </div>
                   <div className="flex items-center xl:gap-x-8 gap-x-2">
-                    <button 
-                    onClick={() => setIsBookmark(true)}
-                    type="button" 
-                    className='cursor-pointer flex gap-x-2'>
+                    <button
+                      onClick={() => setIsBookmark(true)}
+                      type="button"
+                      className='cursor-pointer flex gap-x-2'>
                       <svg width="12" height="12" viewBox="0 0 256 256" className='fill-gray-500 mt-0.5'><path d="M184,28H72A20,20,0,0,0,52,48V224a12,12,0,0,0,18.36,10.18l57.63-36,57.65,36A12,12,0,0,0,204,224V48A20,20,0,0,0,184,28Zm-4,174.35-45.65-28.53a12,12,0,0,0-12.72,0L76,202.35V52H180Z"></path></svg>
                       <span className='text-[13px] text-gray-500'>بوکمارک</span>
                     </button>
@@ -314,6 +376,7 @@ const ArticleBox = () => {
           isBookmark && (
             <Bookmark
               onCancel={() => setIsBookmark(false)}
+              articleId={article?._id!}
             />
           )
         }
