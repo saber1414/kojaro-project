@@ -3,14 +3,65 @@ import Profile from '@/components/modules/UserPandel/Profile'
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
 import "swiper/css";
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Bookmark from '../../Article/Bookmark';
 import Link from 'next/link';
 import EmptyBookmarks from '@/components/modules/UserPandel/EmptyBookmarks';
+import { useAppDispatch, useAppSelector } from '@/features/hooks';
+import { fetchBookmarks } from '@/features/bookmarks/bookmarks';
+import BookmarkSkeletopn from '@/components/modules/Skeleton/BookmarkSkeletopn';
+import { Article } from '@/types/article';
+import Pagination from '@/components/modules/Pagination/Pagination';
+import { timeAgo } from '@/utils/timeAgo';
+
+const PAGE_SIZE = 10;
 
 const BookmarksTopics = () => {
-    const [tab, setTab] = useState("");
+    const dispatch = useAppDispatch()
+    const { bookmarks, isLoading } = useAppSelector(state => state.bookmarks);
+
+    const [tab, setTab] = useState<string>("");
     const [isBookmark, setIsBookmark] = useState<boolean>(false);
+    const [page, setPage] = useState<number>(1);
+
+    useEffect(() => {
+        dispatch(fetchBookmarks())
+    }, []);
+
+    useEffect(() => {
+        if (!bookmarks.length) {
+            if (tab) setTab("");
+            return;
+        };
+
+        if (tab && !bookmarks.some((bookmark) => bookmark._id === tab)) {
+            setTab(bookmarks[0]._id!);
+            return;
+        };
+
+        if (!tab) {
+            setTab(bookmarks[0]._id!);
+        };
+    }, [bookmarks, tab]);
+
+    const selectedBookmark = useMemo(() => {
+        if (!tab) return null;
+        return bookmarks.find((bookmark) => bookmark._id === tab) ?? null;
+    }, [bookmarks, tab]);
+
+    const selectedArticles = useMemo(() => {
+        const articles = selectedBookmark?.articles ?? [];
+
+        return articles.filter((item): item is Article => typeof item === "object" && item !== null)
+    }, [selectedBookmark]);
+
+    const totalPages = Math.max(1, Math.ceil(selectedArticles.length / PAGE_SIZE));
+    const currentPage = Math.min(page, totalPages);
+
+    const paginatedArticles = useMemo(() => {
+        const start = (currentPage - 1) * PAGE_SIZE;
+        return selectedArticles.slice(start, start + PAGE_SIZE)
+    }, [selectedArticles, currentPage])
 
     return (
         <>
@@ -43,15 +94,38 @@ const BookmarksTopics = () => {
                             spaceBetween={10}
                             slidesPerView={10}
                         >
-                            <SwiperSlide>
-                                <button
-                                    type='button'
-                                    className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer ${tab === "" ? "bg-dark2 text-white" : "text-dark bg-white"}`}
-                                    onClick={() => setTab("")}
-                                >
-                                    <span className='text-[12px] sm:text-[14px] flex items-center justify-center'>نام لیست</span>
-                                </button>
-                            </SwiperSlide>
+                            {
+                                isLoading ? (
+                                    <SwiperSlide>
+                                        <button
+                                            type='button'
+                                            className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer bg-gray-200 animate-pulse`}
+                                            onClick={() => setTab("")}
+                                        >
+                                            <span className='bg-gray-200'></span>
+                                        </button>
+                                    </SwiperSlide>
+                                ) : (
+                                    bookmarks.length && (
+                                        bookmarks.map((bookmark) => (
+                                            <SwiperSlide key={bookmark._id}>
+                                                <button
+                                                    type='button'
+                                                    className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer ${tab === bookmark._id
+                                                        ? "bg-dark2 text-white"
+                                                        : "text-dark bg-white"
+                                                        }`}
+                                                    onClick={() => setTab(bookmark._id!)}
+                                                >
+                                                    <span className='text-[12px] sm:text-[14px] flex items-center justify-center'>
+                                                        {bookmark.note}
+                                                    </span>
+                                                </button>
+                                            </SwiperSlide>
+                                        ))
+                                    )
+                                )
+                            }
                         </Swiper>
                     </div>
                     <button type="button" className='cursor-pointer special-prevBtn absolute right-0 top-0 h-full latest-prev-btn hidden lg:block'>
@@ -62,42 +136,39 @@ const BookmarksTopics = () => {
                     </button>
                 </div>
                 <div className="w-full bg-white shadow shadow-gray-200 rounded-sm p-4 mt-5">
-                    <Link href="#" className='flex gap-x-4 mb-4 mt-2'>
-                        <img src="/images/image05.jpg" alt="img" className='w-46.5 h-31 rounded-sm' />
-                        <div className="flex flex-col justify-between">
-                            <div>
-                                <span className='font-IRANYekan-Bold'>خانه موزه آبی فریدا کالو؛ خانه‌ای که به موزه‌ای تماشایی تبدیل شد</span>
-                                <p className='py-2 text-[14px] text-gray-400'>
-                                    خانه موزه آبی محل تولد، زندگی و مرگ نقاش مشهور مکزیکی، فریدا کالو بوده و یکی از جاذبه‌هایی به شمار می‌رود که تمام گردشگران مکزیک از آن بازدید ...
-                                </p>
-                            </div>
-                            <div className='flex items-center gap-x-2'>
-                                <svg width="12" height="12" viewBox="0 0 256 256" strokeWidth="1.6"><path d="M120,128a16,16,0,1,1-16-16A16,16,0,0,1,120,128Zm32-16a16,16,0,1,0,16,16A16,16,0,0,0,152,112Zm84,16A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"></path></svg>
-                                <div className='flex items-center gap-x-2'>
-                                    <svg width="12" height="12" viewBox="0 0 256 256"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Z"></path></svg>
-                                    <span className='text-[12px]'>1 روز قبل</span>
-                                </div>
-                            </div>
-                        </div>
-                    </Link>
-                    <Link href="#" className='flex gap-x-4 mb-4 mt-2'>
-                        <img src="/images/image07.jpg" alt="img" className='w-46.5 h-31 rounded-sm' />
-                        <div className="flex flex-col justify-between">
-                            <div>
-                                <span className='font-IRANYekan-Bold'>خانه موزه آبی فریدا کالو؛ خانه‌ای که به موزه‌ای تماشایی تبدیل شد</span>
-                                <p className='py-2 text-[14px] text-gray-400'>
-                                    خانه موزه آبی محل تولد، زندگی و مرگ نقاش مشهور مکزیکی، فریدا کالو بوده و یکی از جاذبه‌هایی به شمار می‌رود که تمام گردشگران مکزیک از آن بازدید ...
-                                </p>
-                            </div>
-                            <div className='flex items-center gap-x-2'>
-                                <svg width="12" height="12" viewBox="0 0 256 256" strokeWidth="1.6"><path d="M120,128a16,16,0,1,1-16-16A16,16,0,0,1,120,128Zm32-16a16,16,0,1,0,16,16A16,16,0,0,0,152,112Zm84,16A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"></path></svg>
-                                <div className='flex items-center gap-x-2'>
-                                    <svg width="12" height="12" viewBox="0 0 256 256"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Z"></path></svg>
-                                    <span className='text-[12px]'>1 روز قبل</span>
-                                </div>
-                            </div>
-                        </div>
-                    </Link>
+                    {
+                        isLoading ? (
+                            <BookmarkSkeletopn />
+                        ) : paginatedArticles.length ? (
+                            paginatedArticles.map((article) => (
+                                <Link key={article._id} href={`/article/${article?.slug}`} className='flex gap-x-4 mb-4 mt-2'>
+                                    <img src={article?.coverImage} alt={article?.title} className='w-46.5 h-31 rounded-sm' />
+                                    <div className="flex flex-col justify-between">
+                                        <div>
+                                            <span className='font-IRANYekan-Bold'>{article?.title}</span>
+                                            <p className='py-2 text-[14px] text-gray-400'>
+                                                {article?.excerpt}
+                                            </p>
+                                        </div>
+                                        <div className='flex items-center gap-x-2'>
+                                            <svg width="12" height="12" viewBox="0 0 256 256" strokeWidth="1.6"><path d="M120,128a16,16,0,1,1-16-16A16,16,0,0,1,120,128Zm32-16a16,16,0,1,0,16,16A16,16,0,0,0,152,112Zm84,16A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"></path></svg>
+                                            <div className='flex items-center gap-x-2'>
+                                                <svg width="12" height="12" viewBox="0 0 256 256"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Z"></path></svg>
+                                                <span className='text-[12px]'>{timeAgo(article?.publishedAt!)}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </Link>
+                            ))
+                        ) : (
+                            <EmptyBookmarks />
+                        )
+                    }
+                    <Pagination 
+                        totalPages={totalPages}
+                        currentPage={currentPage}
+                        onPageChange={(p) => setPage(p)}
+                    />
                 </div>
             </div>
             {/* show bookmark */}

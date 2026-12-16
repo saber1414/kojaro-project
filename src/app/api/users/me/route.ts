@@ -39,14 +39,14 @@ export async function PUT(req: NextRequest) {
             };
 
             body = {
-                fullname: formData.get("fullname") as string | null,
-                username: formData.get("username") as string | null,
-                dateOfBirth: formData.get("dateOfBirth") as string | null,
-                city: formData.get("city") as string | null,
-                website: formData.get("website") as string | null,
-                bio: formData.get("bio") as string | null,
-                phone: formData.get("phone") as string | null,
-                socialLinks,
+                fullname: (formData.get("fullname") as string | null) || undefined,
+                username: (formData.get("username") as string | null) || undefined,
+                dateOfBirth: (formData.get("dateOfBirth") as string | null) || undefined,
+                city: (formData.get("city") as string | null) || undefined,
+                website: (formData.get("website") as string | null) || undefined,
+                bio: (formData.get("bio") as string | null) || undefined,
+                phone: (formData.get("phone") as string | null) || undefined,
+                socialLinks: socialLinks ?? undefined,
             };
             imageFile = formData.get("image") as File | null;
         } else {

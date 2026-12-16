@@ -1,5 +1,5 @@
 import ConnectedDB from "@/lib/db";
-import { Follow, User, ArticleCategory } from "@/models/Index";
+import { Follow, User, Category } from "@/models/Index";
 import { authenticate } from "@/middlewares/auth";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
 
         const qury: any = { user: user._id };
 
-        if (targetType === "author" || targetType === "articleCategory") {
+        if (targetType === "Author" || targetType === "Category") {
             qury.targetType = targetType;
         };
 
@@ -33,12 +33,12 @@ export async function GET(req: NextRequest) {
             follows.map(async (follow) => {
                 let target = null;
 
-                if (follow.targetType === "author") {
+                if (follow.targetType === "Author") {
                     target = await User.findById(follow.targetId)
                         .select("username fullname image role bio")
                         .lean()
                 } else {
-                    target = await ArticleCategory.findById(follow.targetId)
+                    target = await Category.findById(follow.targetId)
                         .select("name slug")
                         .lean()
                 };

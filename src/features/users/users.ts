@@ -202,7 +202,7 @@ const usersSlice = createSlice({
                 state.errors = null;
             })
             .addCase(updateProfile.fulfilled, (state, action) => {
-                state.isLoading = true;
+                state.isLoading = false;
                 if (action.payload.data) state.selectedUser = action.payload.data
             })
             .addCase(updateProfile.rejected, (state, action) => {

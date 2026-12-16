@@ -2,17 +2,23 @@
 import Link from 'next/link';
 import SummaryOfActivities from './SummaryOfActivities';
 import HottestTopics from './HottestTopics';
-import ProlificWriters from './ProlificWriters';
 import Footer from '@/components/modules/Footer/Footer';
+import { useAppSelector } from '@/features/hooks';
+import Loading from '../Loading/Loading';
+import { getImageSrc } from '@/utils/getImageSrc';
 
 const UserPanelBox = () => {
+    const { user, isLoading } = useAppSelector(state => state.auth);
+
     return (
-        <>
+        isLoading ? (
+            <Loading />
+        ) : (
             <div className="w-full h-95.5">
                 <div className="relative">
                     <img src="/images/profile-cover.png" alt="profile cover" />
                     <div className="lg:w-26 lg:h-26 w-20 h-20 flex items-center justify-center bg-white shadow shadow-gray-200 rounded-full absolute top-[80%] right-0 left-0 mx-auto my-0">
-                        <img src="/images/profile04.png" className='lg:w-24 lg:h-24 w-18 h-18' alt="img" />
+                        <img src={getImageSrc(user?.image)} className='lg:w-24 lg:h-24 w-18 h-18' alt="img" />
                     </div>
                 </div>
                 <div className="w-full pt-8 pb-2 xl:px-8 lg:px-4 px-2 container">
@@ -45,6 +51,9 @@ const UserPanelBox = () => {
                     <div className="mt-5">
                         <h2 className="text-center text-2xl font-IRANYekan-Bold">کجارو من</h2>
                         <p className="text-[14px] py-6 text-gray-500">در مورد خودتان در ۷۰ کلمه بنویسید این نوشته می‌تواند شامل توانایی‌ها، امیال، خواسته‌ها، علایق و فعالیت‌های شما در طول زندگی باشد و حتی می‌توانید در مورد خود اضافه گویی کنید و حتی خود را توصیف و معرفی کنید.</p>
+                        <span className='text-[14px] font-IRANYekan-bold'>
+                            {user?.bio ?? ""}
+                        </span>
                     </div>
                     {/* place of residence */}
                     <div className="mt-5">
@@ -57,15 +66,17 @@ const UserPanelBox = () => {
                         </div>
                     </div>
                     {/* summary of your activities as a Kajaro member */}
-                    <SummaryOfActivities />
+                    <SummaryOfActivities
+                        user={user}
+                    />
                     {/* hottest topics */}
                     <HottestTopics />
                     {/* most prolific writers */}
-                    <ProlificWriters />
+                    {/* <ProlificWriters /> */}
                 </div>
                 <Footer />
             </div>
-        </>
+        )
     )
 }
 

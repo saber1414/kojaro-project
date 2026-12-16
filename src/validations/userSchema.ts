@@ -76,10 +76,7 @@ export const userSchema = yup.object().shape({
         .lowercase()
         .min(3, "یوزرنیم حداقل ۳ کاراکتر")
         .max(20, "یوزرنیم حداکثر ۲۰ کاراکتر")
-        .matches(
-            /^[a-z0-9._]+$/,
-            "یوزرنیم فقط حروف کوچک، عدد، نقطه و خط زیر"
-        )
+        .matches(/^[a-z0-9._]+$/, "یوزرنیم فقط حروف کوچک، عدد، نقطه و خط زیر")
         .nullable()
         .optional(),
     bio: yup.string().trim().max(200).nullable().optional(),
@@ -87,20 +84,20 @@ export const userSchema = yup.object().shape({
     dateOfBirth: yup.string().nullable().optional(),
     email: yup
         .string()
-        .email("ایمیل معتبر نیست")
         .nullable()
-        .optional(),
+        .optional()
+        .email("ایمیل معتبر نیست"),
     phone: yup
         .string()
-        .matches(/^09\d{9}$/, "شماره موبایل باید به فرمت 09XXXXXXXXX باشد")
         .nullable()
-        .optional(),
+        .optional()
+        .matches(/^09\d{9}$/, "شماره موبایل باید به فرمت 09XXXXXXXXX باشد"),
     website: yup
         .string()
         .trim()
-        .url("آدرس وب‌سایت معتبر نیست")
         .nullable()
-        .optional(),
+        .optional()
+        .url("آدرس وب‌سایت معتبر نیست"),
     socialLinks: yup
         .object({
             instagram: yup.string().trim().nullable().optional(),

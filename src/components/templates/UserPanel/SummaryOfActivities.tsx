@@ -1,6 +1,12 @@
+import { User } from '@/types/user';
+import { timeAgo } from '@/utils/timeAgo';
 import React from 'react'
 
-const SummaryOfActivities = () => {
+type SummaryOfActivitiesProps = {
+    user: User | null;
+}
+
+const SummaryOfActivities = ({ user }:SummaryOfActivitiesProps) => {
     return (
         <div className="mt-20">
             <div className="flex items-center">
@@ -10,7 +16,7 @@ const SummaryOfActivities = () => {
             <div className="mt-5 flex items-center gap-x-4 flex-wrap gap-y-4">
                 <div className="bg-white shadow shadow-gray-200 rounded-sm sm:w-37.75 w-full h-42.5 flex flex-col items-center justify-around">
                     <svg width="24" height="24" className='fill-blueMenu' viewBox="0 0 256 256"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Z"></path></svg>
-                    <span className='font-IRANYekan-Bold'>حدود 1 ماه</span>
+                    <span className='font-IRANYekan-Bold'>{timeAgo(user?.createdAt!)}</span>
                     <span className='text-[13px] text-gray-400 font-IRANYekan-Light'>عضو کجارو بودید</span>
                 </div>
                 <div className="bg-white shadow shadow-gray-200 rounded-sm sm:w-37.75 w-full h-42.5 flex flex-col items-center justify-around">

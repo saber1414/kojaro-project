@@ -59,13 +59,13 @@ const Profile = ({ user }: GetMeProps) => {
                 onMouseLeave={() => setShowMenu(false)}
             >
                 <Link href={user.role === "admin" ? "/adminPanel" : "/userPanel"}>
-                    <img src={getImageSrc(user?.image!)} className='w-6 h-6' alt="profile img" />
+                    <img src={getImageSrc(user?.image!)} className='w-6 h-6 rounded-full' alt="profile img" />
                 </Link>
                 <div className={`absolute left-0 top-5 bg-transparent p-4 w-83 h-111.25 ${showMenu ? "visible opacity-100" : " opacity-0 invisible"}`}>
                     <div className={`absolute left-0 top-5 transition-all duration-300 origin-top-right opacity-0 ${showMenu ? "visible opacity-100" : " opacity-0 invisible"}`}>
                         <div className="w-83  bg-white rounded-sm shadow shadow-gray-200 p-4">
                             <div className="flex items-center gap-x-4">
-                                <img src={getImageSrc(user?.image!)} className='w-12 h-12' alt="profile img" />
+                                <img src={getImageSrc(user?.image!)} className='w-12 h-12 rounded-full' alt="profile img" />
                                 <span className='font-IRANYekan-Bold text-[14px] pt-2'>{user.fullname || user.username}</span>
                             </div>
                             <div className="mt-5 border border-gray-100 rounded-sm p-4">
@@ -132,7 +132,7 @@ const Profile = ({ user }: GetMeProps) => {
                                     </div>
                                 ) : (
                                     <div className="mt-5">
-                                        <Link href="userPanel" className='flex items-center gap-x-2 mb-4'>
+                                        <Link href="/userPanel" className='flex items-center gap-x-2 mb-4'>
                                             <svg width="16" height="16" viewBox="0 0 256 256"><path d="M212,76H32A12,12,0,0,0,20,88v48a100.24,100.24,0,0,0,26.73,68H32a12,12,0,0,0,0,24H208a12,12,0,0,0,0-24H193.27a100.75,100.75,0,0,0,20-32A44,44,0,0,0,256,128v-8A44.05,44.05,0,0,0,212,76Zm-16,60a76.27,76.27,0,0,1-42,68H86a76.27,76.27,0,0,1-42-68V100H196Zm36-8a20,20,0,0,1-12.57,18.55A97.17,97.17,0,0,0,220,136V101.68A20,20,0,0,1,232,120ZM68,48V24a12,12,0,0,1,24,0V48a12,12,0,0,1-24,0Zm40,0V24a12,12,0,0,1,24,0V48a12,12,0,0,1-24,0Zm40,0V24a12,12,0,0,1,24,0V48a12,12,0,0,1-24,0Z"></path></svg>
                                             <span className='text-[13px] font-IRANYekan-Bold'>کجارو من</span>
                                         </Link>

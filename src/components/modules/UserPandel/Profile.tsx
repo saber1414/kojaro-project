@@ -1,3 +1,6 @@
+"use client"
+import { useAppSelector } from '@/features/hooks';
+import { getImageSrc } from '@/utils/getImageSrc';
 import Link from 'next/link'
 
 type ProfileProps = {
@@ -6,12 +9,14 @@ type ProfileProps = {
 }
 
 const Profile = ({title, description}: ProfileProps) => {
+    const { user } = useAppSelector(state => state.auth);
+
     return (
         <>
             <div className="relative">
                 <img src="/images/profile-cover.png" alt="profile cover" />
                 <div className="lg:w-26 lg:h-26 w-20 h-20 flex items-center justify-center bg-white shadow shadow-gray-200 rounded-full absolute top-[80%] right-0 left-0 mx-auto my-0">
-                    <img src="/images/profile04.png" className='lg:w-24 lg:h-24 w-18 h-18' alt="img" />
+                    <img src={getImageSrc(user?.image)} className='lg:w-24 lg:h-24 w-18 h-18' alt="img" />
                 </div>
             </div>
             <div className="w-full pt-8 pb-2 xl:px-8 lg:px-4 px-2 container">

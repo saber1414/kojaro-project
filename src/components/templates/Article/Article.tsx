@@ -340,6 +340,10 @@ const ArticleBox = () => {
             <ArticleBoxMobile
               scrollToCommentBox={scrollToCommentBox}
               progress={progress}
+              article={article!}
+              isLoading={isLoading}
+              reactionHandle={reactionHandle}
+              reaction={reaction!}
             />
           </div>
           <div className='2xl:basis-[20%] xl:basis-[25%] lg:basis-[30%] basis-0 hidden lg:block mt-35'>
@@ -349,7 +353,7 @@ const ArticleBox = () => {
             </div>
           </div>
           {/* mobile */}
-          <div className="mt-10 pr-8 block lg:hidden">
+          <div className="mt-10 lg:pr-8 pr-0 block lg:hidden">
             <Advertisement />
             <LatestContent />
           </div>
@@ -370,6 +374,11 @@ const ArticleBox = () => {
           scrollToCommentBox={scrollToCommentBox}
           progress={progress}
           showModal={() => setIsBookmark(true)}
+          reactionHandle={reactionHandle}
+          reaction={reaction!}
+          loadingReaction={loadingReaction}
+          articleComment={article}
+          isArticleBookmarked={isArticleBookmarked!}
         />
         {/* show bookmark */}
         {

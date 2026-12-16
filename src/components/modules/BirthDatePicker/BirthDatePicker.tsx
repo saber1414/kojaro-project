@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react'
 
 type BirthDatePickerPros = {
-    onchage?: (date: { year: string, month: string, day: string } | null) => void;
+    onchage: (date: { year: string, month: string, day: string } | null) => void;
     defaultValue?: { year: string, month: string, day: string };
     placeholder?: string;
     className?: string;
@@ -124,7 +124,7 @@ const BirthDatePicker = ({ onchage, defaultValue, className, required }: BirthDa
     useEffect(() => {
         if (year && month && day) {
             if (validateDate()) {
-                setBirthDate(`${year}/${month}/${day}`)
+                setBirthDate(`${year}/${month}/${day}`); 
             } else {
                 setBirthDate("")
             }

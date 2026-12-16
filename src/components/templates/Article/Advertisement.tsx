@@ -2,7 +2,7 @@
 import AdvertisementSkeleton from '@/components/modules/Skeleton/AdvertisementSkeleton'
 import { useAppSelector } from '@/features/hooks'
 import Link from 'next/link'
-import React, { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 
 const Advertisement = () => {
     const { isLoading, advertisement } = useAppSelector(state => state.advertisement);
@@ -33,11 +33,15 @@ const Advertisement = () => {
                                 isLoading ? (
                                     <AdvertisementSkeleton />
                                 ) : (
-                                    advertisementArticle.map((ads) => (
-                                        <Link key={ads._id} href={`${ads.link}`} target='_blank' className='mt-1 w-full'>
-                                            <img src={ads.image} className='rounded-sm w-[inherit]' alt="advertisement" />
-                                        </Link>
-                                    ))
+                                    <div className="lg:block flex items-center gap-x-2 sm:flex-nowrap flex-wrap">
+                                        {
+                                            advertisementArticle.map((ads) => (
+                                                <Link key={ads._id} href={`${ads.link}`} target='_blank' className='mt-1 w-full'>
+                                                    <img src={ads.image} className='rounded-sm w-[inherit]' alt="advertisement" />
+                                                </Link>
+                                            ))
+                                        }
+                                    </div>
                                 )
                             }
                         </>
