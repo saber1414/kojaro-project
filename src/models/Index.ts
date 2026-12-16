@@ -11,7 +11,8 @@ import BookmarkModel from "./Bookmark";
 import ArticleReactionModel from "./ArticleReaction";
 import NotificationModel from "./Notification";
 import TicketModel from "./Ticket";
-import ShowcaseModel from "./Showcase"
+import ShowcaseModel from "./Showcase";
+import ReelsModels from "./Reels";
 
 export const User = UserModel;
 export const OTP = OTPModel;
@@ -27,3 +28,4 @@ export const ArticleReaction = ArticleReactionModel;
 export const Notification = NotificationModel;
 export const Ticket = TicketModel;
 export const Showcase = ShowcaseModel;
+export const Reels = ReelsModels;
