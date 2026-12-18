@@ -14,6 +14,7 @@ import menuReducer from "./menus/menus";
 import ticketReducer from "./tickets/tickets";
 import advertisementReducer from "./advertisement/advertisement";
 import showcasesReducer from "@/features/showcases/showcases";
+import reelsReducer from "@/features/reels/reels";
 
 export const store = configureStore({
     reducer: {
@@ -32,6 +33,7 @@ export const store = configureStore({
         tickets: ticketReducer,
         advertisement: advertisementReducer,
         showcases: showcasesReducer,
+        reels: reelsReducer,
     },
     devTools: process.env.NODE_ENV !== "production"
 });

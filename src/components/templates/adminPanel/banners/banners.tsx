@@ -225,7 +225,7 @@ const BannersList = () => {
                     <div className="mt-10 bg-white p-4 rounded-lg">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-x-4">
-                                <h4 className='text-[14px] font-IRANYekan-Bold'>کل مقالات</h4>
+                                <h4 className='text-[14px] font-IRANYekan-Bold'>کل بنرها</h4>
                                 <button
                                     type="button"
                                     onClick={handleDeleteBanners}

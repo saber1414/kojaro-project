@@ -32,21 +32,32 @@ export const fetchReels = createAsyncThunk("reels/fetchReels", async (_, { rejec
     }
 });
 
-export const createReels = createAsyncThunk("reels/createReels", async (formData: FormData, { rejectWithValue }) => {
-    try {
-        const response = await axios.post("/api/reels", formData, {
-            withCredentials: true,
-            headers: { "Content-Type": "multipart/form-data" }
-        });
-
-        return response.data;
-    } catch (err: any) {
-        const axiosError = err as AxiosError<any>;
-        return rejectWithValue(
-            axiosError.response?.data?.message || "خطا در آپلود ریلز"
-        )
+export const createReels = createAsyncThunk(
+    "reels/createReels",
+    async (
+        { formData, onProgress }: { formData: FormData; onProgress?: (percent: number) => void },
+        { rejectWithValue }
+    ) => {
+        try {
+            const response = await axios.post("/api/reels", formData, {
+                withCredentials: true,
+                headers: { "Content-Type": "multipart/form-data" },
+                onUploadProgress: (progressEvent) => {
+                    if (progressEvent.total) {
+                        const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+                        onProgress?.(percent);
+                    }
+                },
+            });
+            return response.data;
+        } catch (err: any) {
+            const axiosError = err as AxiosError<any>;
+            return rejectWithValue(
+                axiosError.response?.data?.message || "خطا در آپلود ریلز"
+            );
+        }
     }
-});
+);
 
 export const editReels = createAsyncThunk("reels/editReels", async (
     { _id, formData }: { _id: string, formData: FormData }, { rejectWithValue }
@@ -166,7 +177,7 @@ const reelsSlice = createSlice({
                 state.isUpdated = false;
                 state.successMessage = action.payload.message || "ریلز با موفقیت حذف شد";
 
-                const id = action.meta.arg; 
+                const id = action.meta.arg;
                 state.reels = state.reels.filter((reel) => reel._id !== id);
                 if (state.selectedReel?._id === id) state.selectedReel = null;
             })
