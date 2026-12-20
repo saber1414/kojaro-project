@@ -1,6 +1,6 @@
 "use client"
 import Search from '@/components/modules/AdminPanel/Search/Search'
-import React, { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Reels from './Reels';
 import UploadReel from './UploadReel';
 import EditReel from './EditReel';
@@ -10,6 +10,7 @@ import { deleteReels, fetchReels, deleteReel } from '@/features/reels/reels';
 import TableSkeleton from '@/components/modules/AdminPanel/TableSkeleton/TableSkeleton';
 import EmptyPage from '@/components/modules/AdminPanel/EmptyPage/EmptyPage';
 import toast from 'react-hot-toast';
+import { useReactionItems } from '@/hooks/useRecentCount';
 
 const ReelsList = () => {
     const dispatch = useAppDispatch();
@@ -25,6 +26,7 @@ const ReelsList = () => {
     const [page, setPage] = useState<number>(1);
     const [limit, setLimit] = useState<number>(10);
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
+    const newReelsCount = useReactionItems(reels, 7);
 
     useEffect(() => {
         dispatch(fetchReels()).unwrap()
@@ -148,7 +150,7 @@ const ReelsList = () => {
                     </div>
                     <div>
                         <span className='text-[14px] text-gray-icon font-IRANYekan-Bold'>کل ریلزها</span>
-                        <p className='pt-2 text-[13px] font-IRANYekan-Bold'>تعداد: 0</p>
+                        <p className='pt-2 text-[13px] font-IRANYekan-Bold'>تعداد: {reels.length}</p>
                     </div>
                 </div>
                 <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
@@ -161,7 +163,7 @@ const ReelsList = () => {
                     </div>
                     <div>
                         <span className='text-[14px] text-gray-icon font-IRANYekan-Bold'>ریلز جدید</span>
-                        <p className='pt-2 text-[13px] font-IRANYekan-Bold'>تعداد: {0}</p>
+                        <p className='pt-2 text-[13px] font-IRANYekan-Bold'>تعداد: {newReelsCount}</p>
                     </div>
                 </div>
                 <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">

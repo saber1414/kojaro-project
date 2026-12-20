@@ -1,4 +1,4 @@
-export type FollowTargetType = "User" | "ArticleCategory";
+export type FollowTargetType = "User" | "Category";
 
 export interface FollowTargetAuthor {
     _id: string;

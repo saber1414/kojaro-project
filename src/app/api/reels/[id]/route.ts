@@ -115,7 +115,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
 
         const updateReels = await Reels.findByIdAndUpdate(
             id,
-            updated,
+            { $set: updated },
             { new: true }
         ).lean();
 

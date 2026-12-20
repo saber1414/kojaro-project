@@ -1,234 +1,276 @@
 import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 import axios, { AxiosError } from "axios";
 import { Pagination } from "@/types/pagination";
-import { FollowItem, FeedArticle, FollowTargetType } from "@/types/follow";
+import { FeedArticle, FollowTargetType } from "@/types/follow";
 
 export interface FollowState {
-    myFollows: FollowItem[];
     feedArticles: FeedArticle[];
     feedPagination: Pagination | null;
     isFollowingMap: Record<string, boolean>;
     pendingMap: Record<string, boolean>;
     countsMap: Record<string, number>;
     isLoading: boolean;
-    isChecking: boolean;
     error: string | null;
     successMessage: string | null;
-};
+}
 
 const initialState: FollowState = {
-    myFollows: [],
     feedArticles: [],
     feedPagination: null,
     pendingMap: {},
     isFollowingMap: {},
     countsMap: {},
     isLoading: false,
-    isChecking: false,
     error: null,
-    successMessage: null
+    successMessage: null,
 };
 
-export const makeKey = (targetType: FollowTargetType, targetId: string) => `${targetType}:${targetId}`;
+export const makeKey = (targetType: FollowTargetType, targetId: string) =>
+    `${targetType}:${targetId}`;
 
-export const followTarget = createAsyncThunk("follows/followTarget", async (
-    { targetType, targetId }: { targetType: FollowTargetType, targetId: string },
-    { rejectWithValue }
-) => {
-    try {
-        const response = await axios.post("/api/follows", { targetType, targetId }, { withCredentials: true });
-        return { ...response.data, targetType, targetId };
-    } catch (err: any) {
-        const axiosError = err as AxiosError<any>;
-        return rejectWithValue(axiosError.response?.data?.message);
-    }
-});
-
-export const unfollowTarget = createAsyncThunk("follows/unfollowTarget", async (
-    { targetType, targetId }: { targetType: FollowTargetType, targetId: string },
-    { rejectWithValue }
-) => {
-    try {
-        const response = await axios.delete("/api/follows", { data: { targetType, targetId }, withCredentials: true });
-        return { ...response.data, targetType, targetId }
-    } catch (err: any) {
-        const axiosError = err as AxiosError<any>;
-        return rejectWithValue(axiosError.response?.data?.message);
-    }
-});
-
-export const fetchMyFollows = createAsyncThunk("follows/fetchMyFollows", async (
-    params: { targetType?: FollowTargetType } = {},
-    { rejectWithValue }
-) => {
-    try {
-        const qury = new URLSearchParams();
-
-        if (params.targetType) qury.append("targetType", params.targetType);
-
-        const response = await axios.get(`/api/follows/me?${qury.toString()}`, { withCredentials: true });
-        return response.data;
-    } catch (err: any) {
-        const axiosError = err as AxiosError<any>;
-        return rejectWithValue(axiosError.response?.data?.message);
-    }
-});
-
-export const checkFollow = createAsyncThunk("follows/checkFollow", async (
-    { targetType, targetId }: { targetType: FollowTargetType, targetId: string },
-    { rejectWithValue }
-) => {
-    try {
-        const response = await axios.get(`/api/follows/check?targetType=${targetType}&targetId=${targetId}`, { withCredentials: true });
-        return {
-            targetType,
-            targetId,
-            isFollowing: response.data?.data?.isFollowing ?? false
+export const followTarget = createAsyncThunk(
+    "follows/followTarget",
+    async (
+        { targetType, targetId }: { targetType: FollowTargetType; targetId: string },
+        { rejectWithValue }
+    ) => {
+        try {
+            const response = await axios.post(
+                "/api/follows",
+                { targetType, targetId },
+                { withCredentials: true }
+            );
+            return { ...response.data, targetType, targetId };
+        } catch (err: any) {
+            const axiosError = err as AxiosError<any>;
+            return rejectWithValue(
+                axiosError.response?.data?.message ?? "خطا در دنبال کردن"
+            );
         }
-    } catch (err: any) {
-        const axiosError = err as AxiosError<any>;
-        return rejectWithValue(axiosError.response?.data?.message);
     }
-});
+);
 
-export const fetchFollowCount = createAsyncThunk("follows/fetchFollowCount", async (
-    { targetType, targetId }: { targetType: FollowTargetType, targetId: string },
-    { rejectWithValue }
-) => {
-    try {
-        const response = await axios.get(`/api/follows/count?targetType=${targetType}&targetId=${targetId}`, { withCredentials: true });
-        return {
-            targetType,
-            targetId,
-            count: response.data?.data?.count ?? 0
+export const unfollowTarget = createAsyncThunk(
+    "follows/unfollowTarget",
+    async (
+        { targetType, targetId }: { targetType: FollowTargetType; targetId: string },
+        { rejectWithValue }
+    ) => {
+        try {
+            const response = await axios.delete("/api/follows", {
+                data: { targetType, targetId },
+                withCredentials: true,
+            });
+            return { ...response.data, targetType, targetId };
+        } catch (err: any) {
+            const axiosError = err as AxiosError<any>;
+            return rejectWithValue(
+                axiosError.response?.data?.message ?? "خطا در لغو دنبال کردن"
+            );
         }
-    } catch (err: any) {
-        const axiosError = err as AxiosError<any>;
-        return rejectWithValue(axiosError.response?.data?.message);
     }
-});
+);
+
+export const checkFollow = createAsyncThunk(
+    "follows/checkFollow",
+    async (
+        { targetType, targetId }: { targetType: FollowTargetType; targetId: string },
+        { rejectWithValue }
+    ) => {
+        try {
+            const response = await axios.get(
+                `/api/follows/check?targetType=${targetType}&targetId=${targetId}`,
+                { withCredentials: true }
+            );
+            return {
+                targetType,
+                targetId,
+                isFollowing:
+                    response.data?.data?.isFollow ??
+                    response.data?.data?.isFollowing ??
+                    false,
+            };
+        } catch (err: any) {
+            const axiosError = err as AxiosError<any>;
+            return rejectWithValue(
+                axiosError.response?.data?.message ?? "خطا در بررسی دنبال کردن"
+            );
+        }
+    }
+);
+
+export const fetchFollowCount = createAsyncThunk(
+    "follows/fetchFollowCount",
+    async (
+        { targetType, targetId }: { targetType: FollowTargetType; targetId: string },
+        { rejectWithValue }
+    ) => {
+        try {
+            const response = await axios.get(
+                `/api/follows/count?targetType=${targetType}&targetId=${targetId}`,
+                { withCredentials: true }
+            );
+            return {
+                targetType,
+                targetId,
+                count: response.data?.data?.count ?? 0,
+            };
+        } catch (err: any) {
+            const axiosError = err as AxiosError<any>;
+            return rejectWithValue(
+                axiosError.response?.data?.message ?? "خطا در دریافت تعداد دنبال‌کنندگان"
+            );
+        }
+    }
+);
 
 export const fetchFollowFeed = createAsyncThunk<
     { data: { articles: FeedArticle[]; pagination: Pagination } },
     { page?: number; limit?: number },
     { rejectValue: string }
->("follows/fetchFollowFeed", async (params, { rejectWithValue }) => {
-    try {
-        const q = new URLSearchParams();
-        if (params.page) q.append("page", String(params.page));
-        if (params.limit) q.append("limit", String(params.limit));
+>(
+    "follows/fetchFollowFeed",
+    async (params = {}, { rejectWithValue }) => {
+        try {
+            const q = new URLSearchParams();
+            if (params.page) q.append("page", String(params.page));
+            if (params.limit) q.append("limit", String(params.limit));
 
-        const response = await axios.get(`/api/follows/feed?${q}`, {
-            withCredentials: true,
-        });
-        return response.data;
-    } catch (err) {
-        const e = err as AxiosError<{ message?: string }>;
-        return rejectWithValue(e.response?.data?.message ?? "خطای شبکه");
+            const response = await axios.get(`/api/follows/feed?${q}`, {
+                withCredentials: true,
+            });
+            return response.data;
+        } catch (err) {
+            const e = err as AxiosError<{ message?: string }>;
+            return rejectWithValue(e.response?.data?.message ?? "خطای شبکه");
+        }
     }
-});
+);
 
 const followsSlice = createSlice({
     name: "follows",
     initialState,
     reducers: {
-        clearFollowsError: (status) => {
-            status.error = null;
+        clearFollowsError: (state) => {
+            state.error = null;
         },
-        clearSuccessMessage: (status) => {
-            status.successMessage = null;
+        clearSuccessMessage: (state) => {
+            state.successMessage = null;
         },
-        setIsFollowing: (state, action: PayloadAction<{ targetType: FollowTargetType, targetId: string, isFollowing: boolean }>) => {
+        setIsFollowing: (
+            state,
+            action: PayloadAction<{
+                targetType: FollowTargetType;
+                targetId: string;
+                isFollowing: boolean;
+            }>
+        ) => {
             const { targetType, targetId, isFollowing } = action.payload;
             state.isFollowingMap[makeKey(targetType, targetId)] = isFollowing;
-        }
+        },
     },
     extraReducers(builder) {
         builder
             .addCase(followTarget.pending, (state, action) => {
                 const { targetType, targetId } = action.meta.arg;
+                const key = makeKey(targetType, targetId);
 
-                state.pendingMap[makeKey(targetType, targetId)] = true;
+                state.pendingMap[key] = true;
                 state.error = null;
                 state.successMessage = null;
+
+                state.isFollowingMap[key] = true;
+                state.countsMap[key] = (state.countsMap[key] ?? 0) + 1;
             })
             .addCase(followTarget.fulfilled, (state, action) => {
                 const { targetType, targetId } = action.meta.arg;
                 const key = makeKey(targetType, targetId);
 
                 state.pendingMap[key] = false;
-                state.successMessage = action.payload.message;
+                state.successMessage = action.payload.message ?? "دنبال شد";
                 state.isFollowingMap[key] = true;
-                state.countsMap[key] = (state.countsMap[key] ?? 0) + 1;
             })
             .addCase(followTarget.rejected, (state, action) => {
                 const { targetType, targetId } = action.meta.arg;
+                const key = makeKey(targetType, targetId);
 
-                state.pendingMap[makeKey(targetType, targetId)] = false;
-                state.error = (action.payload as string) ?? action.error.message ?? "خطای ناشناخته";
+                state.pendingMap[key] = false;
+                state.error =
+                    (action.payload as string) ??
+                    action.error.message ??
+                    "خطای ناشناخته";
+
+                state.isFollowingMap[key] = false;
+                state.countsMap[key] = Math.max(0, (state.countsMap[key] ?? 1) - 1);
             })
             .addCase(unfollowTarget.pending, (state, action) => {
                 const { targetType, targetId } = action.meta.arg;
+                const key = makeKey(targetType, targetId);
 
-                state.pendingMap[makeKey(targetType, targetId)] = true;
+                state.pendingMap[key] = true;
                 state.error = null;
                 state.successMessage = null;
+
+                state.isFollowingMap[key] = false;
+                state.countsMap[key] = Math.max(0, (state.countsMap[key] ?? 1) - 1);
             })
             .addCase(unfollowTarget.fulfilled, (state, action) => {
                 const { targetType, targetId } = action.meta.arg;
                 const key = makeKey(targetType, targetId);
-                
+
                 state.pendingMap[key] = false;
-                state.successMessage = action.payload.message;
+                state.successMessage = action.payload.message ?? "لغو دنبال کردن شد";
                 state.isFollowingMap[key] = false;
-                state.countsMap[key] = Math.max(0, (state.countsMap[key] ?? 1) - 1);
-                state.myFollows = state.myFollows.filter(
-                    (f) => !(f.targetType === targetType && f.targetId === targetId)
-                );
+
+                state.feedArticles = [];
+                state.feedPagination = null;
             })
             .addCase(unfollowTarget.rejected, (state, action) => {
                 const { targetType, targetId } = action.meta.arg;
-                state.pendingMap[makeKey(targetType, targetId)] = false;
-                state.error = (action.payload as string) ?? action.error.message ?? "خطای ناشناخته";
-            })
-            .addCase(fetchMyFollows.pending, (state) => {
-                state.isLoading = true;
-                state.error = null;
-            })
-            .addCase(fetchMyFollows.fulfilled, (state, action) => {
-                state.isLoading = false;
-                state.myFollows = action.payload.data || [];
+                const key = makeKey(targetType, targetId);
 
-                for (const item of state.myFollows) {
-                    const key = makeKey(item.targetType, item.targetId);
-                    state.isFollowingMap[key] = true;
-                }
-            })
-            .addCase(fetchMyFollows.rejected, (state, action) => {
-                state.isLoading = false;
-                state.error = action.payload as string;
+                state.pendingMap[key] = false;
+                state.error =
+                    (action.payload as string) ??
+                    action.error.message ??
+                    "خطای ناشناخته";
+
+                state.isFollowingMap[key] = true;
+                state.countsMap[key] = (state.countsMap[key] ?? 0) + 1;
             })
             .addCase(checkFollow.pending, (state) => {
-                state.isChecking = true;
                 state.error = null;
             })
             .addCase(checkFollow.fulfilled, (state, action) => {
-                state.isChecking = false;
                 const { targetType, targetId, isFollowing } = action.payload;
-                state.isFollowingMap[makeKey(targetType, targetId)] = isFollowing;
+                const key = makeKey(targetType, targetId);
+
+                if (state.pendingMap[key]) return;
+
+                state.isFollowingMap[key] = isFollowing;
             })
             .addCase(checkFollow.rejected, (state, action) => {
-                state.isChecking = false;
-                state.error = (action.payload as string) ?? action.error.message ?? "خطای ناشناخته";
+                state.error =
+                    (action.payload as string) ??
+                    action.error.message ??
+                    "خطای ناشناخته";
             })
-            .addCase(fetchFollowCount.pending, (state, action) => {
-                state.isChecking = true;
+            .addCase(fetchFollowCount.pending, (state) => {
                 state.error = null;
             })
             .addCase(fetchFollowCount.fulfilled, (state, action) => {
-                state.isChecking = false;
                 const { targetType, targetId, count } = action.payload;
-                state.countsMap[makeKey(targetType, targetId)] = count;
+                const key = makeKey(targetType, targetId);
+
+                if (state.pendingMap[key]) return;
+
+                state.countsMap[key] = count;
+            })
+            .addCase(fetchFollowCount.rejected, (state, action) => {
+                state.error =
+                    (action.payload as string) ??
+                    action.error.message ??
+                    "خطای ناشناخته";
             })
             .addCase(fetchFollowFeed.pending, (state) => {
                 state.isLoading = true;
@@ -246,5 +288,7 @@ const followsSlice = createSlice({
     },
 });
 
-export const { clearFollowsError, clearSuccessMessage, setIsFollowing } = followsSlice.actions;
+export const { clearFollowsError, clearSuccessMessage, setIsFollowing } =
+    followsSlice.actions;
+
 export default followsSlice.reducer;

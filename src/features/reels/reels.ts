@@ -60,14 +60,19 @@ export const createReels = createAsyncThunk(
 );
 
 export const editReels = createAsyncThunk("reels/editReels", async (
-    { _id, formData }: { _id: string, formData: FormData }, { rejectWithValue }
+    { _id, formData, onProgress }: { _id: string, formData: FormData, onProgress: (preact: number) => void }, { rejectWithValue }
 ) => {
     try {
         const response = await axios.put(`/api/reels/${_id}`, formData, {
             withCredentials: true,
-            headers: { "Content-Type": "multipart/form-data" }
+            headers: { "Content-Type": "multipart/form-data" },
+            onUploadProgress: (progressEvent) => {
+                if (progressEvent.total) {
+                    const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+                    onProgress?.(percent)
+                }
+            }
         });
-
         return response.data;
     } catch (err: any) {
         const axiosError = err as AxiosError<any>;

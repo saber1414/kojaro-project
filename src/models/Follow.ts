@@ -1,23 +1,32 @@
-import { Schema, model, models, InferSchemaType } from "mongoose";
-import { FOLLOW_TARGET_TYPES } from "@/utils/follow";
+import { Schema, Document, Types, model, models } from "mongoose";
 
-const schema = new Schema(
+export type FollowTargetType = "User" | "Category";
+export interface IFollow extends Document {
+  targetId: Types.ObjectId;
+  targetType: FollowTargetType;
+  user: Types.ObjectId;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const schema: Schema<IFollow> = new Schema(
   {
+    targetId: {
+      type: Schema.Types.ObjectId,
+      required: true,
+      refPath: "targetType",
+    },
+    targetType: {
+      type: String,
+      required: true,
+      enum: ["User", "Category"],
+      default: "Category",
+    },
     user: {
       type: Schema.Types.ObjectId,
       ref: "User",
       required: true,
       index: true,
-    },
-    targetType: {
-      type: String,
-      enum: FOLLOW_TARGET_TYPES,
-      required: true,
-    },
-    targetId: {
-      type: Schema.Types.ObjectId,
-      required: true,
-      refPath: "targetType",
     },
   },
   { timestamps: true }
@@ -25,9 +34,5 @@ const schema = new Schema(
 
 schema.index({ user: 1, targetType: 1, targetId: 1 }, { unique: true });
 
-schema.index({ targetType: 1, targetId: 1 });
-
-export type IFollow = InferSchemaType<typeof schema> & { _id: Schema.Types.ObjectId };
-
-const FollowModel = models.Follow || model("Follow", schema);
+const FollowModel = models.Follow || model<IFollow>("Follow", schema);
 export default FollowModel;

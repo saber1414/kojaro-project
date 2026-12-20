@@ -1,166 +1,122 @@
 import ConnectedDB from "@/lib/db";
 import { Follow, User, Category } from "@/models/Index";
 import { authenticate } from "@/middlewares/auth";
-import { followSchema } from "@/validations/followSchema";
 import { NextRequest, NextResponse } from "next/server";
-import * as yup from "yup";
-import { FollowTargetType } from "@/utils/follow";
+import { followSchema } from "@/validations/followSchema";
 
 export async function POST(req: NextRequest) {
-  try {
-    await ConnectedDB();
-
-    const user = await authenticate(req);
-    if (!user) {
-      return NextResponse.json(
-        { success: false, message: "لطفا وارد حساب کاربری خود شوید" },
-        { status: 401 }
-      );
-    }
-
-    const body = await req.json();
-
-    let data: { targetType: FollowTargetType; targetId: string };
     try {
-      data = await followSchema.validate(body, {
-        abortEarly: false,
-        stripUnknown: true,
-      });
-    } catch (err) {
-      if (err instanceof yup.ValidationError) {
-        return NextResponse.json(
-          {
+        await ConnectedDB();
+
+        const user = await authenticate(req);
+        if (!user) {
+            return NextResponse.json({
+                success: false,
+                message: "خطا در دنبال کردن"
+            }, { status: 401 })
+        };
+
+        const body = await req.json();
+
+        const { targetId, targetType } = body;
+
+        try {
+            await followSchema.validate(body, { abortEarly: false })
+        } catch {
+            return NextResponse.json({
+                success: false,
+                message: "داده های ورودی معتبر نیست"
+            }, { status: 400 })
+        };
+
+        if (targetType === "User" && targetId === user._id.toString()) {
+            return NextResponse.json({
+                success: false,
+                message: "شما نمی توانید خودتان را دنبال کنید"
+            }, { status: 400 })
+        };
+
+        const targetExists = targetType === "User"
+            ? await User.exists({ _id: targetId })
+            : await Category.exists({ _id: targetId });
+
+        if (!targetExists) {
+            return NextResponse.json({
+                success: false,
+                message: targetType === "User" ? "نویسنده یافت نشد" : "دسته‌بندی یافت نشد"
+            }, { status: 404 })
+        };
+
+        const following = await Follow.create({
+            user: user._id,
+            targetType,
+            targetId
+        });
+
+        return NextResponse.json({
+            success: true,
+            message: `${targetType === "User" ? "کاربر دنبال شد" : "دسته بندی دنبال شد"}`,
+            data: following
+        }, { status: 201 })
+    } catch (err: any) {
+        return NextResponse.json({
             success: false,
-            message: "داده‌های ورودی نامعتبر است",
-            errors: err.errors,
-          },
-          { status: 400 }
-        );
-      }
-      throw err;
+            message: "خطا در دنبال کردن"
+        }, { status: 500 })
     }
-
-    const { targetType, targetId } = data;
-
-    if (targetType === "User" && targetId === user._id.toString()) {
-      return NextResponse.json(
-        { success: false, message: "نمی توانید خودتان را دنبال کنید" },
-        { status: 400 }
-      );
-    }
-
-    const targetExists =
-      targetType === "User"
-        ? await User.exists({ _id: targetId })
-        : await Category.exists({ _id: targetId });
-
-    if (!targetExists) {
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            targetType === "User" ? "نویسنده یافت نشد" : "دسته‌بندی یافت نشد",
-        },
-        { status: 404 }
-      );
-    };
-
-    try {
-      const follow = await Follow.create({
-        user: user._id,
-        targetType,
-        targetId,
-      });
-
-      return NextResponse.json(
-        {
-          success: true,
-          message:
-            targetType === "User" ? "نویسنده دنبال شد" : "دسته‌بندی دنبال شد",
-          data: follow,
-        },
-        { status: 201 }
-      );
-    } catch (err: unknown) {
-      if (
-        typeof err === "object" &&
-        err !== null &&
-        (err as { code?: number }).code === 11000
-      ) {
-        return NextResponse.json(
-          { success: false, message: "قبلاً این مورد را دنبال کرده‌اید" },
-          { status: 409 }
-        );
-      }
-      throw err;
-    }
-  } catch (err: unknown) {
-    console.error("Error Follow =>", err);
-    return NextResponse.json(
-      { success: false, message: "خطا در دنبال کردن" },
-      { status: 500 }
-    );
-  }
 };
 
 export async function DELETE(req: NextRequest) {
-  try {
-    await ConnectedDB();
-
-    const user = await authenticate(req);
-    if (!user) {
-      return NextResponse.json(
-        { success: false, message: "لطفا وارد حساب کاربری خود شوید" },
-        { status: 401 }
-      );
-    }
-
-    const body = await req.json();
-
-    let data: { targetType: FollowTargetType; targetId: string };
     try {
-      data = await followSchema.validate(body, {
-        abortEarly: false,
-        stripUnknown: true,
-      });
+        await ConnectedDB();
+
+        const user = await authenticate(req);
+        if (!user) {
+            return NextResponse.json({
+                success: false,
+                message: "لطفاً وارد حساب کاربری خود شوید"
+            }, { status: 401 })
+        };
+
+        const body = await req.json();
+
+        const { targetType, targetId } = body;
+
+        try {
+            await followSchema.validate(body, { abortEarly: false })
+        } catch {
+            return NextResponse.json({
+                success: false,
+                message: "داده های ورودی معتبر نمی باشد"
+            }, { status: 400 })
+        };
+
+        const deleted = await Follow.findOneAndDelete({
+            user: user._id,
+            targetType,
+            targetId
+        });
+
+        if (!deleted) {
+            return NextResponse.json({
+                success: false,
+                message: `${targetType === "User"
+                    ? "شما این نویسنده را دنبال نکرده اید"
+                    : "شما این دسته بندی را دنبال نکرده اید"}`
+            }, { status: 404 })
+        };
+
+        return NextResponse.json({
+            success: true,
+            message: targetType === "User"
+                ? "لغو دنبال کردن کاربر انجام شد"
+                : "لغو دنبال کردن دسته انجام شد",
+            data: deleted,
+        }, { status: 200 })
     } catch (err) {
-      if (err instanceof yup.ValidationError) {
-        return NextResponse.json(
-          {
+        return NextResponse.json({
             success: false,
-            message: "داده‌های ورودی نامعتبر است",
-            errors: err.errors,
-          },
-          { status: 400 }
-        );
-      }
-      throw err;
+            message: "خطا در لغو دنبال کردن"
+        }, { status: 500 })
     }
-
-    const { targetType, targetId } = data;
-
-    const unfollow = await Follow.findOneAndDelete({
-      user: user._id,
-      targetType,
-      targetId,
-    });
-
-    if (!unfollow) {
-      return NextResponse.json(
-        { success: false, message: "این مورد را دنبال نکرده‌اید" },
-        { status: 404 }
-      );
-    }
-
-    return NextResponse.json(
-      { success: true, message: "آنفالو انجام شد" },
-      { status: 200 }
-    );
-  } catch (err: unknown) {
-    console.error("Error unfollow =>", err);
-    return NextResponse.json(
-      { success: false, message: "خطا در آنفالو" },
-      { status: 500 }
-    );
-  }
 };

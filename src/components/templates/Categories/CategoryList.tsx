@@ -14,7 +14,8 @@ const CategoryList = () => {
     const params = useParams();
     const rawSlug = params?.slug;
     const slug = Array.isArray(rawSlug) ? rawSlug[0] : rawSlug;
-    const [isChecking, setIsChecking] = useState(false);
+
+    const [isCheckingLocal, setIsCheckingLocal] = useState(true);
 
     const currentMenu = useMemo(
         () => (slug ? findMenuBySlug(menus, slug) : null),
@@ -22,29 +23,30 @@ const CategoryList = () => {
     );
 
     const targetId = currentMenu?._id;
-    const followKey = targetId ? makeKey("ArticleCategory", targetId) : "";
-    const followerCount = followKey ? countsMap[followKey] ?? 0 : null;
+    const followKey = targetId ? makeKey("Category", targetId) : "";
+    const followerCount = followKey ? countsMap[followKey] : undefined;
     const isFollowing = followKey ? Boolean(isFollowingMap[followKey]) : false;
     const isPending = followKey ? Boolean(pendingMap?.[followKey]) : false;
 
     useEffect(() => {
         if (!targetId) return;
-        setIsChecking(true);
+        setIsCheckingLocal(true);
         Promise.all([
-            dispatch(fetchFollowCount({ targetType: "ArticleCategory", targetId })),
-            dispatch(checkFollow({ targetType: "ArticleCategory", targetId })),
-        ]).finally(() => setIsChecking(false));
+            dispatch(fetchFollowCount({ targetType: "Category", targetId })),
+            dispatch(checkFollow({ targetType: "Category", targetId })),
+        ]).finally(() => setIsCheckingLocal(false));
     }, [targetId, dispatch]);
 
     const isTogglingRef = useRef(false);
+
     const handleFollowToggle = async () => {
         if (!targetId || isTogglingRef.current) return;
         isTogglingRef.current = true;
         try {
             if (isFollowing) {
-                await dispatch(unfollowTarget({ targetType: "ArticleCategory", targetId })).unwrap();
+                await dispatch(unfollowTarget({ targetType: "Category", targetId })).unwrap();
             } else {
-                await dispatch(followTarget({ targetType: "ArticleCategory", targetId })).unwrap();
+                await dispatch(followTarget({ targetType: "Category", targetId })).unwrap();
             }
         } catch (err) {
             toast.error(typeof err === "string" ? err : "خطا در عملیات");
@@ -53,9 +55,13 @@ const CategoryList = () => {
         }
     };
 
-    if (!currentMenu) {
+    if (!menus.length) {
         return <div className="px-8 mt-5 text-dark2">در حال بارگذاری...</div>;
-    };
+    }
+
+    if (!currentMenu) {
+        return <div className="px-8 mt-5 text-dark2">دسته‌بندی یافت نشد</div>;
+    }
 
     return (
         <div className="px-8">
@@ -63,18 +69,19 @@ const CategoryList = () => {
                 <h3 className="text-2xl">{currentMenu.name}</h3>
                 <div className="flex items-center gap-x-4">
                     <span className="text-[14px] text-dark2">
-                        {followerCount === null ? "—" : `${followerCount} دنبال کننده`}
+                        {isCheckingLocal || followerCount === undefined
+                            ? "—"
+                            : `${followerCount} دنبال کننده`}
                     </span>
                     <button
                         type="button"
                         aria-pressed={isFollowing}
-                        disabled={isPending}
+                        disabled={isPending || isCheckingLocal}
                         onClick={handleFollowToggle}
                         className="cursor-pointer w-40 h-8 bg-dark text-white text-[14px] disabled:cursor-not-allowed disabled:opacity-50 flex items-center justify-center gap-x-2 rounded-full px-4"
                     >
-                        {/* svg */}
                         <span className="text-white text-[13px]">
-                            {isPending ? (
+                            {isPending || isCheckingLocal ? (
                                 <span className="dots" />
                             ) : isFollowing ? (
                                 "لغو دنبال کردن"
