@@ -6,12 +6,18 @@ import { useParams } from 'next/navigation';
 import { useAppDispatch, useAppSelector } from '@/features/hooks';
 import { fetchArticles } from '@/features/articles/articles';
 import { formatDate } from '@/types/formatDate';
+import AlertLogin from '@/components/modules/AlertLogin/AlertLogin';
 
 const HeadCategory = () => {
   const params = useParams();
   const dispatch = useAppDispatch();
   const { articles } = useAppSelector(state => state.articles);
+  const { user } = useAppSelector(state => state.auth);
+
   const [isBookmark, setIsBookmark] = useState<boolean>(false);
+  const [isLogin, setIsLogin] = useState<boolean>(false);
+  const [articleId, setArticleId] = useState<string | null>(null);
+
   const slug = params?.slug as string | undefined;
 
   useEffect(() => {
@@ -37,6 +43,15 @@ const HeadCategory = () => {
     articles.filter((article) => article.status === "published").slice(0, 4),
     [articles]
   );
+
+  const openBookmark = (_id: string) => {
+    if (!user) {
+      setIsLogin(true)
+      return;
+    }
+    setIsBookmark(true);
+    setArticleId(_id)
+  };
 
   const [mainArticle, ...sideArticles] = lastArticle;
 
@@ -88,9 +103,7 @@ const HeadCategory = () => {
                       </span>
                     </div>
                     <button
-                      onClick={() => {
-                        setIsBookmark(true);
-                      }}
+                      onClick={() => openBookmark(article._id!)}
                       type="button"
                       className='flex items-center gap-x-2 cursor-pointer'
                     >
@@ -167,6 +180,15 @@ const HeadCategory = () => {
         isBookmark && (
           <Bookmark
             onCancel={() => setIsBookmark(false)}
+            articleId={articleId}
+          />
+        )
+      }
+      {
+        isLogin && (
+          <AlertLogin
+            onClose={() => setIsLogin(false)}
+
           />
         )
       }

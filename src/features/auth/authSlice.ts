@@ -26,15 +26,24 @@ const initialState: AuthState = {
     needsPassword: false
 };
 
-export const requestOTP = createAsyncThunk("auth/requestOTP", async (identifier: string, { rejectWithValue }) => {
-    try {
-        const response = await axios.post("/api/auth/request-otp", { identifier });
-        return response.data;
-    } catch (error: any) {
-        const axiosError = error as AxiosError<any>;
-        return rejectWithValue(axiosError.response?.data?.message || 'خطا در ارسال کد تایید');
+export const requestOTP = createAsyncThunk(
+    "auth/requestOTP",
+    async (identifier: string, { rejectWithValue }) => {
+        try {
+            const response = await axios.post("/api/auth/request-otp", {
+                identifier,
+            });
+
+            return response.data;
+
+        } catch (error: any) {
+            return rejectWithValue(
+                error.response?.data?.message ||
+                "خطا در ارسال کد تایید"
+            );
+        }
     }
-});
+);
 
 export const verifyOTP = createAsyncThunk("auth/loginWithPassword", async ({ identifier, code }: { identifier: string, code: string }, { rejectWithValue }) => {
     try {
@@ -74,7 +83,7 @@ export const getCurrentUser = createAsyncThunk("auth/getCurrentUser", async (_, 
     } catch (error: any) {
         const axiosError = error as AxiosError<any>;
         if (axiosError.response?.status === 401) {
-            return rejectWithValue(null); 
+            return rejectWithValue(null);
         }
         return rejectWithValue(axiosError.response?.data?.message || 'خطا در دریافت اطلاعات کاربر');
     }

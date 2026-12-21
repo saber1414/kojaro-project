@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { fetchShowcases } from '@/features/showcases/showcases';
 import ArticleSkeleton from "@/components/modules/Skeleton/ArticleSkeleton"
 import Bookmark from '../../Article/Bookmark';
+import AlertLogin from '@/components/modules/AlertLogin/AlertLogin';
 
 const formatDate = (date?: string | null) => {
   if (!date) return "-";
@@ -25,8 +26,11 @@ const formatDate = (date?: string | null) => {
 const EditorsPick = () => {
   const dispatch = useAppDispatch();
   const { showcases, isLoading } = useAppSelector(state => state.showcases);
+  const { user } = useAppSelector(state => state.auth);
 
   const [isBookmark, setIsBookmark] = useState<boolean>(false);
+  const [articleId, setArticleId] = useState<string | null>(null);
+  const [isLogin, setIsLogin] = useState<boolean>(false);
 
   useEffect(() => {
     dispatch(fetchShowcases({}))
@@ -39,6 +43,15 @@ const EditorsPick = () => {
       (showcase.order ?? Infinity) < (main.order ?? Infinity) ? showcase : main,
       showcases[0]);
   }, [showcases]);
+
+  const openBookmark = (_id: string) => {
+    if (!user) {
+      setIsLogin(true)
+      return;
+    }
+    setIsBookmark(true);
+    setArticleId(_id)
+  };
 
   return (
     <div className='w-full pt-8 pb-2 px-8 container'>
@@ -110,7 +123,7 @@ const EditorsPick = () => {
                         </div>
                         <button
                           type="button"
-                          onClick={() => setIsBookmark(true)}
+                          onClick={() => openBookmark(showcase.article._id!)}
                           className='flex items-center gap-x-2 cursor-pointer'>
                           <svg width="16" className='fill-gray-400' height="16" viewBox="0 0 256 256"><path d="M184,28H72A20,20,0,0,0,52,48V224a12,12,0,0,0,18.36,10.18l57.63-36,57.65,36A12,12,0,0,0,204,224V48A20,20,0,0,0,184,28Zm-4,174.35-45.65-28.53a12,12,0,0,0-12.72,0L76,202.35V52H180Z"></path></svg>
                           <span className='text-gray-400 text-[13px]'>بوکمارک</span>
@@ -124,16 +137,24 @@ const EditorsPick = () => {
           </Swiper>
         </div>
         <button type="button" className='cursor-pointer absolute right-0 top-0 h-full prev-btn hidden lg:block'>
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"></path></svg>
+          <svg width="16" className="dark:fill-white" height="16" viewBox="0 0 256 256"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"></path></svg>
         </button>
         <button type="button" className='cursor-pointer absolute left-0 top-0 h-full next-btn hidden lg:block'>
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"></path></svg>
+          <svg width="16" className="dark:fill-white" height="16" viewBox="0 0 256 256"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"></path></svg>
         </button>
       </div>
       {
         isBookmark && (
           <Bookmark
             onCancel={() => setIsBookmark(false)}
+            articleId={articleId}
+          />
+        )
+      }
+      {
+        isLogin && (
+          <AlertLogin
+            onClose={() => setIsLogin(false)}
           />
         )
       }

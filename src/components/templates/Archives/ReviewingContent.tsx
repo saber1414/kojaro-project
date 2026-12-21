@@ -163,7 +163,7 @@ const ReviewingContent = ({ filters, setFilters, onReset }: ReviewingContentProp
                             <button
                                 type="button"
                                 onClick={clearAllFilters}
-                                className='cursor-pointer bg-gray-200 flex items-center justify-center gap-x-2 rounded-full w-30 h-8'>
+                                className='cursor-pointer bg-gray-200 dark:bg-dark2 flex items-center justify-center gap-x-2 rounded-full w-30 h-8'>
                                 <svg width="16" height="16" className='fill-red-400' viewBox="0 0 256 256"><path d="M216,48H180V36A28,28,0,0,0,152,8H104A28,28,0,0,0,76,36V48H40a12,12,0,0,0,0,24h4V208a20,20,0,0,0,20,20H192a20,20,0,0,0,20-20V72h4a12,12,0,0,0,0-24ZM100,36a4,4,0,0,1,4-4h48a4,4,0,0,1,4,4V48H100Zm88,168H68V72H188ZM116,104v64a12,12,0,0,1-24,0V104a12,12,0,0,1,24,0Zm48,0v64a12,12,0,0,1-24,0V104a12,12,0,0,1,24,0Z"></path></svg>
                                 <span className='text-[13px]'>حذف همه</span>
                             </button>
@@ -175,7 +175,7 @@ const ReviewingContent = ({ filters, setFilters, onReset }: ReviewingContentProp
                                                 <button 
                                                 type="button" 
                                                  onClick={() => toggleCategory(slug)}
-                                                className='cursor-pointer mt-4 bg-gray-200 flex items-center justify-center gap-x-2 rounded-full p-2 h-8'>
+                                                className='cursor-pointer mt-4 bg-gray-200 dark:bg-dark2 flex items-center justify-center gap-x-2 rounded-full p-2 h-8'>
                                                     <small className='text-[12px]'>دسته: <span className='text-[13px]'>{getCategoryName(slug)}</span></small>
                                                     <div className="">x</div>
                                                 </button>
@@ -202,7 +202,7 @@ const ReviewingContent = ({ filters, setFilters, onReset }: ReviewingContentProp
                                         <button
                                             type="button"
                                             onClick={() => setFilters((prev) => ({ ...prev, readingTime: "all" }))}
-                                            className='cursor-pointer mt-4 bg-gray-200 flex items-center justify-center gap-x-2 rounded-full p-2 h-8'
+                                            className='cursor-pointer mt-4 bg-gray-200 dark:bg-dark2 flex items-center justify-center gap-x-2 rounded-full p-2 h-8'
                                         >
                                             <small className='text-[12px]'>
                                                 مدت: <span className='text-[13px]'>{getReadingTimeLabel(filters.readingTime)}</span>
@@ -223,7 +223,7 @@ const ReviewingContent = ({ filters, setFilters, onReset }: ReviewingContentProp
                             <button
                                 type="button"
                                 onClick={() => setTimeRange(opt.value)}
-                                className='flex items-center justify-center w-5 h-5 border border-gray-300 rounded-full cursor-pointer'>
+                                className='flex items-center justify-center w-5 h-5 border border-gray-300 dark:bg-dark2 rounded-full cursor-pointer'>
                                 {
                                     filters.timeRange === opt.value && (
                                         <span className='flex items-center justify-center w-4 h-4 bg-blueMenu rounded-full'>

@@ -2,6 +2,7 @@
 import { createComment } from '@/features/comments/comments';
 import { useAppDispatch, useAppSelector } from '@/features/hooks';
 import { CommentType } from '@/types/comment';
+import { getImageSrc } from '@/utils/getImageSrc';
 import { useRouter } from 'next/navigation';
 import React, { useState, useRef, useEffect } from 'react';
 import toast from 'react-hot-toast';
@@ -101,27 +102,27 @@ const CommentBox = ({ numberOfComments, articleId }: CommentBoxProps) => {
   return (
     <div className="mt-10">
       <div className="flex items-center gap-x-4">
-        <img src="/images/profile04.png" className='w-10' alt="profile image" />
+        <img src={getImageSrc(user?.image)} className='w-10 rounded-full' alt="profile image" />
         <p className='text-[14px] font-IRANYekan-Light'>{numberOfComments} دیدگاه ثبت شده، نظر تو چیه؟</p>
       </div>
-      <div className="relative border border-gray-200  rounded-md mt-4 w-full p-4 bg-white transition-colors">
+      <div className="relative border border-gray-200 dark:border-gray-500 dark:bg-dark2 rounded-md mt-4 w-full p-4 bg-white transition-colors">
         <textarea
           ref={textareaRef}
           value={content}
           onChange={handleCommentChange}
           placeholder='دیدگاهت رو اینجا بنویس ...'
-          className={`w-full text-[14px] font-IRANYekan-Light bg-transparent outline-none resize-none min-h-30 placeholder:text-gray-400`}
+          className={`w-full text-[14px] font-IRANYekan-Light bg-transparent outline-none resize-none min-h-30 placeholder:text-gray-400 dark:placeholder:text-gray-300`}
           maxLength={maxLength}
         />
         <div className="flex items-center justify-between w-full mt-4 pt-3 border-t border-gray-200">
           <div className="flex items-center gap-x-4 flex-wrap">
-            <div className="w-34.75 h-9 bg-gray-200 rounded-full flex items-center p-1">
+            <div className="w-34.75 h-9 bg-gray-200 dark:bg-dark rounded-full flex items-center p-1">
               <button
                 type="button"
                 onClick={() => setTab("comment")}
-                className={`cursor-pointer w-16.75 h-7.5 rounded-full text-[14px] transition-colors ${tab === "comment"
-                  ? "bg-white text-gray-800"
-                  : "text-gray-600"
+                className={`cursor-pointer w-16.75 h-7.5 rounded-full dark:text-white text-[14px] transition-colors ${tab === "comment"
+                  ? "bg-white text-gray-800 dark:bg-dark2"
+                  : "text-gray-600 dark:text-white"
                   }`}
               >
                 دیدگاه
@@ -129,8 +130,8 @@ const CommentBox = ({ numberOfComments, articleId }: CommentBoxProps) => {
               <button
                 type="button"
                 onClick={() => setTab("question")}
-                className={`cursor-pointer w-16.75 h-7.5 rounded-full text-[14px] transition-colors ${tab === "question"
-                  ? "bg-white text-gray-800"
+                className={`cursor-pointer w-16.75 h-7.5 rounded-full text-[14px] dark:text-white transition-colors ${tab === "question"
+                  ? "bg-white text-gray-800 dark:bg-dark2"
                   : "text-gray-600 "
                   }`}
               >
@@ -186,25 +187,25 @@ const CommentBox = ({ numberOfComments, articleId }: CommentBoxProps) => {
               type="button"
               onClick={handleClear}
               disabled={!content}
-              className={`cursor-pointer text-sm transition-colors ${!content
-                ? 'opacity-40 cursor-not-allowed'
-                : 'text-red-500 hover:text-red-600'
+              className={`cursor-pointer text-sm  transition-colors ${!content
+                ? 'opacity-40 cursor-not-allowed dark:text-white'
+                : 'text-red-500 hover:text-red-600 dark:text-white'
                 }`}
             >
               پاک کردن
             </button>
           </div>
           <div className="flex items-center gap-x-2 ml-8">
-            <span className={`text-[14px] ${remainingChars < 100 ? 'text-red-500' : 'text-gray-400'}`}>
+            <span className={`text-[14px] ${remainingChars < 100 ? 'text-red-500' : 'text-gray-400 dark:text-white'}`}>
               {remainingChars}
             </span>
             <button
               type="button"
               onClick={handleSubmit}
               disabled={!content.trim()}
-              className={`cursor-pointer w-10 h-10 rounded-full flex items-center justify-center transition-colors ${content.trim()
+              className={`cursor-pointer w-10 h-10 rounded-full flex disabled:cursor-no-drop items-center justify-center transition-colors ${content.trim()
                 ? 'bg-blueMenu hover:bg-blue-600 cursor-auto'
-                : 'bg-gray-400 cursor-no-drop'
+                : 'bg-gray-400 cursor-no-drop dark:bg-dark'
                 }`}
             >
               {

@@ -55,7 +55,7 @@ const LatestPosts = () => {
                         <SwiperSlide>
                             <button
                                 type='button'
-                                className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer ${tab === "latest" ? "bg-dark2 text-white" : "text-dark bg-white"}`}
+                                className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer ${tab === "latest" ? "bg-dark2 text-white" : "text-dark bg-white dark:bg-dark dark:text-white"}`}
                                 onClick={() => setTab("latest")}
                             >
                                 <span className='text-[14px] flex items-center justify-center'>جدیدترین</span>
@@ -64,7 +64,7 @@ const LatestPosts = () => {
                         <SwiperSlide>
                             <button
                                 type='button'
-                                className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer ${tab === "hot" ? "bg-dark2 text-white" : "text-dark bg-white"}`}
+                                className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer ${tab === "hot" ? "bg-dark2 text-white" : "text-dark bg-white dark:bg-dark dark:text-white"}`}
                                 onClick={() => setTab("hot")}
                             >
                                 <span className='text-[14px] flex items-center justify-center'>داغ🔥</span>
@@ -73,7 +73,7 @@ const LatestPosts = () => {
                         <SwiperSlide>
                             <button
                                 type='button'
-                                className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer ${tab === "theater" ? "bg-dark2 text-white" : "text-dark bg-white"}`}
+                                className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer ${tab === "theater" ? "bg-dark2 text-white" : "text-dark bg-white dark:bg-dark dark:text-white"}`}
                                 onClick={() => setTab("theater")}
                             >
                                 <span className='text-[14px] flex items-center justify-center'>تماشاخانه 📸</span>
@@ -82,7 +82,7 @@ const LatestPosts = () => {
                         <SwiperSlide>
                             <button
                                 type='button'
-                                className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer ${tab === "travel-guide" ? "bg-dark2 text-white" : "text-dark bg-white"}`}
+                                className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer ${tab === "travel-guide" ? "bg-dark2 text-white" : "text-dark bg-white dark:bg-dark dark:text-white"}`}
                                 onClick={() => setTab("travel-guide")}
                             >
                                 <span className='text-[14px] flex items-center justify-center'>راهنمای سفر ✈️</span>
@@ -91,7 +91,7 @@ const LatestPosts = () => {
                         <SwiperSlide>
                             <button
                                 type='button'
-                                className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer ${tab === "tourism-magazine" ? "bg-dark2 text-white" : "text-dark bg-white"}`}
+                                className={`w-full h-8 rounded-full border border-gray-200 cursor-pointer ${tab === "tourism-magazine" ? "bg-dark2 text-white" : "text-dark bg-white dark:bg-dark dark:text-white"}`}
                                 onClick={() => setTab("tourism-magazine")}
                             >
                                 <span className='text-[14px] flex items-center justify-center'>گردش ⛺️</span>
@@ -100,10 +100,10 @@ const LatestPosts = () => {
                     </Swiper>
                 </div>
                 <button type="button" className='cursor-pointer lates-prevBtn absolute right-0 top-0 h-full latest-prev-btn hidden lg:block'>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"></path></svg>
+                    <svg className="dark:fill-white" width="16" height="16" viewBox="0 0 256 256"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"></path></svg>
                 </button>
                 <button type="button" className='cursor-pointer lates-nextBtn absolute left-0 top-0 h-full latest-next-btn hidden lg:block'>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"></path></svg>
+                    <svg className="dark:fill-white" width="16" height="16" viewBox="0 0 256 256"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"></path></svg>
                 </button>
             </div>
             {/* article box */}

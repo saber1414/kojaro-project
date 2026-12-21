@@ -66,11 +66,11 @@ const ArticleBoxMobile = ({ scrollToCommentBox, progress, article, reactionHandl
                 <div className='2xl:basis-[70%] xl:basis-[65%]  basis-full'>
                     <h1 className='font-IRANYekan-Bold xl:text-2xl text-[17px]'>{article?.title}</h1>
                     <div className="mt-10 flex items-center gap-x-4">
-                        <Link href="#" className='text-[13px] text-gray-500 font-IRANYekan-Light'>{article?.articleCategory?.name}</Link>
+                        <Link href="#" className='text-[13px] dark:text-white text-gray-500 font-IRANYekan-Light'>{article?.articleCategory?.name}</Link>
                         <span className='block w-px h-4 bg-gray-400'></span>
-                        <p className='text-[13px] text-gray-500 font-IRANYekan-Light'>{formatDate(article?.publishedAt)}</p>
+                        <p className='text-[13px] dark:text-white text-gray-500 font-IRANYekan-Light'>{formatDate(article?.publishedAt)}</p>
                         <span className='block w-px h-4 bg-gray-400'></span>
-                        <p className='text-[13px] text-gray-500 font-IRANYekan-Light'>مطالعه {article?.readingTime} دقیقه</p>
+                        <p className='text-[13px] dark:text-white text-gray-500 font-IRANYekan-Light'>مطالعه {article?.readingTime} دقیقه</p>
                     </div>
                     <div className="mt-5">
                         <Link href="#" className='flex items-center gap-x-2'>

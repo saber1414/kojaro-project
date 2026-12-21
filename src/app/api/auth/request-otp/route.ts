@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
         console.log("Request OTP error", err);
         return NextResponse.json({
             success: false,
-            message: "خطا در ارسال کد تایید"
+            message: "خطا در ارسال کد تایید | vpn خود را خاموش کنید"
         }, { status: 500 })
     }
-}
+};

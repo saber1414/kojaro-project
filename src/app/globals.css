@@ -2,25 +2,53 @@
 @import "./font.module.css";
 
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-IRANYekan-Light: "IRANYekanLight";
   --font-IRANYekan-Meduim: "IRANYekanMedium";
   --font-IRANYekan-Bold: "IRANYekanBold";
+
   --color-dark: #202425;
   --color-dark2: #2b2d2e;
   --color-white: #ffffff;
-  --color-white2: #E8E2D8;
+  --color-white2: #e8e2d8;
   --color-blueMenu: #1e88e5;
   --color-gray-bg: #f9f9f9;
   --color-gray-5: rgb(255 255 255 / 30%);
   --color-gray-text: #767676;
   --color-gray-icon: #718096;
   --color-gray-10: #e8e8ea;
-  --color-overview: rgba(0, 0, 0, 0.40);
+  --color-overview: rgba(0, 0, 0, 0.4);
   --color-gray-12: #f8f9fa;
-  --color-green-1: #3BCBBE;
-  --color-purple-1: #311E61;
-  --color-orange-1: #3B3736;
+  --color-green-1: #3bcbbe;
+  --color-purple-1: #311e61;
+  --color-orange-1: #3b3736;
+
+  --color-bg: #ffffff;
+  --color-text: #202425;
+  --color-card: #ffffff;
+  --color-border: #e8e8ea;
+}
+
+html.dark {
+  --color-bg: #202425;
+  --color-text: #f3f4f6;
+  --color-card: #2b2d2e;
+  --color-border: #3a3d3e;
+  --color-gray-bg: #2b2d2e;
+  --color-gray-12: #2b2d2e;
+  --color-gray-10: #3a3d3e;
+  --color-gray-text: #a0a0a0;
+  --color-gray-icon: #9ca3af;
+  --color-overview: rgba(0, 0, 0, 0.65);
+  --color-white2: #3a3d3e;
+}
+
+html,
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
 @layer base {

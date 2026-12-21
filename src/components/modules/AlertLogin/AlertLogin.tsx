@@ -1,9 +1,17 @@
 import Link from 'next/link'
 
-const AlertLogin = () => {
+type AlertLoginProps = {
+    onClose: () => void;
+}
+
+const AlertLogin = ({ onClose }: AlertLoginProps) => {
     return (
-        <div className="fixed bg-overview top-0 right-0 left-0 bottom-0 z-50">
-            <div className="absolute top-[30%] right-0 left-0 mx-auto my-0 rounded-sm bg-white 2xl:w-[30%] xl:w-[40%] lg:w-[50%] md:w-[60%] sm:w-[70%] w-[95%]">
+        <div
+            onClick={onClose}
+            className="fixed bg-overview top-0 right-0 left-0 bottom-0 z-50">
+            <div
+                onClick={(e) => e.stopPropagation()}
+                className="absolute top-[30%] right-0 left-0 mx-auto my-0 rounded-sm bg-white 2xl:w-[30%] xl:w-[40%] lg:w-[50%] md:w-[60%] sm:w-[70%] w-[95%]">
                 <div className="flex items-center justify-between p-4">
                     <span className='block w-1 h-5 absolute right-0 bg-blueMenu'></span>
                     <span className="font-IRANYekan-Bold">وارد شو یا ثبت‌نام کن</span>
@@ -12,7 +20,10 @@ const AlertLogin = () => {
                 <span className="w-full h-px bg-gray-100 block"></span>
                 <div className="mt-5 p-4 flex items-center justify-between">
                     <Link href="/signIn" className="font-IRANYekan-Bold bg-dark2 text-white flex items-center justify-center h-12 rounded-full w-1/2">ورود یا ثبت نام</Link>
-                    <button type="button" className="cursor-pointer w-1/3 border border-gray-200 h-12 rounded-full flex items-center justify-center">انصراف</button>
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        className="cursor-pointer w-1/3 border border-gray-200 h-12 rounded-full flex items-center justify-center">انصراف</button>
                 </div>
                 <p className="text-[14px] font-IRANYekan-Light p-4">حساب نداری؟ ثبت‌نام چند ثانیه طول می‌کشه و بعدش این‌ها رو داری:</p>
                 <div className="flex items-center justify-between p-4 mb-3">

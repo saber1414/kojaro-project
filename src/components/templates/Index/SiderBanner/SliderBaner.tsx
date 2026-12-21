@@ -10,7 +10,7 @@ import { fetchBanners } from '@/features/banners/banners';
 
 const SliderBanner = () => {
   const dispath = useAppDispatch();
-  const { banners, isLoading } = useAppSelector(state => state.banners);
+  const { banners } = useAppSelector(state => state.banners);
 
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [progress, setProgress] = useState<number>(0);

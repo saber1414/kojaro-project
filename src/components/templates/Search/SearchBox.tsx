@@ -6,12 +6,14 @@ import { useAppDispatch, useAppSelector } from '@/features/hooks';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { fetchArticles } from '@/features/articles/articles';
 import { formatDate } from '@/types/formatDate';
+import AlertLogin from '@/components/modules/AlertLogin/AlertLogin';
 
 const PAGE_SIZE = 10;
 
 const SearchBox = () => {
     const dispath = useAppDispatch();
     const { articles, isLoading, pagination, errors } = useAppSelector(state => state.articles);
+    const { user } = useAppSelector(state => state.auth);
 
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -24,6 +26,8 @@ const SearchBox = () => {
     const [hasMore, setHasMore] = useState<boolean>(true);
     const [accumulated, setAccumulated] = useState<any[]>([]);
     const lastQueryRef = useRef<string>("");
+    const [isLogin, setIsLogin] = useState<boolean>(false);
+    const [articleId, setArticleId] = useState<string | null>(null);
 
     useEffect(() => {
         document.body.style.overflow = isBookmark ? "hidden" : "auto";
@@ -82,6 +86,15 @@ const SearchBox = () => {
         router.push(`/search?q=${encodeURIComponent(q)}`)
     };
 
+    const openBookmark = (_id: string) => {
+        if (!user) {
+            setIsLogin(true)
+            return;
+        }
+        setIsBookmark(true);
+        setArticleId(_id)
+    };
+
     return (
         <div className='w-full pt-8 pb-2 xl:px-8 lg:px-4 px-2 container'>
             <div className="flex items-center justify-between">
@@ -89,9 +102,9 @@ const SearchBox = () => {
                     <span className='block bg-blueMenu w-1 h-6 ml-4'></span>
                     <h4 className="font-IRANYekan-Bold">جستجو</h4>
                 </div>
-                <form onSubmit={handleSubmit} className="w-[80%] h-7.5 bg-white border border-gray-400 rounded-full flex items-center gap-x-4">
-                    <button type="submit" className='w-7 h-7 cursor-pointer bg-gray-200 rounded-full flex items-center justify-center'>
-                        <svg width="16" height="16" className='fill-gray-500' viewBox="0 0 256 256"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"></path></svg>
+                <form onSubmit={handleSubmit} className="w-[80%] h-7.5 bg-white dark:bg-dark border border-gray-400 rounded-full flex items-center gap-x-4">
+                    <button type="submit" className='w-7 h-7 cursor-pointer bg-gray-200 dark:bg-dark2 rounded-full flex items-center justify-center'>
+                        <svg width="16" height="16" className='fill-gray-500 dark:fill-white' viewBox="0 0 256 256"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"></path></svg>
                     </button>
                     <input
                         type="text"
@@ -141,7 +154,10 @@ const SearchBox = () => {
                                                                     مطالعه {article.readingTime ?? "-"} دقیقه
                                                                 </span>
                                                             </div>
-                                                            <button onClick={() => setIsBookmark(true)} type="button" className='cursor-pointer flex items-center gap-x-2 pr-4 mt-1.5'>
+                                                            <button
+                                                                onClick={() => openBookmark(article._id!)}
+                                                                type="button"
+                                                                className='cursor-pointer flex items-center gap-x-2 pr-4 mt-1.5'>
                                                                 <svg xmlns="http://www.w3.org/2000/svg" className='fill-gray-400' width="16" height="16" fill="var(--grey-1)" viewBox="0 0 256 256"><path d="M184,28H72A20,20,0,0,0,52,48V224a12,12,0,0,0,18.36,10.18l57.63-36,57.65,36A12,12,0,0,0,204,224V48A20,20,0,0,0,184,28Zm-4,174.35-45.65-28.53a12,12,0,0,0-12.72,0L76,202.35V52H180Z"></path></svg>
                                                                 <span className='text-[13px] text-gray-400'>بوکمارک</span>
                                                             </button>
@@ -173,6 +189,15 @@ const SearchBox = () => {
                 isBookmark && (
                     <Bookmark
                         onCancel={() => setIsBookmark(false)}
+                        articleId={articleId}
+                    />
+                )
+            }
+            {
+                isLogin && (
+                    <AlertLogin
+                        onClose={() => setIsLogin(false)}
+                        
                     />
                 )
             }

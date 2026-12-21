@@ -6,16 +6,29 @@ import { useEffect, useState } from 'react';
 import { fetchArticles } from '@/features/articles/articles';
 import Bookmark from '@/components/templates/Article/Bookmark';
 import LatestPostsSkeleton from '../Skeleton/LatestPostsSkeleton';
+import AlertLogin from '../AlertLogin/AlertLogin';
 
 const Latest = () => {
     const dispatch = useAppDispatch();
     const { isLoading, articles } = useAppSelector(state => state.articles);
+    const { user } = useAppSelector(state => state.auth);
 
     const [isBookmark, setIsBookmark] = useState<boolean>(false);
+    const [articleId, setArticleId] = useState<string | null>(null);
+    const [isLogin, setIsLogin] = useState<boolean>(false);
 
     useEffect(() => {
         dispatch(fetchArticles({ page: 1, limit: 10, sort: "newest" }));
     }, [dispatch]);
+
+    const openBookmark = (_id: string) => {
+        if (!user) {
+            setIsLogin(true)
+            return;
+        }
+        setIsBookmark(true);
+        setArticleId(_id)
+    };
 
     return (
         <div className="mt-10">
@@ -41,7 +54,7 @@ const Latest = () => {
                                         <span className='text-gray-400 text-[13px]'>{formatDate(article.publishedAt)}</span>
                                     </div>
                                     <button
-                                        onClick={() => setIsBookmark(true)}
+                                        onClick={() => openBookmark(article._id!)}
                                         type="button"
                                         className='flex items-center gap-x-2 cursor-pointer'>
                                         <svg width="16" className='fill-gray-400' height="16" viewBox="0 0 256 256"><path d="M184,28H72A20,20,0,0,0,52,48V224a12,12,0,0,0,18.36,10.18l57.63-36,57.65,36A12,12,0,0,0,204,224V48A20,20,0,0,0,184,28Zm-4,174.35-45.65-28.53a12,12,0,0,0-12.72,0L76,202.35V52H180Z"></path></svg>
@@ -66,6 +79,14 @@ const Latest = () => {
                 isBookmark && (
                     <Bookmark
                         onCancel={() => setIsBookmark(false)}
+                        articleId={articleId}
+                    />
+                )
+            }
+            {
+                isLogin && (
+                    <AlertLogin
+                        onClose={() => setIsLogin(false)}
                     />
                 )
             }

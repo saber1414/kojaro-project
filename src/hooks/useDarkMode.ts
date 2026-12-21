@@ -1,81 +1,81 @@
-"use client"
-import { useEffect, useState } from 'react';
+"use client";
+
+import { useEffect, useState } from "react";
 
 type ThemeMode = "dark" | "light" | "system";
 
+const STORAGE_KEY = "theme";
+
+const getSystemIsDark = () =>
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+const applyThemeClass = (shouldBeDark: boolean) => {
+    const root = document.documentElement;
+    if (shouldBeDark) root.classList.add("dark");
+    else root.classList.remove("dark");
+};
+
 const useDarkMode = () => {
-    const [theme, setTheme] = useState<ThemeMode>('system');
-    const [isDark, setIsDark] = useState<boolean>(false);
+    const [theme, setTheme] = useState<ThemeMode>("system");
+    const [isDark, setIsDark] = useState(false);
+    const [ready, setReady] = useState(false);
 
     useEffect(() => {
-        if (typeof window === "undefined") return;
+        const saved = localStorage.getItem(STORAGE_KEY) as ThemeMode | null;
+        const initial: ThemeMode =
+            saved === "dark" || saved === "light" || saved === "system"
+                ? saved
+                : "system";
 
-        const sortedTheme = localStorage.getItem("theme") as ThemeMode | null;
-
-        if (sortedTheme) setTheme(sortedTheme)
-        else setTheme("system");
+        setTheme(initial);
+        setReady(true);
     }, []);
 
     useEffect(() => {
-        if (typeof window === "undefined") return;
+        if (!ready) return;
 
-        const root = document.documentElement;
-        let shouldBeDark = false;
-
-        if (theme === "system") {
-            const prefersDark = window.matchMedia("prefers-color-scheme: dark").matches;
-            shouldBeDark = prefersDark;
-        } else {
-            shouldBeDark = theme === "dark";
-        };
+        const shouldBeDark =
+            theme === "system" ? getSystemIsDark() : theme === "dark";
 
         setIsDark(shouldBeDark);
-
-        if (shouldBeDark) root.classList.add("dark")
-        else root.classList.remove("dark");
-
-        localStorage.setItem("theme", theme);
-    }, [theme]);
+        applyThemeClass(shouldBeDark);
+        localStorage.setItem(STORAGE_KEY, theme);
+    }, [theme, ready]);
 
     useEffect(() => {
-        if (typeof window === "undefined") return;
+        if (!ready || theme !== "system") return;
 
-        const mediaQuery = window.matchMedia("prefers-color-scheme: dark");
+        const mq = window.matchMedia("(prefers-color-scheme: dark)");
 
-        const handleChange = () => {
-            if (theme === 'system') {
-                const isDarkNow = mediaQuery.matches;
-                setIsDark(isDarkNow);
-
-                const root = document.documentElement;
-                if (isDarkNow) {
-                    root.classList.add("dark")
-                } else {
-                    root.classList.remove("dark")
-                }
-            }
+        const onChange = () => {
+            const darkNow = mq.matches;
+            setIsDark(darkNow);
+            applyThemeClass(darkNow);
         };
 
-        mediaQuery.addEventListener("change", handleChange);
-        return () => mediaQuery.removeEventListener("change", handleChange);
-    }, [theme]);
+        mq.addEventListener("change", onChange);
+        return () => mq.removeEventListener("change", onChange);
+    }, [theme, ready]);
 
     const setDarkMode = () => setTheme("dark");
     const setLightMode = () => setTheme("light");
     const setSystemMode = () => setTheme("system");
 
     const toggleDarkMode = () => {
-        if (theme === "dark") {
-            setTheme("light")
-        } else if (theme === "light") {
-            setTheme("dark")
-        } else {
-            const currentIsDark = window.matchMedia("prefers-color-scheme: dark").matches;
-            setTheme(currentIsDark ? "light" : "dark")
-        }
+        if (theme === "dark") setTheme("light");
+        else if (theme === "light") setTheme("dark");
+        else setTheme(getSystemIsDark() ? "light" : "dark");
     };
 
-    return { isDark, theme, setDarkMode, setLightMode, setSystemMode, toggleDarkMode }
+    return {
+        isDark,
+        theme,
+        ready,
+        setDarkMode,
+        setLightMode,
+        setSystemMode,
+        toggleDarkMode,
+    };
 };
 
 export default useDarkMode;

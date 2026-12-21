@@ -45,7 +45,7 @@ const VerifyCodeBox = () => {
 
         try {
             await dispatch(requestOTP(identifier)).unwrap();
-            
+
             setTimer(300);
             setResendText("کد جدید ارسال شد ✓");
             toast.success("کد جدید برای شما ارسال شد");
@@ -85,12 +85,12 @@ const VerifyCodeBox = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center px-4 bg-gray-50">
-            <div className="sm:w-109 w-full shadow shadow-gray-200 bg-white sm:mx-auto sm:my-0">
+        <div className="min-h-screen flex items-center justify-center px-4 bg-gray-50 dark:bg-dark">
+            <div className="sm:w-109 w-full shadow shadow-gray-200 bg-white dark:bg-dark2 sm:mx-auto sm:my-0">
                 <img src="/images/login-header.jpg" className='w-full' alt="login header" />
                 <h4 className="mt-5 font-IRANYekan-Bold text-[14px] text-center">کد تایید را وارد کنید</h4>
                 <div className="p-4">
-                    <p className="text-center text-gray-600 mb-4 text-[13px]">
+                    <p className="text-center text-gray-600 mb-4 text-[13px] dark:text-white">
                         کد ۶ رقمی برای {identifier} ارسال شد
                     </p>
 
@@ -118,7 +118,7 @@ const VerifyCodeBox = () => {
                         <button
                             type="submit"
                             disabled={isLoading || code.length !== 6}
-                            className="mt-6 w-full h-9 bg-dark2 text-white text-[13px] font-IRANYekan-Bold rounded-full flex items-center justify-center"
+                            className="mt-6 w-full h-9 bg-dark2 dark:bg-dark dark:text-white disabled:opacity-50 disabled:cursor-no-drop text-white text-[13px] font-IRANYekan-Bold rounded-full flex items-center justify-center"
                         >
                             {isLoading ? "در حال بررسی..." : "ادامه"}
                         </button>
@@ -128,14 +128,14 @@ const VerifyCodeBox = () => {
                         <button
                             onClick={handleResend}
                             disabled={isResendDisabled}
-                            className="cursor-pointer text-[13px] text-gray-500 disabled:text-gray-400 disabled:cursor-no-drop"
+                            className="cursor-pointer text-[13px] dark:text-white text-gray-500 disabled:text-gray-400 disabled:cursor-no-drop"
                         >
                             {isResendDisabled ? resendText : "ارسال مجدد کد"}
                         </button>
-                        <span className="text-[13px] text-gray-500 font-medium">{formatTime()}</span>
+                        <span className="text-[13px] text-gray-500 font-medium dark:text-white">{formatTime()}</span>
                     </div>
 
-                    <Link href="/signIn" className="mt-6 block text-center text-[13px] text-gray-500">
+                    <Link href="/signIn" className="mt-6 block text-center text-[13px] text-gray-500 dark:text-white">
                         بازگشت به ورود
                     </Link>
                 </div>

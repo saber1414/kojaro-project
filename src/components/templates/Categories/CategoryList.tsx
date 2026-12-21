@@ -68,7 +68,7 @@ const CategoryList = () => {
             <div className="flex justify-between items-center mt-5">
                 <h3 className="text-2xl">{currentMenu.name}</h3>
                 <div className="flex items-center gap-x-4">
-                    <span className="text-[14px] text-dark2">
+                    <span className="text-[14px] text-dark2 dark:text-white">
                         {isCheckingLocal || followerCount === undefined
                             ? "—"
                             : `${followerCount} دنبال کننده`}
@@ -78,7 +78,7 @@ const CategoryList = () => {
                         aria-pressed={isFollowing}
                         disabled={isPending || isCheckingLocal}
                         onClick={handleFollowToggle}
-                        className="cursor-pointer w-40 h-8 bg-dark text-white text-[14px] disabled:cursor-not-allowed disabled:opacity-50 flex items-center justify-center gap-x-2 rounded-full px-4"
+                        className="cursor-pointer w-40 h-8 bg-dark dark:bg-dark2 text-white text-[14px] disabled:cursor-not-allowed disabled:opacity-50 flex items-center justify-center gap-x-2 rounded-full px-4"
                     >
                         <span className="text-white text-[13px]">
                             {isPending || isCheckingLocal ? (

@@ -2,7 +2,6 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import MenuMobile from '../MenuMobile/MenuMobile';
-import Breadcrumb from '../Breadcrumb/Breadcrumb';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
