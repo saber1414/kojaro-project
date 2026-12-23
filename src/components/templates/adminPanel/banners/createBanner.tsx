@@ -143,7 +143,7 @@ const CreateBanner = ({ onSuccess, closeBtn }: CreateBannerProps) => {
 
     return (
         <div onClick={closeBtn} className='fixed top-0 right-0 left-0 bottom-0 bg-overview z-20'>
-            <div onClick={(e) => e.stopPropagation()} className="w-[60%] p-4 bg-gray-50 mx-auto my-0 right-0 left-0 absolute top-[10%] flex flex-col">
+            <div onClick={(e) => e.stopPropagation()} className="w-[60%] p-4 bg-gray-50 dark:bg-dark mx-auto my-0 right-0 left-0 absolute top-[10%] flex flex-col">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center">
                         <span className='block w-1 h-5 absolute right-0 bg-blueMenu'></span>
@@ -165,7 +165,7 @@ const CreateBanner = ({ onSuccess, closeBtn }: CreateBannerProps) => {
                             name='title'
                             value={form.title}
                             onChange={inputChangeHandle}
-                            className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'
+                            className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm dark:bg-dark2 dark:border-gray-400 dark:text-white'
                             placeholder='نام بنر' />
                         {error && <small className='mt-2 text-red-500'>{error.title}</small>}
                     </div>
@@ -177,14 +177,14 @@ const CreateBanner = ({ onSuccess, closeBtn }: CreateBannerProps) => {
                             value={form.link}
                             onChange={inputChangeHandle}
                             dir='ltr'
-                            className='bg-white pl-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'
+                            className='bg-white pl-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm dark:bg-dark2 dark:border-gray-400 dark:text-white'
                             placeholder='url' />
                         {error && <small className='mt-2 text-red-500'>{error.link}</small>}
                     </div>
                     <div className="w-[48%] flex flex-col">
                         <label className='text-[14px] mb-4'>آیکون بنر</label>
-                        <label {...getRootProps()} className='bg-white flex items-center justify-center p-4 rounded-sm h-12 cursor-pointer border-gray-icon border-dashed border'>
-                            <span className='text-[13px] text-gray-icon flex gap-x-2'>
+                        <label {...getRootProps()} className='bg-white dark:bg-dark2 dark:border-gray-400 flex items-center justify-center p-4 rounded-sm h-12 cursor-pointer border-gray-icon border-dashed border'>
+                            <span className='text-[13px] text-gray-icon flex gap-x-2 dark:text-white'>
                                 آیکون را انتخاب کنید
                                 <svg
                                     xmlns='http://www.w3.org/2000/svg'
@@ -241,11 +241,11 @@ const CreateBanner = ({ onSuccess, closeBtn }: CreateBannerProps) => {
                         <label className='text-[14px] mb-4'>مقاله</label>
                         <button
                             type="button"
-                            className='bg-white rounded-sm px-4 border h-10 border-gray-200 cursor-pointer relative text-start'
+                            className='bg-white dark:bg-dark2 dark:border-gray-400 rounded-sm px-4 border h-10 border-gray-200 cursor-pointer relative text-start'
                             onClick={() => setOpenArticleBox(!openArticleBox)}
                         >
                             <div className="flex items-center justify-between">
-                                <span className={`text-start block truncate text-[13px] text-gray-400`}>
+                                <span className={`text-start block truncate text-[13px] text-gray-400 dark:text-white`}>
                                     {selectedArticle ? selectedArticle.title : "یک مقاله را انتخاب کنید"}
                                 </span>
                                 <svg
@@ -259,14 +259,14 @@ const CreateBanner = ({ onSuccess, closeBtn }: CreateBannerProps) => {
                                     <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                                 </svg>
                             </div>
-                            <div className={`${openArticleBox ? "block opacity-100" : "hidden opacity-0"} bg-white border z-20 border-gray-200 rounded-sm p-2 absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg max-h-80 overflow-hidden`}>
-                                <div className="flex items-center justify-between border border-gray-200 rounded-sm px-4 bg-gray-100">
+                            <div className={`${openArticleBox ? "block opacity-100" : "hidden opacity-0"} bg-white dark:bg-dark2 border z-20 border-gray-200 rounded-sm p-2 absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg max-h-80 overflow-hidden`}>
+                                <div className="flex items-center justify-between dark:bg-dark2 dark:border-gray-400 border border-gray-200 rounded-sm px-4 bg-gray-100">
                                     <input
                                         type="text"
                                         value={searchArticle}
                                         onChange={(e) => setSearchArticle(e.target.value)}
                                         onClick={(e) => e.stopPropagation()}
-                                        className='h-10 placeholder:text-[13px] bg-transparent outline-none text-[14px]' placeholder='جستوجوی مقاله' />
+                                        className='h-10 placeholder:text-[13px] dark:text-white bg-transparent outline-none text-[14px]' placeholder='جستوجوی مقاله' />
                                     <div>
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -274,7 +274,7 @@ const CreateBanner = ({ onSuccess, closeBtn }: CreateBannerProps) => {
                                             viewBox="0 0 24 24"
                                             strokeWidth={1.5}
                                             stroke="currentColor"
-                                            className="size-5 text-gray-400"
+                                            className="size-5 text-gray-400 dark:stroke-white"
                                         >
                                             <path
                                                 strokeLinecap="round"
@@ -296,12 +296,12 @@ const CreateBanner = ({ onSuccess, closeBtn }: CreateBannerProps) => {
                                                         className={`
                                                             mt-2 border p-1 text-[14px] flex items-center justify-between rounded-sm cursor-pointer transition-all duration-200
                                                             ${isSelected
-                                                                ? 'border-green-400 bg-green-50'
-                                                                : 'border-gray-200 hover:bg-gray-50'
+                                                                ? 'border-green-400 bg-green-50 dark:bg-dark'
+                                                                : 'border-gray-200 hover:bg-gray-50 dark:hover:bg-dark'
                                                             }
                                                         `}
                                                     >
-                                                        <p className={`h-8 flex items-center pr-2 rounded-sm text-[13px] ${isSelected ? 'text-green-600' : 'text-gray-700'}`}>
+                                                        <p className={`h-8 flex items-center pr-2 rounded-sm text-[13px] ${isSelected ? 'text-green-600' : 'text-gray-700 dark:text-white'}`}>
                                                             {article.title}
                                                         </p>
                                                         {isSelected && (

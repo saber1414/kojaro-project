@@ -73,7 +73,7 @@ const ShowcaseArticles = ({ articles, onClose, _id }: ShowcaseArticlesProps) => 
         >
             <div
                 onClick={(e) => e.stopPropagation()}
-                className="w-[60%] p-4 bg-gray-50 mx-auto my-0 right-0 left-0 absolute top-[10%] flex flex-col"
+                className="w-[60%] p-4 bg-gray-50 dark:bg-dark mx-auto my-0 right-0 left-0 absolute top-[10%] flex flex-col"
             >
                 <div className="flex items-center justify-between">
                     <div className="flex items-center">
@@ -101,11 +101,11 @@ const ShowcaseArticles = ({ articles, onClose, _id }: ShowcaseArticlesProps) => 
                         {items.map((item) => (
                             <li
                                 key={item!.article._id}
-                                className="bg-white border border-gray-100 rounded-sm px-3 py-2 flex items-center justify-between"
+                                className="bg-white dark:bg-dark2 border border-gray-100 rounded-sm px-3 py-2 flex items-center justify-between"
                             >
                                 <Link
                                     href={`/adminPanel/articles?id=${item!.article._id}`}
-                                    className="text-[13px] text-gray-800 hover:text-blueMenu"
+                                    className="text-[13px] text-gray-800 dark:text-white dark:border-gray-400 hover:text-blueMenu"
                                 >
                                     {item!.article.title || "بدون عنوان"}
                                 </Link>

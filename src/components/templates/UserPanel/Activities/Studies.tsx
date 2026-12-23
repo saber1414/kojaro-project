@@ -48,8 +48,6 @@ const Studies = () => {
                 </div>
                 <span className='block w-full h-px bg-gray-600 my-4'></span>
             </div>
-            {/* pagination */}
-            <Pagination />
         </>
     )
 }

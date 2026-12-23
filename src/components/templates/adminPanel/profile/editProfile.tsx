@@ -235,7 +235,7 @@ const EditProfile = () => {
                         name='fullname'
                         value={form.fullname}
                         onChange={inputChangeHandel}
-                        className='text-[14px] border border-gray-200 placeholder:text-[13px] pr-2 w-160 h-10 rounded-lg' placeholder='نام و نام خانوادگی' />
+                        className='text-[14px] border border-gray-200 placeholder:text-[13px] pr-2 w-160 h-10 rounded-lg dark:border-gray-400' placeholder='نام و نام خانوادگی' />
                 </div>
                 <div className="flex gap-y-2 flex-col">
                     <label className='text-[13px] mt-3'>نام کاربری</label>
@@ -244,7 +244,7 @@ const EditProfile = () => {
                         name='username'
                         value={form.username}
                         onChange={inputChangeHandel}
-                        className='text-[14px] border border-gray-200 placeholder:text-[13px] pr-2 w-160 h-10 rounded-lg' placeholder='نام کاربری' />
+                        className='text-[14px] border border-gray-200 placeholder:text-[13px] pr-2 w-160 h-10 rounded-lg dark:border-gray-400' placeholder='نام کاربری' />
                 </div>
                 <div className="flex gap-y-2 flex-col">
                     <label className='text-[13px] mt-3'>ایمیل</label>
@@ -253,7 +253,7 @@ const EditProfile = () => {
                         name='email'
                         value={form.email}
                         onChange={inputChangeHandel}
-                        className='text-[14px] border border-gray-200 placeholder:text-[13px] pr-2 w-160 h-10 rounded-lg' placeholder='ایمیل' />
+                        className='text-[14px] border border-gray-200 placeholder:text-[13px] pr-2 w-160 h-10 rounded-lg dark:border-gray-400' placeholder='ایمیل' />
                 </div>
                 <div className="flex gap-y-2 flex-col">
                     <label className='text-[13px] mt-3'>شماره تلفن</label>
@@ -262,7 +262,7 @@ const EditProfile = () => {
                         name='phone'
                         value={form.phone}
                         onChange={inputChangeHandel}
-                        className='text-[14px] border border-gray-200 placeholder:text-[13px] pr-2 w-160 h-10 rounded-lg' placeholder='شماره تلفن' />
+                        className='text-[14px] border border-gray-200 placeholder:text-[13px] pr-2 w-160 h-10 rounded-lg dark:border-gray-400' placeholder='شماره تلفن' />
                 </div>
                 <div className="flex gap-y-2 flex-col">
                     <label className='text-[13px] mt-3'>بیوگرافی</label>
@@ -270,7 +270,7 @@ const EditProfile = () => {
                         value={form.bio}
                         name='bio'
                         onChange={inputChangeHandel}
-                        className='text-[14px] border border-gray-200 placeholder:text-[13px] pr-2 pt-2 w-324 h-50 rounded-lg' placeholder='بیوگرافی'></textarea>
+                        className='text-[14px] border dark:border-gray-400 border-gray-200 placeholder:text-[13px] pr-2 pt-2 w-324 h-50 rounded-lg' placeholder='بیوگرافی'></textarea>
                 </div>
                 <div className="flex gap-y-2 flex-col">
                     <label className='text-[13px] mt-3'>وبسایت</label>
@@ -279,7 +279,7 @@ const EditProfile = () => {
                         name='website'
                         value={form.website}
                         onChange={inputChangeHandel}
-                        className='text-[14px] border border-gray-200 placeholder:text-[13px] pr-2 w-160 h-10 rounded-lg' placeholder='وبسایت' />
+                        className='text-[14px] border border-gray-200 placeholder:text-[13px] pr-2 w-160 h-10 rounded-lg dark:border-gray-400' placeholder='وبسایت' />
                 </div>
                 <div className="flex gap-y-2 flex-col">
                     <label className='text-[13px] mt-3'>شهر</label>
@@ -288,7 +288,7 @@ const EditProfile = () => {
                         name='city'
                         value={form.city}
                         onChange={inputChangeHandel}
-                        className='text-[14px] border border-gray-200 placeholder:text-[13px] pr-2 w-160 h-10 rounded-lg' placeholder='شهر' />
+                        className='text-[14px] border border-gray-200 placeholder:text-[13px] pr-2 w-160 h-10 rounded-lg dark:border-gray-400' placeholder='شهر' />
                 </div>
                 <div className="w-full flex flex-col gap-3 mt-2">
                     <label className="text-[13px]">شبکه‌های اجتماعی</label>
@@ -298,7 +298,7 @@ const EditProfile = () => {
                             onChange={(e) =>
                                 setSocialPlatform(e.target.value as SocialKey)
                             }
-                            className="h-10 text-[13px] border border-gray-200 rounded-lg px-2"
+                            className="h-10 text-[13px] dark:border-gray-400 border border-gray-200 rounded-lg px-2"
                         >
                             {(Object.keys(PLATFORM_META) as SocialKey[]).map((k) => (
                                 <option key={k} value={k}>
@@ -311,7 +311,7 @@ const EditProfile = () => {
                             value={socialInput}
                             onChange={(e) => setSocialInput(e.target.value)}
                             placeholder={PLATFORM_META[socialPlatform].placeholder}
-                            className="text-[14px] border border-gray-200 rounded-lg h-10 px-3 w-64"
+                            className="text-[14px] dark:border-gray-400 border border-gray-200 rounded-lg h-10 px-3 w-64"
                             onKeyDown={(e) => {
                                 if (e.key === "Enter") {
                                     e.preventDefault();

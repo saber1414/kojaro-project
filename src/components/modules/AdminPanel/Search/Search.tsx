@@ -7,12 +7,13 @@ type SearchProps = {
 
 const Search = ({ value, onChange }: SearchProps) => {
     return (
-        <div className="bg-white w-88 h-10.5 rounded-md px-2 flex items-center gap-x-2">
+        <div className="bg-white dark:bg-dark w-88 h-10.5 rounded-md px-2 flex items-center gap-x-2">
             <svg
                 width='16'
                 height='16'
                 fill='none'
                 viewBox='0 0 16 16'
+                className="dark:stroke-white"
             >
                 <path
                     stroke='#AEB9E1'
@@ -25,7 +26,7 @@ const Search = ({ value, onChange }: SearchProps) => {
                 type="text"
                 value={value}
                 onChange={onChange}
-                className='w-full h-full text-[13px] font-IRANYekan-Bold placeholder:text-[13px] text-gray-icon'
+                className='w-full h-full text-[13px] font-IRANYekan-Bold placeholder:text-[13px] text-gray-icon dark:placeholder:text-gray-400 '
                 placeholder='جستوجو...' />
         </div>
     )

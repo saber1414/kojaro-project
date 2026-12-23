@@ -68,7 +68,7 @@ const EditCategory = ({ onClose, onSuccess, _id }: EditCategoryProps) => {
 
     return (
         <div onClick={onClose} className='fixed bg-overview top-0 right-0 left-0 bottom-0 z-50'>
-            <div onClick={(e) => e.stopPropagation()} className="w-[50%] rounded-sm absolute top-[30%] right-0 left-0 mx-auto my-0 bg-white flex flex-col">
+            <div onClick={(e) => e.stopPropagation()} className="w-[50%] rounded-sm absolute top-[30%] right-0 left-0 mx-auto my-0 bg-white dark:bg-dark flex flex-col">
                 <div className="flex items-center justify-between px-4 mt-2">
                     <h3 className="text-[14px] font-IRANYekan-Bold">ویرایش دسته بندی</h3>
                     <button
@@ -98,7 +98,7 @@ const EditCategory = ({ onClose, onSuccess, _id }: EditCategoryProps) => {
                                 value={form.name}
                                 onChange={inputChangeHandel}
                                 placeholder='نام دسته بندی'
-                                className='w-full h-10 bg-gray-50 rounded-sm text-[13px] text-gray-icon placeholder:text-[13px] pr-2 border border-gray-100' />
+                                className='w-full h-10 bg-gray-50 dark:bg-dark2 dark:text-white dark:border-gray-400 rounded-sm text-[13px] text-gray-icon placeholder:text-[13px] pr-2 border border-gray-100' />
                             {error && <small className='mt-2 text-red-500'>{error.name}</small>}
                         </div>
                         <div className="flex flex-col w-[48%]">
@@ -110,7 +110,7 @@ const EditCategory = ({ onClose, onSuccess, _id }: EditCategoryProps) => {
                                 onChange={inputChangeHandel}
                                 type="text"
                                 placeholder='/category'
-                                className='w-full h-10 bg-gray-50 rounded-sm text-[13px] text-gray-icon placeholder:text-[13px] pl-2 border border-gray-100' />
+                                className='w-full h-10 bg-gray-50 dark:bg-dark2 dark:text-white dark:border-gray-400 rounded-sm text-[13px] text-gray-icon placeholder:text-[13px] pl-2 border border-gray-100' />
                             {error && <small className='mt-2 text-red-500'>{error.slug}</small>}
                         </div>
                     </div>

@@ -21,31 +21,31 @@ const HottestTopics = () => {
                     <span className="block bg-blueMenu w-1 h-6 ml-4"></span>
                     <h4 className="font-IRANYekan-Bold md:text-[18px]">داغ ترین موضوعات</h4>
                 </div>
-                <p className='py-4 text-gray-600 md:text-[16px] text-[14px]'>موضوعات پرطرفدار کاربران کجارو رو دنبال کن یا موضوع مورد نظرت رو جستجو کن</p>
+                <p className='py-4 text-gray-600 md:text-[16px] text-[14px] dark:text-white'>موضوعات پرطرفدار کاربران کجارو رو دنبال کن یا موضوع مورد نظرت رو جستجو کن</p>
                 <div className="mt-5 flex items-center gap-4 flex-wrap">
-                    <div className="bg-white lg:w-106 w-full h-16 shadow shadow-gray-300 p-4 flex items-center justify-between">
+                    <div className="bg-white lg:w-106 w-full h-16 shadow shadow-gray-300 p-4 flex items-center justify-between dark:bg-dark2 dark:shadow-none">
                         <span>جاذبه</span>
                         <button type="button" className='cursor-pointer bg-dark text-white text-[13px] font-IRANYekan-Bold w-25 h-8 rounded-full'>دنبال کردن</button>
                     </div>
-                    <div className="bg-white lg:w-106 w-full h-16 shadow shadow-gray-300 p-4 flex items-center justify-between">
+                    <div className="bg-white lg:w-106 w-full h-16 shadow shadow-gray-300 p-4 flex items-center justify-between dark:bg-dark2 dark:shadow-none">
                         <span>گوناگون</span>
                         <button type="button" className='cursor-pointer bg-dark text-white text-[13px] font-IRANYekan-Bold w-25 h-8 rounded-full'>دنبال کردن</button>
                     </div>
-                    <div className="bg-white lg:w-106 w-full h-16 shadow shadow-gray-300 p-4 flex items-center justify-between">
+                    <div className="bg-white lg:w-106 w-full h-16 shadow shadow-gray-300 p-4 flex items-center justify-between dark:bg-dark2 dark:shadow-none">
                         <span>غذا</span>
                         <button type="button" className='cursor-pointer bg-dark text-white text-[13px] font-IRANYekan-Bold w-25 h-8 rounded-full'>دنبال کردن</button>
                     </div>
-                    <div className="bg-white lg:w-106 w-full h-16 shadow shadow-gray-300 p-4 flex items-center justify-between">
+                    <div className="bg-white lg:w-106 w-full h-16 shadow shadow-gray-300 p-4 flex items-center justify-between dark:bg-dark2 dark:shadow-none">
                         <span>جهانگردی</span>
                         <button type="button" className='cursor-pointer bg-dark text-white text-[13px] font-IRANYekan-Bold w-25 h-8 rounded-full'>دنبال کردن</button>
                     </div>
-                    <div className="bg-white lg:w-106 w-full h-16 shadow shadow-gray-300 p-4 flex items-center justify-between">
+                    <div className="bg-white lg:w-106 w-full h-16 shadow shadow-gray-300 p-4 flex items-center justify-between dark:bg-dark2 dark:shadow-none">
                         <span>گردش</span>
                         <button type="button" className='cursor-pointer bg-dark text-white text-[13px] font-IRANYekan-Bold w-25 h-8 rounded-full'>دنبال کردن</button>
                     </div>
-                    <div className="bg-white lg:w-106 w-full h-16 shadow shadow-gray-300 p-4 flex items-center justify-between">
+                    <div className="bg-white lg:w-106 w-full h-16 shadow shadow-gray-300 p-4 flex items-center justify-between dark:bg-dark2 dark:shadow-none">
                         <span className='text-blueMenu'>موضوعات مورد علاقت رو جستجو کن</span>
-                        <button onClick={() => setFallowingTopics(true)} type="button" className='cursor-pointer text-dark text-[13px] border border-dark font-IRANYekan-Bold w-25 h-8 rounded-full flex items-center justify-around'>
+                        <button onClick={() => setFallowingTopics(true)} type="button" className='cursor-pointer dark:text-white dark:bg-dark text-dark text-[13px] border border-dark font-IRANYekan-Bold w-25 h-8 rounded-full flex items-center justify-around'>
                             <span>جستوجو</span>
                             <svg width="12" height="12" viewBox="0 0 256 256" className="mr-2 fill-blueMenu"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"></path></svg>
                         </button>
@@ -53,7 +53,7 @@ const HottestTopics = () => {
                 </div>
             </div>
             {/* search topics */}
-            <div className={`fixed right-0 left-0 sm:top-[30%] top-0 bg-white sm:w-125 w-full sm:h-117.25 h-full mx-auto my-0 rounded-sm flex flex-col z-40 ${fallowingTopics ? "block" : "hidden"}`}>
+            <div className={`fixed right-0 left-0 sm:top-[30%] top-0 bg-white dark:bg-dark2 sm:w-125 w-full sm:h-117.25 h-full mx-auto my-0 rounded-sm flex flex-col z-40 ${fallowingTopics ? "block" : "hidden"}`}>
                 <div className="flex items-center justify-between gap-x-4">
                     <div className='flex items-center gap-x-2'>
                         <span className='block bg-blueMenu w-1 h-6 mt-2'></span>
@@ -110,8 +110,8 @@ const HottestTopics = () => {
                     </div>
                     <span className='block my-2 bg-dark h-px ml-2'></span>
                 </div>
-                <div className="h-16 bg-gray-100 mt-auto flex items-center">
-                    <button onClick={() => setFallowingTopics(false)} type="button" className='cursor-pointer w-31 h-8 mr-2 rounded-full border border-gray-300 flex items-center justify-center text-[13px] text-gray-600'>
+                <div className="h-16 bg-gray-100 dark:bg-dark mt-auto flex items-center">
+                    <button onClick={() => setFallowingTopics(false)} type="button" className='cursor-pointer w-31 h-8 mr-2 rounded-full border border-gray-300 flex items-center justify-center text-[13px] dark:text-white dark:bg-dark2 text-gray-600'>
                         بستن
                     </button>
                 </div>

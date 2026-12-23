@@ -5,9 +5,9 @@ import Table from '../Table/Table';
 
 const Main = () => {
   return (
-    <div className='main'>
+    <div className='main bg-gray-50 dark:bg-dark2'>
       <div className="flex items-center justify-between gap-x-2 xl:gap-x-4 flex-wrap lg:flex-none">
-        <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
+        <div className="w-full sm:w-[49%] dark:bg-dark dark:shadow dark:shadow-gray-600 md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
           <div className="w-11.25 h-11.25 bg-green-1 rounded-lg flex items-center justify-center">
             <svg
               xmlns='http://www.w3.org/2000/svg'
@@ -31,11 +31,11 @@ const Main = () => {
             </svg>
           </div>
           <div>
-            <span className='text-[14px] text-gray-icon font-IRANYekan-Bold'>مقالات منتشر شده</span>
+            <span className='text-[14px] text-gray-icon font-IRANYekan-Bold dark:text-white'>مقالات منتشر شده</span>
             <p className='pt-2 text-[13px] font-IRANYekan-Bold'>تعداد: 1</p>
           </div>
         </div>
-        <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
+        <div className="w-full sm:w-[49%] dark:bg-dark dark:shadow dark:shadow-gray-600 md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
           <div className="w-11.25 h-11.25 bg-green-1 rounded-lg flex items-center justify-center">
             <svg
               width='23'
@@ -48,11 +48,11 @@ const Main = () => {
             </svg>
           </div>
           <div>
-            <span className='text-[14px] text-gray-icon font-IRANYekan-Bold'>کاربران</span>
+            <span className='text-[14px] text-gray-icon font-IRANYekan-Bold dark:text-white'>کاربران</span>
             <p className='pt-2 text-[13px] font-IRANYekan-Bold'>کل: 1</p>
           </div>
         </div>
-        <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
+        <div className="w-full sm:w-[49%] dark:bg-dark dark:shadow dark:shadow-gray-600 md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
           <div className="w-11.25 h-11.25 bg-green-1 rounded-lg flex items-center justify-center">
             <svg
               width='23'
@@ -65,11 +65,11 @@ const Main = () => {
             </svg>
           </div>
           <div>
-            <span className='text-[14px] text-gray-icon font-IRANYekan-Bold'>دیدگاه ها</span>
+            <span className='text-[14px] text-gray-icon font-IRANYekan-Bold dark:text-white'>دیدگاه ها</span>
             <p className='pt-2 text-[13px] font-IRANYekan-Bold'>کل: 1</p>
           </div>
         </div>
-        <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
+        <div className="w-full sm:w-[49%] dark:bg-dark dark:shadow dark:shadow-gray-600 md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
           <div className="w-11.25 h-11.25 bg-green-1 rounded-lg flex items-center justify-center">
             <svg
               width='23'
@@ -88,7 +88,7 @@ const Main = () => {
             </svg>
           </div>
           <div>
-            <span className='text-[14px] text-gray-icon font-IRANYekan-Bold'>درآمد ماهانه</span>
+            <span className='text-[14px] text-gray-icon font-IRANYekan-Bold dark:text-white'>درآمد ماهانه</span>
             <div className="pt-2 flex gap-x-4">
               <span className='text-[13px] font-IRANYekan-Bold'>100 <small>تومان</small></span>
               <p className='text-green-1 text-[13px] font-IRANYekan-Bold'>+55%</p>

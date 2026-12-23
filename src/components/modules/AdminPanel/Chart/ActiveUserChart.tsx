@@ -63,14 +63,14 @@ const stats = [
 
 const ActiveUserChart = () => {
     return (
-        <div className="mt-5 bg-white w-full lg:w-[40%] min-h-111.25 p-4 rounded-lg shadow-sm">
+        <div className="mt-5 bg-white dark:bg-dark w-full lg:w-[40%] min-h-111.25 p-4 rounded-lg shadow-sm">
             <div className="mt-0 mb-5">
-                <span className="text-[14px] text-gray-800 font-IRANYekan-Bold block">
+                <span className="text-[14px] text-gray-800 font-IRANYekan-Bold block dark:text-white">
                     کاربران فعال
                 </span>
                 <p className="text-[13px] font-IRANYekan-Bold text-teal-500 pt-1">
                     (+۲۳){" "}
-                    <small className="font-IRANYekan-Light text-gray-500">
+                    <small className="font-IRANYekan-Light text-gray-500 dark:text-white">
                         نسبت به هفتهٔ گذشته
                     </small>
                 </p>
@@ -108,19 +108,19 @@ const ActiveUserChart = () => {
             <div className="space-y-4">
                 {stats.map((item) => (
                     <div key={item.id} className="flex items-center gap-3 mt-3">
-                        <div className="w-8 h-8 rounded-md bg-teal-50 text-teal-500 flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-md bg-teal-50 dark:bg-dark2 text-teal-500 flex items-center justify-center shrink-0">
                             {item.icon}
                         </div>
                         <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-2 mb-1">
-                                <span className="text-[12px] text-gray-500 font-IRANYekan-Medium">
+                                <span className="text-[12px] text-gray-500 dark:text-white font-IRANYekan-Medium">
                                     {item.label}
                                 </span>
-                                <span className="text-[13px] text-gray-800 font-IRANYekan-Bold">
+                                <span className="text-[13px] text-gray-800 dark:text-white font-IRANYekan-Bold">
                                     {item.value}
                                 </span>
                             </div>
-                            <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                            <div className="w-full h-1.5 bg-gray-100 dark:bg-dark2 rounded-full overflow-hidden">
                                 <div
                                     className="h-full bg-teal-400 rounded-full transition-all"
                                     style={{ width: `${item.percent}%` }}

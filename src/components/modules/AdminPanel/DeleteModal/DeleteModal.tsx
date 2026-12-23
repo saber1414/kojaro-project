@@ -15,7 +15,7 @@ const DeleteModal = ({ closeBtn, confirmBtn, text, loading }: DeleteModalProps) 
         >
             <div
                 onClick={(e) => e.stopPropagation()}
-                className='2xl:w-[30%] xl:w-[40%] lg:w-[50%] md:w-[60%] sm:w-[70%] w-[95%] h-49.5 absolute top-[30%] right-0 left-0 mx-auto my-0 bg-white flex flex-col'>
+                className='2xl:w-[30%] xl:w-[40%] lg:w-[50%] md:w-[60%] sm:w-[70%] w-[95%] h-49.5 absolute top-[30%] right-0 left-0 mx-auto my-0 bg-white dark:bg-dark flex flex-col'>
                 <div className="flex items-center justify-between p-4">
                     <div className="flex items-center">
                         <span className='block w-1 h-5 absolute right-0 bg-red-500'></span>
@@ -36,22 +36,22 @@ const DeleteModal = ({ closeBtn, confirmBtn, text, loading }: DeleteModalProps) 
                         این مورد قابل بازگردانی نسیت
                     </span>
                 </div>
-                <div className="bg-gray-100 h-12 mt-auto flex items-center">
+                <div className="bg-gray-100 dark:bg-dark h-12 mt-auto flex items-center">
                     <button
                         type="button"
                         onClick={confirmBtn}
                         disabled={loading}
-                        className='cursor-pointer w-48.75 flex mx-2 rounded-full h-8 items-center justify-center bg-white shadow disabled:cursor-no-drop'>
+                        className='cursor-pointer w-48.75 flex mx-2 rounded-full h-8 items-center justify-center bg-white dark:bg-dark2 shadow disabled:cursor-no-drop'>
                         {
                             loading ? <div className='dots2'></div> :
-                                <span className='text-[13px] text-gray-500'>بله، حذف شود</span>
+                                <span className='text-[13px] text-gray-500 dark:text-white '>بله، حذف شود</span>
                         }
                     </button>
                     <button
                         type="button"
                         onClick={closeBtn}
                         className='cursor-pointer w-48.75 flex mx-2 rounded-full h-8 items-center justify-center border border-gray-200'>
-                        <span className='text-[13px] text-gray-500'>خیر، حذف نشود</span>
+                        <span className='text-[13px] text-gray-500 dark:text-white'>خیر، حذف نشود</span>
                     </button>
                 </div>
             </div>

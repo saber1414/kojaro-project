@@ -357,7 +357,7 @@ const EditArticle = ({ _id, onClose, onSuccess }: EditArticleProps) => {
 
     return (
         <div onClick={onClose} className='fixed bg-overview top-0 right-0 left-0 bottom-0 z-50'>
-            <div onClick={(e) => e.stopPropagation()} className="2xl:w-[70%] xl:w-[40%] lg:w-[50%] md:w-[60%] sm:w-[70%] w-[95%] absolute top-[5%] right-0 left-0 mx-auto my-0 bg-white flex flex-col px-2 overflow-y-scroll h-200">
+            <div onClick={(e) => e.stopPropagation()} className="2xl:w-[70%] xl:w-[40%] lg:w-[50%] md:w-[60%] sm:w-[70%] w-[95%] absolute top-[5%] right-0 left-0 mx-auto my-0 dark:bg-dark bg-white flex flex-col px-2 overflow-y-scroll h-200">
                 <div className="flex items-center justify-between p-4">
                     <div className="flex items-center">
                         <span className='block w-1 h-5 absolute right-0 bg-blueMenu'></span>
@@ -382,7 +382,7 @@ const EditArticle = ({ _id, onClose, onSuccess }: EditArticleProps) => {
                             value={form.title}
                             onChange={inputChangeHandel}
                             placeholder='عنوان مقاله'
-                            className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm' />
+                            className='bg-white dark:bg-dark dark:text-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm' />
                         {error && <small className='mt-2 mr-1 text-red-400'>{error.title}</small>}
                     </div>
                     <div className="w-[48%] flex flex-col">
@@ -393,13 +393,13 @@ const EditArticle = ({ _id, onClose, onSuccess }: EditArticleProps) => {
                             value={form.slug}
                             onChange={inputChangeHandel}
                             placeholder='مسیر مقاله'
-                            className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm' />
+                            className='bg-white dark:bg-dark dark:text-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm' />
                         {error && <small className='mt-2 mr-1 text-red-400'>{error.slug}</small>}
                     </div>
                     <div className="w-[48%] flex flex-col">
                         <label className='text-[14px] mb-4'>کاور مقاله</label>
-                        <label {...getRootProps()} className='bg-white flex items-center justify-center p-4 rounded-sm h-12 cursor-pointer border-gray-icon border-dashed border'>
-                            <span className='text-[13px] text-gray-icon flex gap-x-2'>
+                        <label {...getRootProps()} className='bg-white dark:bg-dark flex items-center justify-center p-4 rounded-sm h-12 cursor-pointer border-gray-icon border-dashed border'>
+                            <span className='text-[13px] text-gray-icon flex gap-x-2 dark:text-white'>
                                 کاور مقاله را انتخاب کنید
                                 <svg
                                     xmlns='http://www.w3.org/2000/svg'
@@ -447,7 +447,7 @@ const EditArticle = ({ _id, onClose, onSuccess }: EditArticleProps) => {
                         <label className='text-[14px] mb-4'>منو مقاله</label>
                         <div
                             onClick={() => setIsOpenMenu(!isOpenMenu)}
-                            className={`h-12 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-500 bg-white rounded-lg px-4 border border-gray-200 cursor-pointer relative text-start flex flex-col justify-center`}
+                            className={`h-12 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-500 bg-white dark:bg-dark rounded-lg px-4 border border-gray-200 cursor-pointer relative text-start flex flex-col justify-center`}
                         >
                             <div className="flex items-center justify-between">
                                 <span className="text-start block truncate text-[13px]">
@@ -470,7 +470,7 @@ const EditArticle = ({ _id, onClose, onSuccess }: EditArticleProps) => {
                                 {selectedMenuIds.map(id => {
                                     const menuName = allFlattenedMenus.find(m => m._id === id)?.name || id;
                                     return (
-                                        <span key={id} className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full flex items-center gap-1">
+                                        <span key={id} className="bg-green-100  text-green-800 text-xs px-2 py-1 rounded-full flex items-center gap-1">
                                             {menuName}
                                             <button
                                                 type="button"
@@ -487,9 +487,9 @@ const EditArticle = ({ _id, onClose, onSuccess }: EditArticleProps) => {
                                 })}
                             </div>
                             <div
-                                className={`bg-white border z-20 border-gray-200 rounded-lg p-2 absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg max-h-80 overflow-hidden ${isOpenMenu ? "block opacity-100" : "hidden opacity-0"}`}
+                                className={`bg-white border dark:bg-dark2 z-20 border-gray-200 rounded-lg p-2 absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg max-h-80 overflow-hidden ${isOpenMenu ? "block opacity-100" : "hidden opacity-0"}`}
                             >
-                                <div className="flex items-center justify-between border border-gray-200 rounded-lg px-4 bg-gray-100">
+                                <div className="flex items-center justify-between border border-gray-200 rounded-lg px-4 bg-gray-100 dark:bg-dark2">
                                     <input
                                         type="text"
                                         placeholder="جستجو..."
@@ -507,7 +507,7 @@ const EditArticle = ({ _id, onClose, onSuccess }: EditArticleProps) => {
                                                 <div
                                                     key={menu._id}
                                                     onClick={() => toggleSelectedMenu(menu)}
-                                                    className={`px-4 py-2 hover:bg-green-50 cursor-pointer text-[13px] text-gray-700 flex items-center justify-between group ${isSelected ? 'bg-green-100 font-bold' : ''}`}
+                                                    className={`px-4 py-2 hover:bg-green-50 dark:hover:bg-dark dark:text-white cursor-pointer text-[13px] text-gray-700 flex items-center justify-between group ${isSelected ? 'bg-green-100 font-bold dark:bg-dark' : ''}`}
                                                 >
                                                     <p
                                                         className="pb-2 h-8 pr-2 flex items-center rounded-sm cursor-pointer text-[14px]"
@@ -537,7 +537,7 @@ const EditArticle = ({ _id, onClose, onSuccess }: EditArticleProps) => {
                         <label className='text-[14px] mb-4'>دسته بندی مقاله</label>
                         <button
                             type="button"
-                            className='bg-white rounded-sm px-4 border h-12 border-gray-200 cursor-pointer relative text-start'
+                            className='bg-white dark:bg-dark dark:border-gray-400 rounded-sm px-4 border h-12 border-gray-200 cursor-pointer relative text-start'
                             onClick={() => setIsOpenCategory(!isOpenCategory)}
                         >
                             <div className="flex items-center justify-between">
@@ -632,11 +632,11 @@ const EditArticle = ({ _id, onClose, onSuccess }: EditArticleProps) => {
                         <div className="relative">
                             <button
                                 type="button"
-                                className='w-full bg-white rounded-sm px-4 border h-12 border-gray-200 cursor-pointer relative text-start'
+                                className='w-full bg-white dark:bg-dark  dark:border-gray-400 rounded-sm px-4 border h-12 border-gray-200 cursor-pointer relative text-start'
                                 onClick={() => setIsOpenStatus(!isOpenStatus)}
                             >
                                 <div className="flex items-center justify-between">
-                                    <span className={`text-start block truncate text-[13px] ${articleStatus ? 'text-dark' : 'text-gray-400'}`}>
+                                    <span className={`text-start block truncate text-[13px] ${articleStatus ? 'text-dark dark:text-white' : 'text-gray-400 dark:text-white'}`}>
                                         {statusOptions.find((s) => s.value === articleStatus)?.label || 'یک وضعیت را انتخاب کنید'}
                                     </span>
                                     <svg
@@ -654,13 +654,13 @@ const EditArticle = ({ _id, onClose, onSuccess }: EditArticleProps) => {
                             <div
                                 className={`
                                     ${isOpenStatus ? "block opacity-100" : "hidden opacity-0"}
-                                    bg-white border z-20 border-gray-200 rounded-sm p-2 
+                                    bg-white dark:bg-dark2 border z-20 dark:border-gray-400 border-gray-200 rounded-sm p-2 
                                     absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg 
                                     max-h-80 overflow-hidden
                             `}
                                 onClick={(e) => e.stopPropagation()}
                             >
-                                <div className="flex items-center justify-between border border-gray-200 rounded-sm px-4 bg-gray-50">
+                                <div className="flex items-center justify-between dark:bg-dark2 dark:border-gray-400 border border-gray-200 rounded-sm px-4 bg-gray-50">
                                     <input
                                         type="text"
                                         onClick={(e) => e.stopPropagation()}
@@ -675,7 +675,7 @@ const EditArticle = ({ _id, onClose, onSuccess }: EditArticleProps) => {
                                         viewBox="0 0 24 24"
                                         strokeWidth={1.5}
                                         stroke="currentColor"
-                                        className="size-5 text-gray-400"
+                                        className="size-5 text-gray-400 dark:stroke-white"
                                     >
                                         <path
                                             strokeLinecap="round"
@@ -696,12 +696,12 @@ const EditArticle = ({ _id, onClose, onSuccess }: EditArticleProps) => {
                                                     className={`
                                             mt-2 border p-1 text-[14px] flex items-center justify-between rounded-sm cursor-pointer transition-all duration-200
                                             ${isSelected
-                                                            ? 'border-green-400 bg-green-50'
-                                                            : 'border-gray-200 hover:bg-gray-50'
+                                                            ? 'border-green-400 bg-green-50 dark:bg-dark'
+                                                            : 'border-gray-200 dark:border-gray-400 hover:bg-gray-50 dark:hover:bg-dark'
                                                         }
                                         `}
                                                 >
-                                                    <p className={`h-8 flex items-center pr-2 rounded-sm text-[13px] ${isSelected ? 'text-green-600 font-IRANYekan-Bold' : 'text-gray-700'}`}>
+                                                    <p className={`h-8 flex items-center pr-2 rounded-sm text-[13px] ${isSelected ? 'text-green-600 font-IRANYekan-Bold' : 'text-gray-700 dark:text-white'}`}>
                                                         {status.label}
                                                     </p>
                                                     {isSelected && (
@@ -743,7 +743,7 @@ const EditArticle = ({ _id, onClose, onSuccess }: EditArticleProps) => {
                                         handleAddTag()
                                     }
                                 }}
-                                className='bg-white pr-4 h-10 w-100 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm' />
+                                className='bg-white dark:bg-dark dark:border-gray-400 dark:text-white pr-4 h-10 w-100 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm' />
                             <button
                                 type="button"
                                 onClick={handleAddTag}
@@ -756,7 +756,7 @@ const EditArticle = ({ _id, onClose, onSuccess }: EditArticleProps) => {
                             {
                                 selectedTags.length ? (
                                     selectedTags.map((tag) => (
-                                        <div key={tag} className='h-8 px-2 rounded-full flex items-center justify-center border border-gray-100 text-[13px] bg-white'>
+                                        <div key={tag} className='h-8 px-2 rounded-full flex items-center justify-center border border-gray-100 text-[13px] bg-white dark:bg-dark dark:border-gray-400'>
                                             <span>{tag}</span>
                                             <button
                                                 type="button"
@@ -775,7 +775,7 @@ const EditArticle = ({ _id, onClose, onSuccess }: EditArticleProps) => {
                             name='excerpt'
                             value={form.excerpt}
                             onChange={inputChangeHandel}
-                            className='bg-white border border-gray-200 text-[14px] text-gray-icon placeholder:text-[13px] h-40 rounded-sm pt-2 pr-4'></textarea>
+                            className='bg-white dark:bg-dark dark:border-gray-400 dark:text-white border border-gray-200 text-[14px] text-gray-icon placeholder:text-[13px] h-40 rounded-sm pt-2 pr-4'></textarea>
                         {error && <small className='mt-2 mr-1 text-red-400'>{error.excerpt}</small>}
                     </div>
                     <div className="w-full flex flex-col">

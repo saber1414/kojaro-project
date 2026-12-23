@@ -296,13 +296,13 @@ const CreateArticleTemp = () => {
                 <div className="flex items-center gap-x-10">
                     <h3 className='text-[14px] font-IRANYekan-Bold'>نوشتن مقاله</h3>
                 </div>
-                <Link href="/adminPanel/articles" className='flex items-center justify-center gap-x-2 w-30 h-6 bg-white'>
-                    <span className='text-[13px] text-gray-icon'>لیست مقالات</span>
+                <Link href="/adminPanel/articles" className='flex items-center justify-center gap-x-2 w-30 h-6 bg-white dark:bg-dark'>
+                    <span className='text-[13px] text-gray-icon dark:text-white'>لیست مقالات</span>
                     <svg
                         width='16'
                         height='16'
                         fill='currentColor'
-                        className='bi bi-arrow-left fill-gray-icon'
+                        className='bi bi-arrow-left fill-gray-icon dark:fill-white'
                         viewBox='0 0 16 16'
                     >
                         <path
@@ -323,7 +323,7 @@ const CreateArticleTemp = () => {
                         value={form.title}
                         onChange={inputChangeHandel}
                         placeholder='عنوان مقاله'
-                        className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm' />
+                        className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm dark:bg-dark dark:border-gray-500 dark:text-white dark:placeholder:text-gray-300' />
                     {error && <small className='mt-2 mr-1 text-red-400'>{error.title}</small>}
                 </div>
                 <div className="w-[48%] flex flex-col">
@@ -334,13 +334,13 @@ const CreateArticleTemp = () => {
                         value={form.slug}
                         onChange={inputChangeHandel}
                         placeholder='مسیر مقاله'
-                        className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm' />
+                        className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm dark:bg-dark dark:border-gray-500 dark:text-white dark:placeholder:text-gray-300' />
                     {error && <small className='mt-2 mr-1 text-red-400'>{error.slug}</small>}
                 </div>
                 <div className="w-[48%] flex flex-col">
                     <label className='text-[14px] mb-4'>کاور مقاله</label>
-                    <label {...getRootProps()} className='bg-white flex items-center justify-center p-4 rounded-sm h-12 cursor-pointer border-gray-icon border-dashed border'>
-                        <span className='text-[13px] text-gray-icon flex gap-x-2'>
+                    <label {...getRootProps()} className='bg-white dark:bg-dark flex items-center justify-center p-4 rounded-sm h-12 cursor-pointer border-gray-icon border-dashed border'>
+                        <span className='text-[13px] text-gray-icon flex gap-x-2 dark:text-white'>
                             کاور مقاله را انتخاب کنید
                             <svg
                                 xmlns='http://www.w3.org/2000/svg'
@@ -358,8 +358,8 @@ const CreateArticleTemp = () => {
                     {error && <small className='mt-2 mr-1 text-red-400'>{error.coverImage}</small>}
                     <input {...getInputProps()} />
                     <div className="mt-5 mb-4 flex flex-col gap-y-2">
-                        <span className='text-[13px]'>فرمت های مجاز: <small className='text-[13px] text-gray-icon'>png jpge jpg webp</small></span>
-                        <span className='text-[13px]'>حجم حجاز: <small className='text-[13px] text-gray-icon'>حجم کاور نباید بیشتر از 5 مگابایت باشد.</small></span>
+                        <span className='text-[13px]'>فرمت های مجاز: <small className='text-[13px] text-gray-icon dark:text-white'>png jpge jpg webp</small></span>
+                        <span className='text-[13px]'>حجم حجاز: <small className='text-[13px] text-gray-icon dark:text-white'>حجم کاور نباید بیشتر از 5 مگابایت باشد.</small></span>
                     </div>
                     {
                         previews && (
@@ -388,7 +388,7 @@ const CreateArticleTemp = () => {
                     <label className='text-[14px] mb-4'>منو مقاله</label>
                     <div
                         onClick={() => setIsOpenMenu(!isOpenMenu)}
-                        className={`h-12 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-500 bg-white rounded-lg px-4 border border-gray-200 cursor-pointer relative text-start flex flex-col justify-center`}
+                        className={`h-12 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 dark:scrollbar-track-dark2 hover:scrollbar-thumb-gray-500 bg-white dark:bg-dark dark:border-gray-400 rounded-lg px-4 border border-gray-200 cursor-pointer relative text-start flex flex-col justify-center`}
                     >
                         <div className="flex items-center justify-between">
                             <span className="text-start block truncate text-[13px]">
@@ -428,9 +428,9 @@ const CreateArticleTemp = () => {
                             })}
                         </div>
                         <div
-                            className={`bg-white border z-20 border-gray-200 rounded-lg p-2 absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg max-h-80 overflow-hidden ${isOpenMenu ? "block opacity-100" : "hidden opacity-0"}`}
+                            className={`bg-white dark:bg-dark border z-20 border-gray-200 rounded-lg p-2 absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg max-h-80 overflow-hidden ${isOpenMenu ? "block opacity-100" : "hidden opacity-0"}`}
                         >
-                            <div className="flex items-center justify-between border border-gray-200 rounded-lg px-4 bg-gray-100">
+                            <div className="flex items-center justify-between border border-gray-200 dark:bg-dark2 dark:border-gray-400 rounded-lg px-4 bg-gray-100">
                                 <input
                                     type="text"
                                     placeholder="جستجو..."
@@ -448,7 +448,7 @@ const CreateArticleTemp = () => {
                                             <div
                                                 key={menu._id}
                                                 onClick={() => toggleSelectedMenu(menu)}
-                                                className={`px-4 py-2 hover:bg-green-50 cursor-pointer text-[13px] text-gray-700 flex items-center justify-between group ${isSelected ? 'bg-green-100 font-bold' : ''}`}
+                                                className={`px-4 py-2 hover:bg-green-50 dark:hover:bg-dark2 cursor-pointer text-[13px] text-gray-700 dark:text-white flex items-center justify-between group ${isSelected ? 'bg-green-100 dark:bg-dark2 font-bold' : ''}`}
                                             >
                                                 <p
                                                     className="pb-2 h-8 pr-2 flex items-center rounded-sm cursor-pointer text-[14px]"
@@ -478,7 +478,7 @@ const CreateArticleTemp = () => {
                     <label className='text-[14px] mb-4'>دسته بندی مقاله</label>
                     <button
                         type="button"
-                        className='bg-white rounded-sm px-4 border h-12 border-gray-200 cursor-pointer relative text-start'
+                        className='bg-white dark:bg-dark dark:border-gray-400 rounded-sm px-4 border h-12 border-gray-200 cursor-pointer relative text-start'
                         onClick={() => setIsOpenCategory(!isOpenCategory)}
                     >
                         <div className="flex items-center justify-between">
@@ -496,8 +496,8 @@ const CreateArticleTemp = () => {
                                 <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                             </svg>
                         </div>
-                        <div className={`${isOpenCategory ? "block opacity-100" : "hidden opacity-0"} bg-white border z-20 border-gray-200 rounded-sm p-2 absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg max-h-80 overflow-hidden`}>
-                            <div className="flex items-center justify-between border border-gray-200 rounded-sm px-4 bg-gray-100">
+                        <div className={`${isOpenCategory ? "block opacity-100" : "hidden opacity-0"} bg-white dark:bg-dark2 border z-20 border-gray-200 rounded-sm p-2 absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg max-h-80 overflow-hidden`}>
+                            <div className="flex items-center justify-between border border-gray-200 rounded-sm px-4 bg-gray-100 dark:bg-dark2">
                                 <input
                                     type="text"
                                     value={searchCategory}
@@ -533,12 +533,12 @@ const CreateArticleTemp = () => {
                                                     className={`
                                                             mt-2 border p-1 text-[14px] flex items-center justify-between rounded-sm cursor-pointer transition-all duration-200
                                                             ${isSelected
-                                                            ? 'border-green-400 bg-green-50'
-                                                            : 'border-gray-200 hover:bg-gray-50'
+                                                            ? 'border-green-400 dark:bg-dark bg-green-50'
+                                                            : 'border-gray-200 hover:bg-gray-50 dark:hover:bg-dark'
                                                         }
                                                         `}
                                                 >
-                                                    <p className={`h-8 flex items-center pr-2 rounded-sm text-[13px] ${isSelected ? 'text-green-600' : 'text-gray-700'}`}>
+                                                    <p className={`h-8 flex items-center pr-2 rounded-sm text-[13px] dark:text-white ${isSelected ? 'text-green-600' : 'text-gray-700'}`}>
                                                         {category.name}
                                                     </p>
                                                     {isSelected && (
@@ -573,11 +573,11 @@ const CreateArticleTemp = () => {
                     <div className="relative">
                         <button
                             type="button"
-                            className='w-full bg-white rounded-sm px-4 border h-12 border-gray-200 cursor-pointer relative text-start'
+                            className='w-full bg-white dark:bg-dark dark:border-gray-400 dark:text-white rounded-sm px-4 border h-12 border-gray-200 cursor-pointer relative text-start'
                             onClick={() => setIsOpenStatus(!isOpenStatus)}
                         >
                             <div className="flex items-center justify-between">
-                                <span className={`text-start block truncate text-[13px] ${articleStatus ? 'text-dark' : 'text-gray-400'}`}>
+                                <span className={`text-start block truncate text-[13px] ${articleStatus ? 'text-dark dark:text-white' : 'text-gray-400'}`}>
                                     {statusOptions.find((s) => s.value === articleStatus)?.label || 'یک وضعیت را انتخاب کنید'}
                                 </span>
                                 <svg
@@ -595,13 +595,13 @@ const CreateArticleTemp = () => {
                         <div
                             className={`
                                     ${isOpenStatus ? "block opacity-100" : "hidden opacity-0"}
-                                    bg-white border z-20 border-gray-200 rounded-sm p-2 
+                                    bg-white dark:bg-dark2 dark:border-gray-400 border z-20 border-gray-200 rounded-sm p-2 
                                     absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg 
                                     max-h-80 overflow-hidden
                             `}
                             onClick={(e) => e.stopPropagation()}
                         >
-                            <div className="flex items-center justify-between border border-gray-200 rounded-sm px-4 bg-gray-50">
+                            <div className="flex items-center justify-between border border-gray-200 rounded-sm px-4 bg-gray-50 dark:bg-dark2">
                                 <input
                                     type="text"
                                     onClick={(e) => e.stopPropagation()}
@@ -637,12 +637,12 @@ const CreateArticleTemp = () => {
                                                 className={`
                                             mt-2 border p-1 text-[14px] flex items-center justify-between rounded-sm cursor-pointer transition-all duration-200
                                             ${isSelected
-                                                        ? 'border-green-400 bg-green-50'
-                                                        : 'border-gray-200 hover:bg-gray-50'
+                                                        ? 'border-green-400 bg-green-50 dark:bg-dark'
+                                                        : 'border-gray-200 hover:bg-gray-50 dark:hover:bg-dark'
                                                     }
                                         `}
                                             >
-                                                <p className={`h-8 flex items-center pr-2 rounded-sm text-[13px] ${isSelected ? 'text-green-600 font-IRANYekan-Bold' : 'text-gray-700'}`}>
+                                                <p className={`h-8 flex items-center pr-2 rounded-sm text-[13px] ${isSelected ? 'text-green-600 font-IRANYekan-Bold' : 'text-gray-700 dark:text-white'}`}>
                                                     {status.label}
                                                 </p>
                                                 {isSelected && (
@@ -684,7 +684,7 @@ const CreateArticleTemp = () => {
                                     handleAddTag()
                                 }
                             }}
-                            className='bg-white pr-4 h-10 w-100 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm' />
+                            className='bg-white dark:bg-dark dark:border-gray-400 dark:text-white pr-4 h-10 w-100 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm' />
                         <button
                             type="button"
                             onClick={handleAddTag}
@@ -697,12 +697,12 @@ const CreateArticleTemp = () => {
                         {
                             selectedTags.length ? (
                                 selectedTags.map((tag) => (
-                                    <div key={tag} className='h-8 px-2 rounded-full flex items-center justify-center border border-gray-100 text-[13px] bg-white'>
+                                    <div key={tag} className='h-8 px-2 rounded-full dark:bg-dark flex items-center justify-center border border-gray-100 text-[13px] bg-white'>
                                         <span>{tag}</span>
                                         <button
                                             type="button"
                                             onClick={() => handleRemoveTag(tag)}
-                                            className='mr-4 text-gray-icon cursor-pointer'>x</button>
+                                            className='mr-4 text-gray-icon cursor-pointer dark:text-gray-400'>x</button>
                                     </div>
                                 ))
                             ) : []
@@ -716,7 +716,7 @@ const CreateArticleTemp = () => {
                         name='excerpt'
                         value={form.excerpt}
                         onChange={inputChangeHandel}
-                        className='bg-white border border-gray-200 text-[14px] text-gray-icon placeholder:text-[13px] h-40 rounded-sm pt-2 pr-4'></textarea>
+                        className='bg-white dark:bg-dark dark:border-gray-400 dark:text-white border border-gray-200 text-[14px] text-gray-icon placeholder:text-[13px] h-40 rounded-sm pt-2 pr-4'></textarea>
                     {error && <small className='mt-2 mr-1 text-red-400'>{error.excerpt}</small>}
                 </div>
                 <div className="w-full flex flex-col">

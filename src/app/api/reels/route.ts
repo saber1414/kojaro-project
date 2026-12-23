@@ -46,17 +46,21 @@ export async function POST(req: NextRequest) {
 
         const title = formData.get("title") as string | null;
         const reels = formData.get("reels") as File | null;
+        const poster = formData.get("poster") as File | null;
 
         let reelsPath: string | null = null;
 
         try {
-            await reelsShcema.validate({ title, reels }, { abortEarly: false })
-        } catch {
+            await reelsShcema.validate(
+                { title, reels, poster },
+                { abortEarly: false }
+            );
+        } catch (err: any) {
             return NextResponse.json({
                 success: false,
-                message: "اطلاعات وارد شده معتبر نیست"
-            }, { status: 400 })
-        };
+                message: err.errors?.[0] || "اطلاعات وارد شده معتبر نیست",
+            }, { status: 400 });
+        }
 
         if (reels && reels.size > 0) {
             const allowedTypes = [
@@ -94,9 +98,47 @@ export async function POST(req: NextRequest) {
             reelsPath = `/uploads/reels/${filename}`
         };
 
+        let posterPath: string | null = null;
+
+        if (poster && poster.size > 0) {
+            const allowedTypes = [
+                "image/png",
+                "image/webp",
+                "image/jpeg",
+                "image/svg+xml",
+                "image/gif",
+            ];
+            if (!allowedTypes.includes(poster.type)) {
+                return NextResponse.json({
+                    success: false,
+                    message: "فرمت انتخابی پشتیبانی نمی شود"
+                }, { status: 422 })
+            };
+
+            if (poster.size > 5 * 1024 * 1024) {
+                return NextResponse.json({
+                    success: false,
+                    message: "حجم پوستر بیشت از حدمجاز می باشد"
+                }, { status: 422 })
+            };
+
+            const extname = path.extname(poster.name);
+            const filename = `poster_${uuidv4()}${extname}`;
+            const uploadDir = path.join(process.cwd(), "public", "uploads", "poster");
+
+            await fs.mkdir(uploadDir, { recursive: true });
+
+            const fullPatch = path.join(uploadDir, filename);
+
+            await fs.writeFile(fullPatch, Buffer.from(await poster.arrayBuffer()));
+
+            posterPath = `/uploads/poster/${filename}`
+        };
+
         const newReel = await Reels.create({
             title: title?.trim(),
             reels: reelsPath,
+            poster: posterPath,
             user: user._id
         });
 
@@ -126,81 +168,90 @@ export async function DELETE(req: NextRequest) {
 
         const user = await authenticate(req);
         if (!user || !["admin", "author"].includes(user.role)) {
-            return NextResponse.json({
-                success: false,
-                message: "نقش شما معتبر نیست"
-            }, { status: 401 })
+            return NextResponse.json(
+                { success: false, message: "نقش شما معتبر نیست" },
+                { status: 401 }
+            );
         };
 
         const body = await req.json();
-
         const { ids } = body;
 
         if (!Array.isArray(ids) || ids.length === 0) {
-            return NextResponse.json({
-                success: false,
-                message: "حداقل یک شناسه انتخاب کنید"
-            }, { status: 400 })
+            return NextResponse.json(
+                { success: false, message: "حداقل یک شناسه انتخاب کنید" },
+                { status: 400 }
+            );
         };
 
-        const isObjectId = ids.filter((id) => Types.ObjectId.isValid(id));
-        if (isObjectId.length === 0) {
-            return NextResponse.json({
-                success: false,
-                message: "شناسه‌های ارسال‌شده معتبر نیستند"
-            }, { status: 400 })
+        const validIds = ids.filter((id) => Types.ObjectId.isValid(id));
+        if (validIds.length === 0) {
+            return NextResponse.json(
+                { success: false, message: "شناسه‌های ارسال‌شده معتبر نیستند" },
+                { status: 400 }
+            );
         };
 
         const reels = await Reels.find({
-            _id: { $in: isObjectId }
-        }).select("_id user reels").lean();
+            _id: { $in: validIds },
+        }).select("_id user reels poster").lean();
 
         if (reels.length === 0) {
-            return NextResponse.json({
-                success: false,
-                message: "هیچ ریلزی یافت نشد"
-            }, { status: 404 })
+            return NextResponse.json(
+                { success: false, message: "هیچ ریلزی یافت نشد" },
+                { status: 404 }
+            );
         };
 
         let reelsToDelete = reels;
 
         if (user.role === "author") {
-            reelsToDelete = reelsToDelete.filter((reel) => reel.user.toString() === user._id.toString());
+            reelsToDelete = reelsToDelete.filter(
+                (reel) => reel.user.toString() === user._id.toString()
+            );
 
             if (reelsToDelete.length === 0) {
-                return NextResponse.json({
-                    success: false,
-                    message: "شما فقط می‌توانید ریلزهای خودتان را حذف کنید"
-                }, { status: 403 })
+                return NextResponse.json(
+                    { success: false, message: "شما فقط می‌توانید ریلزهای خودتان را حذف کنید" },
+                    { status: 403 }
+                );
             }
         };
 
-        const idsToDelete = reelsToDelete.map((reel) => reel._id); 
+        const idsToDelete = reelsToDelete.map((reel) => reel._id);
 
-        for (const item of reels) {
+        for (const item of reelsToDelete) {
             if (item.reels) {
                 const oldPath = path.join(process.cwd(), "public", item.reels);
-                await fs.unlink(oldPath)
+                await fs.unlink(oldPath).catch(() => { });
+            }
+
+            if (item.poster) {
+                const oldPosterPath = path.join(process.cwd(), "public", item.poster);
+                await fs.unlink(oldPosterPath).catch(() => { });
             }
         };
 
         const result = await Reels.deleteMany({
-            _id: { $in: idsToDelete }
+            _id: { $in: idsToDelete },
         });
 
-        return NextResponse.json({
-            success: true,
-            message: `${result.deletedCount} ریلز با موفقیت حذف شد`,
-            data: {
-                deletedCount: result.deletedCount,
-                deletedIds: idsToDelete,
-            }
-        }, { status: 200 })
+        return NextResponse.json(
+            {
+                success: true,
+                message: `${result.deletedCount} ریلز با موفقیت حذف شد`,
+                data: {
+                    deletedCount: result.deletedCount,
+                    deletedIds: idsToDelete,
+                },
+            },
+            { status: 200 }
+        );
     } catch (err: any) {
         console.log("Error Delete Reels =>", err);
-        return NextResponse.json({
-            success: false,
-            message: "خطا در حذف ریلزها"
-        }, { status: 500 })
+        return NextResponse.json(
+            { success: false, message: "خطا در حذف ریلزها" },
+            { status: 500 }
+        );
     }
 };

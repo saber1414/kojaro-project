@@ -184,7 +184,7 @@ const EditAdvertisement = ({ close, _id }: EditAdvertisementProps) => {
     };
     return (
         <div onClick={close} className='fixed top-0 right-0 left-0 bottom-0 bg-overview z-20'>
-            <div onClick={(e) => e.stopPropagation()} className="w-[60%] p-4 bg-gray-50 mx-auto my-0 right-0 left-0 absolute top-[1%] flex flex-col">
+            <div onClick={(e) => e.stopPropagation()} className="w-[60%] p-4 bg-gray-50 dark:bg-dark mx-auto my-0 right-0 left-0 absolute top-[1%] flex flex-col">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center">
                         <span className='block w-1 h-5 absolute right-0 bg-fuchsia-500'></span>
@@ -198,7 +198,7 @@ const EditAdvertisement = ({ close, _id }: EditAdvertisementProps) => {
                     </button>
                 </div>
                 <span className='w-full h-px block bg-gray-200 mt-4 mb-4'></span>
-                <div className="overflow-y-auto max-h-[80vh]  scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-500">
+                <div className="overflow-y-auto max-h-[80vh]  scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 dark:scrollbar-track-dark2 pl-1 hover:scrollbar-thumb-gray-500">
                     <form onSubmit={submitFormHandel} className='flex justify-between flex-wrap gap-y-4'>
                         <div className="w-[48%] flex flex-col">
                             <label className='text-[14px] mb-4'>عنوان</label>
@@ -207,7 +207,7 @@ const EditAdvertisement = ({ close, _id }: EditAdvertisementProps) => {
                                 name='title'
                                 value={form.title}
                                 onChange={inputChangeHandel}
-                                className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'
+                                className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm dark:bg-dark2 dark:text-white dark:border-gray-400'
                                 placeholder='عنوان' />
                             {error && <small className='text-red-400 mt-2'>{error.title}</small>}
                         </div>
@@ -218,7 +218,7 @@ const EditAdvertisement = ({ close, _id }: EditAdvertisementProps) => {
                                 name='link'
                                 value={form.link}
                                 onChange={inputChangeHandel}
-                                className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'
+                                className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm dark:bg-dark2 dark:text-white dark:border-gray-400'
                                 placeholder='لینک تبلیغ' />
                             {error && <small className='text-red-400 mt-2'>{error.link}</small>}
                         </div>
@@ -229,7 +229,7 @@ const EditAdvertisement = ({ close, _id }: EditAdvertisementProps) => {
                                 name='alt'
                                 value={form.alt}
                                 onChange={inputChangeHandel}
-                                className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'
+                                className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm dark:bg-dark2 dark:text-white dark:border-gray-400'
                                 placeholder='متن تبلیغ' />
                             {error && <small className='text-red-400 mt-2'>{error.alt}</small>}
                         </div>
@@ -240,7 +240,7 @@ const EditAdvertisement = ({ close, _id }: EditAdvertisementProps) => {
                                 name='advertiserName'
                                 value={form.advertiserName}
                                 onChange={inputChangeHandel}
-                                className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'
+                                className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm dark:bg-dark2 dark:text-white dark:border-gray-400'
                                 placeholder='نام شرکت' />
                             {error && <small className='text-red-400 mt-2'>{error.advertiserName}</small>}
                         </div>
@@ -253,7 +253,7 @@ const EditAdvertisement = ({ close, _id }: EditAdvertisementProps) => {
                                 locale={persian_fa}
                                 calendarPosition="bottom-right"
                                 format="YYYY/MM/DD"
-                                inputClass="bg-white pr-4 h-10 w-full border border-gray-200 text-[14px] text-gray-icon rounded-sm outline-none focus:border-blueMenu transition-colors"
+                                inputClass="bg-white pr-4 dark:bg-dark2 dark:text-white dark:border-gray-400 h-10 w-full border border-gray-200 text-[14px] text-gray-icon rounded-sm outline-none focus:border-blueMenu transition-colors"
                                 placeholder="تاریخ شروع"
                             />
                             {error && <small className='text-red-400 mt-2'>{error.startDate}</small>}
@@ -267,7 +267,7 @@ const EditAdvertisement = ({ close, _id }: EditAdvertisementProps) => {
                                 locale={persian_fa}
                                 calendarPosition='bottom-rigth'
                                 format="YYYY/MM/DD"
-                                inputClass='bg-white pr-4 h-10 w-full border border-gray-200 text-[14px] text-gray-icon rounded-sm outline-none focus:border-blueMenu transition-colors'
+                                inputClass='bg-white pr-4 h-10 dark:bg-dark2 dark:text-white dark:border-gray-400 w-full border border-gray-200 text-[14px] text-gray-icon rounded-sm outline-none focus:border-blueMenu transition-colors'
                                 placeholder='تاریخ پایان'
                             />
                             {error && <small className='text-red-400 mt-2'>{error.endDate}</small>}
@@ -285,7 +285,7 @@ const EditAdvertisement = ({ close, _id }: EditAdvertisementProps) => {
                                     }
                                 }}
                                 inputMode="numeric"
-                                className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'
+                                className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm dark:bg-dark2 dark:text-white dark:border-gray-400'
                                 placeholder='ردیف تبلیغ' />
                             {error && <small className='text-red-400 mt-2'>{error.order}</small>}
                         </div>
@@ -293,11 +293,11 @@ const EditAdvertisement = ({ close, _id }: EditAdvertisementProps) => {
                             <label className='text-[14px] mb-4'>محل قرارگیری تبلیغ</label>
                             <button
                                 type="button"
-                                className='bg-white rounded-sm px-4 border h-10 border-gray-200 cursor-pointer relative text-start'
+                                className='bg-white dark:bg-dark2 dark:border-gray-400 rounded-sm px-4 border h-10 border-gray-200 cursor-pointer relative text-start'
                                 onClick={() => setIsOpenCategory(!isOpenCategory)}
                             >
                                 <div className="flex items-center justify-between">
-                                    <span className={`text-start block truncate text-[13px] ${position ? "text-dark" : "text-gray-400"}`}>
+                                    <span className={`text-start block truncate text-[13px] ${position ? "text-dark dark:text-white" : "text-gray-400"}`}>
                                         {statusPosition.find((status) => status.value === position)?.label || "یک وضعیت را انتخاب کنید"}
                                     </span>
                                     <svg
@@ -311,8 +311,8 @@ const EditAdvertisement = ({ close, _id }: EditAdvertisementProps) => {
                                         <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                                     </svg>
                                 </div>
-                                <div className={`${isOpenCategory ? "block opacity-100" : "hidden opacity-0"} bg-white border z-20 border-gray-200 rounded-sm p-2 absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg max-h-80 overflow-hidden`}>
-                                    <div className="flex items-center justify-between border border-gray-200 rounded-sm px-4 bg-gray-100">
+                                <div className={`${isOpenCategory ? "block opacity-100" : "hidden opacity-0"} bg-white dark:bg-dark2 dark:border-gray-400 border z-20 border-gray-200 rounded-sm p-2 absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg max-h-80 overflow-hidden`}>
+                                    <div className="flex items-center justify-between dark:bg-dark2 dark:border-gray-400 border border-gray-200 rounded-sm px-4 bg-gray-100">
                                         <input
                                             type="text"
                                             onClick={(e) => e.stopPropagation()}
@@ -347,9 +347,9 @@ const EditAdvertisement = ({ close, _id }: EditAdvertisementProps) => {
                                                             onClick={() => handleSelectStatus(status.value)}
                                                             className={`
                                                         mt-2 border p-1 text-[14px] flex items-center justify-between rounded-sm cursor-pointer transition-all duration-200
-                                                        ${isSelected ? "border-green-400 bg-green-50" : "border-gray-200 bg-gray-50"}
+                                                        ${isSelected ? "border-green-400 bg-green-50 dark:bg-dark" : "border-gray-200 bg-gray-50 dark:bg-dark2"}
                                                         `}>
-                                                            <p className={`h-8 flex items-center pr-2 rounded-sm text-[13px] ${isSelected ? 'text-green-600 font-IRANYekan-Bold' : 'text-gray-700'}`}>
+                                                            <p className={`h-8 flex items-center pr-2 rounded-sm text-[13px] ${isSelected ? 'text-green-600 font-IRANYekan-Bold' : 'text-gray-700 dark:text-white'}`}>
                                                                 {status.label}
                                                             </p>
                                                             {isSelected && (
@@ -380,8 +380,8 @@ const EditAdvertisement = ({ close, _id }: EditAdvertisementProps) => {
                         </div>
                         <div className="w-[48%] flex flex-col">
                             <label className='text-[14px] mb-4'>عکس بنر</label>
-                            <label {...getRootProps()} htmlFor="cover-article" className='bg-white flex items-center justify-center p-4 rounded-sm h-10 cursor-pointer border-gray-icon border-dashed border'>
-                                <span className='text-[13px] text-gray-icon flex gap-x-2'>
+                            <label {...getRootProps()} htmlFor="cover-article" className='bg-white dark:bg-dark2 flex items-center justify-center p-4 rounded-sm h-10 cursor-pointer border-gray-icon border-dashed border'>
+                                <span className='text-[13px] text-gray-icon flex gap-x-2 dark:text-white'>
                                     عکس را انتخاب کنید
                                     <svg
                                         xmlns='http://www.w3.org/2000/svg'

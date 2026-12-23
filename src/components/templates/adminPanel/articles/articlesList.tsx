@@ -148,7 +148,7 @@ const ArticlesList = () => {
                 </Link>
             </div>
             <div className="mt-10 flex items-center justify-between gap-x-2 xl:gap-x-4 flex-wrap lg:flex-none">
-                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
+                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2 dark:bg-dark">
                     <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -164,7 +164,7 @@ const ArticlesList = () => {
                     </div>
 
                     <div>
-                        <span className="text-[14px] text-gray-icon font-IRANYekan-Bold">
+                        <span className="text-[14px] text-gray-icon font-IRANYekan-Bold dark:text-white">
                             کل مقالات
                         </span>
 
@@ -173,7 +173,7 @@ const ArticlesList = () => {
                         </p>
                     </div>
                 </div>
-                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
+                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2 dark:bg-dark">
                     <div className="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -193,7 +193,7 @@ const ArticlesList = () => {
                     </div>
 
                     <div>
-                        <span className="text-[14px] text-gray-icon font-IRANYekan-Bold">
+                        <span className="text-[14px] text-gray-icon font-IRANYekan-Bold dark:text-white">
                             مقالات جدید
                         </span>
 
@@ -202,7 +202,7 @@ const ArticlesList = () => {
                         </p>
                     </div>
                 </div>
-                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
+                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2 dark:bg-dark">
                     <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -221,7 +221,7 @@ const ArticlesList = () => {
                         </svg>
                     </div>
                     <div>
-                        <span className="text-[14px] text-gray-icon font-IRANYekan-Bold">
+                        <span className="text-[14px] text-gray-icon font-IRANYekan-Bold dark:text-white">
                             مقالات برتر
                         </span>
 
@@ -230,7 +230,7 @@ const ArticlesList = () => {
                         </p>
                     </div>
                 </div>
-                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
+                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2 dark:bg-dark">
                     <div className="w-10 h-10 bg-sky-100 rounded-full flex items-center justify-center">
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -250,7 +250,7 @@ const ArticlesList = () => {
                     </div>
 
                     <div>
-                        <span className="text-[14px] text-gray-icon font-IRANYekan-Bold">
+                        <span className="text-[14px] text-gray-icon font-IRANYekan-Bold dark:text-white">
                             مقالات منتشر شده
                         </span>
 
@@ -261,7 +261,7 @@ const ArticlesList = () => {
                 </div>
             </div>
             {articles.length ? (
-                <div className="mt-10 bg-white p-4 rounded-lg">
+                <div className="mt-10 bg-white dark:bg-dark p-4 rounded-lg">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-x-4">
 
@@ -296,7 +296,7 @@ const ArticlesList = () => {
                     </div>
                     <span className="w-full h-px bg-gray-10 mt-5 block" />
                     <div className="mt-5">
-                        <div className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr_3fr_3fr_3fr] text-[14px] text-center bg-gray-100 rounded-lg py-4 mb-2">
+                        <div className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr_3fr_3fr_3fr] text-[14px] text-center bg-gray-100 dark:bg-dark2 rounded-lg py-4 mb-2">
 
                             <div className="flex items-center justify-center">
                                 <input
@@ -323,7 +323,7 @@ const ArticlesList = () => {
                         {articles.map((article, index) => (
                             <div
                                 key={article._id}
-                                className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr_3fr_3fr_3fr] text-[14px] text-center items-center bg-gray-50 rounded-lg py-4 mb-2">
+                                className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr_3fr_3fr_3fr] text-[14px] text-center items-center bg-gray-50 dark:bg-dark2 rounded-lg py-4 mb-2">
                                 <div className="flex items-center justify-center">
                                     <input
                                         type="checkbox"
@@ -350,7 +350,7 @@ const ArticlesList = () => {
                                     {article.articleCategory?.name}
                                 </div>
                                 <div
-                                    className={` h-8 text-[13px] flex items-center justify-center
+                                    className={` h-8 text-[13px] flex items-center justify-center dark:text-dark
                                         ${article.status ===
                                             "draft" ? "bg-amber-100" : article.status === "published"
                                             ? "bg-green-100" : article.status === "archived" ? "bg-blue-100" : ""
@@ -451,13 +451,13 @@ const ArticlesList = () => {
                                         currentPage >=
                                         totalPages
                                     }
-                                    className="cursor-pointer w-7 h-7 bg-gray-10 rounded-sm flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
+                                    className="cursor-pointer w-7 h-7 bg-gray-10 dark:bg-dark2 rounded-sm flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
                                 >
                                     <svg
                                         width="16"
                                         height="16"
                                         fill="currentColor"
-                                        className="bi bi-arrow-right"
+                                        className="bi bi-arrow-right dark:fill-white"
                                         viewBox="0 0 16 16"
                                     >
                                         <path
@@ -473,13 +473,13 @@ const ArticlesList = () => {
                                         isLoading ||
                                         currentPage <= 1
                                     }
-                                    className="cursor-pointer w-7 h-7 bg-gray-10 rounded-sm flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
+                                    className="cursor-pointer w-7 h-7 bg-gray-10 dark:bg-dark2 rounded-sm flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
                                 >
                                     <svg
                                         width="16"
                                         height="16"
                                         fill="currentColor"
-                                        className="bi bi-arrow-left"
+                                        className="bi bi-arrow-left dark:fill-white"
                                         viewBox="0 0 16 16"
                                     >
                                         <path
@@ -496,7 +496,7 @@ const ArticlesList = () => {
                                 <select
                                     value={limit}
                                     onChange={(e) => handleLimitChange(Number(e.target.value))}
-                                    className="w-13 h-7 rounded-sm text-[13px] font-IRANYekan-Bold bg-gray-10"
+                                    className="w-13 h-7 rounded-sm text-[13px] font-IRANYekan-Bold bg-gray-10 dark:bg-dark2"
                                 >
                                     {limitOptions.map((opt) => (<option key={opt} value={opt}>{opt}</option>))}
                                 </select>

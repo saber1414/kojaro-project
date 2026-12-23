@@ -26,7 +26,7 @@ const TopAuthors = () => {
     }, []);
 
     return (
-        <div className='bg-white w-full md:w-[30%] xl:w-[20%] p-4 rounded-lg shadow-sm'>
+        <div className='bg-white dark:bg-dark w-full md:w-[30%] xl:w-[20%] p-4 rounded-lg shadow-sm'>
             <div className="mb-4">
                 <span className="text-[14px] text-gray-icon font-IRANYekan-Bold">
                     نویسندگان برتر🥇
@@ -40,7 +40,7 @@ const TopAuthors = () => {
                     ref={authorListRef}
                     className={`
                         h-full
-                        scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-500
+                        scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 dark:scrollbar-track-dark2 hover:scrollbar-thumb-gray-500
                         transition-all duration-300
                         ${hasOverflow ? "overflow-y-auto" : "overflow-hidden"}
                     `}

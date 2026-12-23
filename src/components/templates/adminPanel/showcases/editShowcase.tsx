@@ -78,7 +78,7 @@ const EditShowcase = ({ onClose, _id }: EditShowcaseProps) => {
 
     return (
         <div onClick={onClose} className='fixed bg-overview z-20 top-0 right-0 left-0 bottom-0'>
-            <div onClick={(e) => e.stopPropagation()} className="w-[60%] p-4 bg-gray-50 mx-auto my-0 right-0 left-0 absolute top-[10%] flex flex-col">
+            <div onClick={(e) => e.stopPropagation()} className="w-[60%] p-4 bg-gray-50 dark:bg-dark mx-auto my-0 right-0 left-0 absolute top-[10%] flex flex-col">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center">
                         <span className='block w-1 h-5 absolute right-0 bg-blueMenu'></span>
@@ -100,7 +100,7 @@ const EditShowcase = ({ onClose, _id }: EditShowcaseProps) => {
                             name='title'
                             value={form.title}
                             onChange={inputChangeHandel}
-                            className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'
+                            className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm dark:bg-dark2 dark:border-gray-400 dark:text-white'
                             placeholder='نام لیست' />
                         {error && <small className='mt-2 mr-1 text-red-400'>{error.title}</small>}
                     </div>
@@ -112,7 +112,7 @@ const EditShowcase = ({ onClose, _id }: EditShowcaseProps) => {
                             value={form.slug}
                             onChange={inputChangeHandel}
                             dir='ltr'
-                            className='bg-white pl-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'
+                            className='bg-white pl-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm dark:bg-dark2 dark:border-gray-400 dark:text-white'
                             placeholder='slug/url' />
                         {error && <small className='mt-2 mr-1 text-red-400'>{error.slug}</small>}
                     </div>
@@ -123,7 +123,7 @@ const EditShowcase = ({ onClose, _id }: EditShowcaseProps) => {
                             name='order'
                             value={form.order}
                             onChange={inputChangeHandel}
-                            className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'
+                            className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm dark:bg-dark2 dark:border-gray-400 dark:text-white'
                             placeholder='ردیف لیست' />
                         {error && <small className='mt-2 mr-1 text-red-400'>{error.order}</small>}
                     </div>
@@ -134,7 +134,7 @@ const EditShowcase = ({ onClose, _id }: EditShowcaseProps) => {
                             value={form.description}
                             onChange={inputChangeHandel}
                             placeholder='توضیحات'
-                            className='bg-white pr-4 pt-2 h-50 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'></textarea>
+                            className='bg-white dark:bg-dark2 dark:text-white dark:border-gray-400 pr-4 pt-2 h-50 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'></textarea>
                     </div>
                     <div className="w-[48%] flex flex-col"></div>
                     <div className="flex justify-end w-full">

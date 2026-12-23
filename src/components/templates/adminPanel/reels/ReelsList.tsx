@@ -142,7 +142,7 @@ const ReelsList = () => {
                 </button>
             </div>
             <div className="mt-10 flex items-center justify-between gap-x-2 xl:gap-x-4 flex-wrap lg:flex-none">
-                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
+                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2 dark:bg-dark">
                     <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
                         <svg width={"16"} height={"16"} fill={"currentColor"} className={"bi bi-camera-video fill-fuchsia-500"} viewBox={"0 0 16 16"}>
                             <path fillRule={"evenodd"} d={"M0 5a2 2 0 0 1 2-2h7.5a2 2 0 0 1 1.983 1.738l3.11-1.382A1 1 0 0 1 16 4.269v7.462a1 1 0 0 1-1.406.913l-3.111-1.382A2 2 0 0 1 9.5 13H2a2 2 0 0 1-2-2zm11.5 5.175 3.5 1.556V4.269l-3.5 1.556zM2 4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1z"} />
@@ -153,7 +153,7 @@ const ReelsList = () => {
                         <p className='pt-2 text-[13px] font-IRANYekan-Bold'>تعداد: {reels.length}</p>
                     </div>
                 </div>
-                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
+                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2 dark:bg-dark">
                     <div className="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
                         <svg width={"16"} height={"16"} fill={"currentColor"} className={"bi bi-camera-reels fill-orange-500"} viewBox={"0 0 16 16"}>
                             <path d={"M6 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0M1 3a2 2 0 1 0 4 0 2 2 0 0 0-4 0"} />
@@ -166,7 +166,7 @@ const ReelsList = () => {
                         <p className='pt-2 text-[13px] font-IRANYekan-Bold'>تعداد: {newReelsCount}</p>
                     </div>
                 </div>
-                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
+                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2 dark:bg-dark">
                     <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
                         <svg width={"16"} height={"16"} fill={"currentColor"} className={"bi bi-person-video3 fill-green-500"} viewBox={"0 0 16 16"}>
                             <path d={"M14 9.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0m-6 5.7c0 .8.8.8.8.8h6.4s.8 0 .8-.8-.8-3.2-4-3.2-4 2.4-4 3.2"} />
@@ -178,7 +178,7 @@ const ReelsList = () => {
                         <p className='pt-2 text-[13px] font-IRANYekan-Bold'>تعداد: 0</p>
                     </div>
                 </div>
-                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
+                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2 dark:bg-dark">
                     <div className="w-10 h-10 bg-sky-100 rounded-full flex items-center justify-center">
                         <svg width={"16"} height={"16"} fill={"currentColor"} className={"bi bi-webcam-fill fill-blue-500"} viewBox={"0 0 16 16"}>
                             <path d={"M6.644 11.094a.5.5 0 0 1 .356-.15h2a.5.5 0 0 1 .356.15c.175.177.39.347.603.496a7 7 0 0 0 .752.456l.01.006h.003A.5.5 0 0 1 10.5 13h-5a.5.5 0 0 1-.224-.947l.002-.001.01-.006a4 4 0 0 0 .214-.116 8 8 0 0 0 .539-.34c.214-.15.428-.319.603-.496M7 6.5a1 1 0 1 1 2 0 1 1 0 0 1-2 0"} />
@@ -195,7 +195,7 @@ const ReelsList = () => {
                 isLoading ? (
                     <TableSkeleton rows={6} />
                 ) : paginationReels.length ? (
-                    <div className="mt-10 bg-white p-4 rounded-lg">
+                    <div className="mt-10 bg-white dark:bg-dark p-4 rounded-lg">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-x-4">
                                 <h4 className='text-[14px] font-IRANYekan-Bold'>کل ریلزها</h4>
@@ -217,7 +217,7 @@ const ReelsList = () => {
                         </div>
                         <span className="w-full h-px bg-gray-10 mt-5 block"></span>
                         <div className="mt-5">
-                            <div className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr_3fr] text-[14px] text-center bg-gray-100 rounded-lg py-4 mb-2">
+                            <div className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr_3fr] text-[14px] text-center bg-gray-100 dark:bg-dark2 rounded-lg py-4 mb-2">
                                 <div className="flex items-center justify-center">
                                     <input
                                         type="checkbox"
@@ -236,7 +236,7 @@ const ReelsList = () => {
                             </div>
                             {
                                 paginationReels.map((reel, index) => (
-                                    <div key={reel._id} className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr_3fr] text-[14px] text-center items-center bg-gray-50 rounded-lg py-4 mb-2">
+                                    <div key={reel._id} className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr_3fr] text-[14px] text-center items-center bg-gray-50 dark:bg-dark2 rounded-lg py-4 mb-2">
                                         <div className="flex items-center justify-center">
                                             <input
                                                 type="checkbox"
@@ -319,12 +319,12 @@ const ReelsList = () => {
                                         type="button"
                                         onClick={goNext}
                                         disabled={currentPage >= totalPages}
-                                        className='cursor-pointer w-7 h-7 bg-gray-10 rounded-sm flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed'>
+                                        className='cursor-pointer w-7 h-7 bg-gray-10 dark:bg-dark2 rounded-sm flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed'>
                                         <svg
                                             width='16'
                                             height='16'
                                             fill='currentColor'
-                                            className='bi bi-arrow-right'
+                                            className='bi bi-arrow-right dark:fill-white'
                                             viewBox='0 0 16 16'
                                         >
                                             <path
@@ -337,12 +337,12 @@ const ReelsList = () => {
                                         type="button"
                                         onClick={goPrev}
                                         disabled={currentPage <= 1}
-                                        className='cursor-pointer w-7 h-7 bg-gray-10 rounded-sm flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed'>
+                                        className='cursor-pointer w-7 h-7 bg-gray-10 dark:bg-dark2 rounded-sm flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed'>
                                         <svg
                                             width='16'
                                             height='16'
                                             fill='currentColor'
-                                            className='bi bi-arrow-left'
+                                            className='bi bi-arrow-left dark:fill-white'
                                             viewBox='0 0 16 16'
                                         >
                                             <path
@@ -357,7 +357,7 @@ const ReelsList = () => {
                                     <select
                                         value={limit}
                                         onChange={(e) => handleLimitChange(Number(e.target.value))}
-                                        className='w-13 h-7 rounded-sm text-[13px] font-IRANYekan-Bold bg-gray-10'>
+                                        className='w-13 h-7 rounded-sm text-[13px] font-IRANYekan-Bold bg-gray-10 dark:bg-dark2'>
                                         {
                                             limitOptions.map((opt) => (
                                                 <option key={opt} value={opt}>{opt}</option>

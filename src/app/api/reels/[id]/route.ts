@@ -16,27 +16,27 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
 
         const user = await authenticate(req);
         if (!user || !["admin", "author"].includes(user.role)) {
-            return NextResponse.json({
-                success: false,
-                message: "نقش شما معتبر نیست"
-            }, { status: 401 })
+            return NextResponse.json(
+                { success: false, message: "نقش شما معتبر نیست" },
+                { status: 401 }
+            );
         };
 
         const { id } = await params;
 
         if (!isObjectId(id)) {
-            return NextResponse.json({
-                succcess: false,
-                message: "برای ویرایش از id استفاده کنید"
-            }, { status: 400 })
+            return NextResponse.json(
+                { success: false, message: "برای ویرایش از id استفاده کنید" },
+                { status: 400 }
+            );
         };
 
         const item = await Reels.findById(id);
         if (!item) {
-            return NextResponse.json({
-                success: false,
-                message: "ریلز یافت نشد"
-            }, { status: 404 })
+            return NextResponse.json(
+                { success: false, message: "ریلز یافت نشد" },
+                { status: 404 }
+            );
         };
 
         if (user.role !== "admin" && item.user.toString() !== user._id.toString()) {
@@ -48,10 +48,12 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
 
         const formData = await req.formData();
 
-        let updated: any = {};
+        const updated: any = {};
         const title = formData.get("title") as string | null;
         const reels = formData.get("reels") as File | null;
+        const poster = formData.get("poster") as File | null;
         const removeReel = formData.get("removeReel") === "true";
+        const removePoster = formData.get("removePoster") === "true";
 
         if (removeReel) {
             if (item.reels) {
@@ -59,6 +61,14 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
                 await fs.unlink(oldPath).catch(() => { });
             }
             updated.reels = null;
+        };
+
+        if (removePoster) {
+            if (item.poster) {
+                const oldPosterPath = path.join(process.cwd(), "public", item.poster);
+                await fs.unlink(oldPosterPath).catch(() => { });
+            }
+            updated.poster = null;
         }
 
         if (title) updated.title = title.trim();
@@ -69,27 +79,27 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
                 "video/webm",
                 "video/ogg",
                 "video/quicktime",
-                "video/x-matroska"
+                "video/x-matroska",
             ];
 
             if (!allowedTypes.includes(reels.type)) {
-                return NextResponse.json({
-                    success: false,
-                    message: "فرمت انتخابی پشتیبانی نمی شود"
-                }, { status: 422 })
-            };
+                return NextResponse.json(
+                    { success: false, message: "فرمت انتخابی پشتیبانی نمی‌شود" },
+                    { status: 422 }
+                );
+            }
 
             if (reels.size > 100 * 1024 * 1024) {
-                return NextResponse.json({
-                    success: false,
-                    message: "حجم ریلز نباید بیشتر از 100 مگابایت باشد"
-                }, { status: 422 })
-            };
+                return NextResponse.json(
+                    { success: false, message: "حجم ریلز نباید بیشتر از ۱۰۰ مگابایت باشد" },
+                    { status: 422 }
+                );
+            }
 
             if (item.reels) {
                 const oldPath = path.join(process.cwd(), "public", item.reels);
-                await fs.unlink(oldPath)
-            };
+                await fs.unlink(oldPath).catch(() => { });
+            }
 
             const ext = path.extname(reels.name);
             const filename = `${uuidv4()}${ext}`;
@@ -98,19 +108,61 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
             await fs.mkdir(uploadDir, { recursive: true });
 
             const fullPatch = path.join(uploadDir, filename);
-
             await fs.writeFile(fullPatch, Buffer.from(await reels.arrayBuffer()));
 
             updated.reels = `/uploads/reels/${filename}`;
         };
 
-        try {
-            await updatedReelsShcema.validate({ title: updated.title ?? title })
-        } catch {
-            return NextResponse.json({
-                success: false,
-                message: "اطلاعات وارد شده معتبر نیست"
-            }, { status: 400 })
+        if (poster && poster.size > 0) {
+            const allowedTypes = [
+                "image/png",
+                "image/webp",
+                "image/jpeg",
+                "image/jpg",
+                "image/svg+xml",
+                "image/gif",
+            ];
+
+            if (!allowedTypes.includes(poster.type)) {
+                return NextResponse.json(
+                    { success: false, message: "فرمت انتخابی پشتیبانی نمی‌شود" },
+                    { status: 422 }
+                );
+            }
+
+            if (poster.size > 5 * 1024 * 1024) {
+                return NextResponse.json(
+                    { success: false, message: "حجم پوستر بیشتر از حد مجاز است" },
+                    { status: 422 }
+                );
+            }
+
+            if (item.poster) {
+                const oldPosterPath = path.join(process.cwd(), "public", item.poster);
+                await fs.unlink(oldPosterPath).catch(() => { });
+            }
+
+            const extname = path.extname(poster.name);
+            const filename = `poster_${uuidv4()}${extname}`;
+            const uploadDir = path.join(process.cwd(), "public", "uploads", "poster");
+
+            await fs.mkdir(uploadDir, { recursive: true });
+
+            const fullPatch = path.join(uploadDir, filename);
+            await fs.writeFile(fullPatch, Buffer.from(await poster.arrayBuffer()));
+
+            updated.poster = `/uploads/poster/${filename}`;
+        };
+
+        if (updated.title) {
+            try {
+                await updatedReelsShcema.validate({ title: updated.title });
+            } catch {
+                return NextResponse.json(
+                    { success: false, message: "اطلاعات وارد شده معتبر نیست" },
+                    { status: 400 }
+                );
+            }
         };
 
         const updateReels = await Reels.findByIdAndUpdate(
@@ -119,17 +171,20 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
             { new: true }
         ).lean();
 
-        return NextResponse.json({
-            success: true,
-            message: "ریلز باموفقیت ویرایش شد",
-            data: updateReels
-        }, { status: 200 })
+        return NextResponse.json(
+            {
+                success: true,
+                message: "ریلز با موفقیت ویرایش شد",
+                data: updateReels,
+            },
+            { status: 200 }
+        );
     } catch (err: any) {
         console.log("Error Update Reels =>", err);
-        return NextResponse.json({
-            success: false,
-            message: "خطا در ویرایش ریلز"
-        }, { status: 500 })
+        return NextResponse.json(
+            { success: false, message: "خطا در ویرایش ریلز" },
+            { status: 500 }
+        );
     }
 };
 
@@ -171,6 +226,11 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
 
         if (item.reels) {
             const oldPath = path.join(process.cwd(), "public", item.reels);
+            await fs.unlink(oldPath).catch(() => { });
+        };
+
+        if (item.poster) {
+            const oldPath = path.join(process.cwd(), "public", item.poster);
             await fs.unlink(oldPath).catch(() => { });
         };
 

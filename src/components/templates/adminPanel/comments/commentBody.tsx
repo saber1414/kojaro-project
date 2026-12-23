@@ -39,7 +39,7 @@ const CommentBody = ({ onClose, body, author, replies, onDelete }: CommentBodyPr
 
     return (
         <div onClick={onClose} className='fixed bg-overview top-0 right-0 left-0 bottom-0 z-50'>
-            <div onClick={(e) => e.stopPropagation()} className="2xl:w-[40%] xl:w-[40%] lg:w-[50%] md:w-[60%] sm:w-[70%] w-[95%] absolute top-[10%] right-0 left-0 mx-auto my-0 rounded-sm bg-white flex flex-col">
+            <div onClick={(e) => e.stopPropagation()} className="2xl:w-[40%] xl:w-[40%] lg:w-[50%] md:w-[60%] sm:w-[70%] w-[95%] absolute top-[10%] right-0 left-0 mx-auto my-0 rounded-sm bg-white dark:bg-dark flex flex-col">
                 <div className="flex items-center justify-between p-4">
                     <div className="flex items-center">
                         <span className='block w-1 h-5 absolute right-0 bg-green-500'></span>
@@ -53,7 +53,7 @@ const CommentBody = ({ onClose, body, author, replies, onDelete }: CommentBodyPr
                     </button>
                 </div>
                 <span className="w-full h-px bg-gray-10 block"></span>
-                <div className="mt-5 px-4 bg-gray-50 pb-4">
+                <div className="mt-5 px-4 bg-gray-50 dark:bg-dark pb-4">
                     <div className="mb-5">
                         <div className="flex items-center gap-x-1 relative">
                             <img src={getImageUrl(author?.image)} alt="user image" className='w-8' />

@@ -34,13 +34,13 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 
 const MonthlyIncomeChart = () => {
     return (
-        <div className='mt-5 bg-white w-full lg:w-[60%] h-111.25 p-4 rounded-lg shadow-sm'>
+        <div className='mt-5 bg-white dark:bg-dark w-full lg:w-[60%] h-111.25 p-4 rounded-lg shadow-sm'>
             <div className="mb-4">
-                <span className="text-[14px] text-gray-icon font-IRANYekan-Bold">
+                <span className="text-[14px] text-gray-icon font-IRANYekan-Bold dark:text-white">
                     نمودار درآمد سالانه تبلیغات
                 </span>
                 <p className="text-[13px] font-IRANYekan-Bold text-green-600 pt-2">
-                    +۵۵٪ <small className="font-IRANYekan-Light text-gray-500">سود نسبت به سال قبل</small>
+                    +۵۵٪ <small className="font-IRANYekan-Light text-gray-500 dark:text-white">سود نسبت به سال قبل</small>
                 </p>
             </div>
             <div className="w-full h-90" dir='ltr'>

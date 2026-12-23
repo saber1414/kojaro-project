@@ -102,7 +102,7 @@ const DetailsMenu = ({ closeBtn, menus, _id, onSuccess }: DetailsMenuProps) => {
     return (
         <>
             <div onClick={closeBtn} className='fixed bg-overview top-0 right-0 left-0 bottom-0 z-50'>
-                <div onClick={(e) => e.stopPropagation()} className="2xl:w-[70%] xl:w-[40%] lg:w-[50%] md:w-[60%] sm:w-[70%] w-[95%] absolute top-[10%] right-0 left-0 mx-auto my-0 bg-white flex flex-col">
+                <div onClick={(e) => e.stopPropagation()} className="2xl:w-[70%] xl:w-[40%] lg:w-[50%] md:w-[60%] sm:w-[70%] w-[95%] absolute top-[10%] right-0 left-0 mx-auto my-0 bg-white flex flex-col dark:bg-dark">
                     <div className="flex items-center justify-between p-4">
                         <div className="flex items-center">
                             <span className='block w-1 h-5 absolute right-0 bg-green-500'></span>
@@ -134,7 +134,7 @@ const DetailsMenu = ({ closeBtn, menus, _id, onSuccess }: DetailsMenuProps) => {
                     {
                         paginatedSubMenus.length ? (
                             <>
-                                <div className="mt-5 grid grid-cols-[1fr_1fr_3fr_3fr_3fr] text-[14px] text-center bg-gray-100 rounded-lg py-4 mb-2 mx-4">
+                                <div className="mt-5 grid grid-cols-[1fr_1fr_3fr_3fr_3fr] text-[14px] text-center bg-gray-100 dark:bg-dark2 rounded-lg py-4 mb-2 mx-4">
                                     <div className="flex items-center justify-center">
                                         <input
                                             type="checkbox"
@@ -150,10 +150,10 @@ const DetailsMenu = ({ closeBtn, menus, _id, onSuccess }: DetailsMenuProps) => {
                                     <div>آیکون</div>
                                     <div>وضعیت</div>
                                 </div>
-                                <div className="h-88 overflow-y-scroll scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-500">
+                                <div className="h-88 overflow-y-scroll scrollbar-thin scrollbar-thumb-gray-400  scrollbar-track-gray-100 dark:scrollbar-track-dark2 hover:scrollbar-thumb-gray-500">
                                     {
                                         paginatedSubMenus.map((subMenu, index) => (
-                                            <div key={subMenu._id} className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr] text-center items-center bg-gray-50 rounded-lg py-4 mb-2 mx-4">
+                                            <div key={subMenu._id} className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr] text-center items-center bg-gray-50 dark:bg-dark2 rounded-lg py-4 mb-2 mx-4">
                                                 <div className="flex items-center justify-center">
                                                     <input
                                                         type="checkbox"

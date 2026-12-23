@@ -143,7 +143,7 @@ const BannersList = () => {
                 </button>
             </div>
             <div className="mt-10 flex items-center justify-between gap-x-2 xl:gap-x-4 flex-wrap lg:flex-none">
-                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
+                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2 dark:bg-dark">
                     <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
                         <svg
                             xmlns='http://www.w3.org/2000/svg'
@@ -162,7 +162,7 @@ const BannersList = () => {
                         <p className='pt-2 text-[13px] font-IRANYekan-Bold'>تعداد: {paginatedBanners.length}</p>
                     </div>
                 </div>
-                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
+                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2 dark:bg-dark">
                     <div className="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
                         <svg
                             xmlns='http://www.w3.org/2000/svg'
@@ -180,7 +180,7 @@ const BannersList = () => {
                         <p className='pt-2 text-[13px] font-IRANYekan-Bold'>تعداد: {newBannersCount}</p>
                     </div>
                 </div>
-                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
+                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2 dark:bg-dark">
                     <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
                         <svg
                             xmlns='http://www.w3.org/2000/svg'
@@ -198,7 +198,7 @@ const BannersList = () => {
                         <p className='pt-2 text-[13px] font-IRANYekan-Bold'>تعداد: 0</p>
                     </div>
                 </div>
-                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2">
+                <div className="w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[23%] 2xl:w-[24%] mb-2 xl:mb-0 h-20 bg-white rounded-lg flex flex-row items-center justify-between px-2 dark:bg-dark">
                     <div className="w-10 h-10 bg-sky-100 rounded-full flex items-center justify-center">
                         <svg
                             xmlns='http://www.w3.org/2000/svg'
@@ -222,7 +222,7 @@ const BannersList = () => {
             </div>
             {
                 allBanners.length ? (
-                    <div className="mt-10 bg-white p-4 rounded-lg">
+                    <div className="mt-10 bg-white dark:bg-dark p-4 rounded-lg">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-x-4">
                                 <h4 className='text-[14px] font-IRANYekan-Bold'>کل بنرها</h4>
@@ -244,7 +244,7 @@ const BannersList = () => {
                         </div>
                         <span className="w-full h-px bg-gray-10 mt-5 block"></span>
                         <div className="mt-5">
-                            <div className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr] text-[14px] text-center bg-gray-100 rounded-lg py-4 mb-2">
+                            <div className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr] text-[14px] text-center bg-gray-100 dark:bg-dark2 rounded-lg py-4 mb-2">
                                 <div className="flex items-center justify-center">
                                     <input
                                         type="checkbox"
@@ -262,7 +262,7 @@ const BannersList = () => {
                             </div>
                             {
                                 paginatedBanners.map((banner, index) => (
-                                    <div key={banner._id} className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr] text-[14px] text-center items-center bg-gray-50 rounded-lg py-4 mb-2">
+                                    <div key={banner._id} className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr] text-[14px] text-center items-center bg-gray-50 dark:bg-dark2 rounded-lg py-4 mb-2">
                                         <div className="flex items-center justify-center">
                                             <input
                                                 type="checkbox"
@@ -344,12 +344,12 @@ const BannersList = () => {
                                         type="button"
                                         onClick={goNext}
                                         disabled={currentPage >= totalPages}
-                                        className='cursor-pointer w-7 h-7 bg-gray-10 rounded-sm flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed'>
+                                        className='cursor-pointer w-7 h-7 bg-gray-10 dark:bg-dark2 rounded-sm flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed'>
                                         <svg
                                             width='16'
                                             height='16'
                                             fill='currentColor'
-                                            className='bi bi-arrow-right'
+                                            className='bi bi-arrow-right dark:fill-white'
                                             viewBox='0 0 16 16'
                                         >
                                             <path
@@ -362,12 +362,12 @@ const BannersList = () => {
                                         type="button"
                                         onClick={goPrev}
                                         disabled={currentPage <= 1}
-                                        className='cursor-pointer w-7 h-7 bg-gray-10 rounded-sm flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed'>
+                                        className='cursor-pointer w-7 h-7 bg-gray-10 dark:bg-dark2 rounded-sm flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed'>
                                         <svg
                                             width='16'
                                             height='16'
                                             fill='currentColor'
-                                            className='bi bi-arrow-left'
+                                            className='bi bi-arrow-left dark:fill-white'
                                             viewBox='0 0 16 16'
                                         >
                                             <path
@@ -382,7 +382,7 @@ const BannersList = () => {
                                     <select
                                         value={limit}
                                         onChange={(e) => handleLimitChange(Number(e.target.value))}
-                                        className='w-13 h-7 rounded-sm text-[13px] font-IRANYekan-Bold bg-gray-10'>
+                                        className='w-13 h-7 rounded-sm text-[13px] font-IRANYekan-Bold bg-gray-10 dark:bg-dark2'>
                                         {
                                             limitOptions.map((opt) => (
                                                 <option key={opt} value={opt}>{opt}</option>

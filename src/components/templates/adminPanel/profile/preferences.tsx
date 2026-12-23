@@ -18,21 +18,21 @@ const Preferences = () => {
                 <div className="mt-4">
                     <div className="flex items-center gap-x-4 mb-5">
                         <div className="switch-wrapper">
-                            <input className="tgl tgl-light" dir='ltr' id="switch-basic-2" type="checkbox" />
+                            <input className="tgl tgl-light dark:bg-dark" dir='ltr' id="switch-basic-2" type="checkbox" />
                             <label className="tgl-btn" dir='ltr' htmlFor="switch-basic-2" />
                         </div>
                         <span className='text-[13px] font-IRANYekan-Bold'>من ارز دیجیتال ارسال یا دریافت می‌کنم.</span>
                     </div>
                     <div className="flex items-center gap-x-4 mt-5">
                         <div className="switch-wrapper">
-                            <input className="tgl tgl-light" dir='ltr' id="switch-basic-3" type="checkbox" />
+                            <input className="tgl tgl-light dark:bg-dark" dir='ltr' id="switch-basic-3" type="checkbox" />
                             <label className="tgl-btn" dir='ltr' htmlFor="switch-basic-3" />
                         </div>
                         <span className='text-[13px] font-IRANYekan-Bold'>سفارش فروشنده را دریافت می‌کنم.</span>
                     </div>
                     <div className="flex items-center gap-x-4 mt-5">
                         <div className="switch-wrapper">
-                            <input className="tgl tgl-light" dir='ltr' id="switch-basic-4" type="checkbox" />
+                            <input className="tgl tgl-light dark:bg-dark" dir='ltr' id="switch-basic-4" type="checkbox" />
                             <label className="tgl-btn" dir='ltr' htmlFor="switch-basic-4" />
                         </div>
                         <span className='text-[13px] font-IRANYekan-Bold'>توصیه‌هایی برای حساب کاربری من وجود دارد.</span>

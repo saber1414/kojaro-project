@@ -4,72 +4,14 @@ import { Navigation } from 'swiper/modules';
 import 'swiper/css';
 import { useEffect, useState } from 'react';
 import VideoPlayer from '@/components/modules/VideoPlayer/VideoPlayer';
+import { useAppDispatch, useAppSelector } from '@/features/hooks';
+import { fetchReels } from '@/features/reels/reels';
 
 const KojaroVideos = () => {
-    const [showVideo, setShowVideo] = useState<boolean>(false);
+    const dispatch = useAppDispatch();
+    const { isLoading, reels } = useAppSelector(state => state.reels);
 
-    const shortVideos = [
-        {
-            _id: 1,
-            title: "تجربه تماشای فوتبال زنده در آسمان",
-            poster: "/images/poster/poster01.webp",
-            video: "/videos/video01.mp4"
-        },
-        {
-            _id: 2,
-            title: "فرود اضطراری و باورنکردنی هواپیما روی رودخانه",
-            poster: "/images/poster/poster02.webp",
-            video: "/videos/video02.mp4"
-        },
-        {
-            _id: 3,
-            title: "ثبت تصویر کفتار ایرانی در آبیک",
-            poster: "/images/poster/poster03.webp",
-            video: "/videos/video03.mp4"
-        },
-        {
-            _id: 4,
-            title: "آتش‌سوزی مرگبار در مقصد گردشگری",
-            poster: "/images/poster/poster04.webp",
-            video: "/videos/video04.mp4"
-        },
-        {
-            _id: 5,
-            title: "بانجی‌جامپینگ مرگبار در برزیل!",
-            poster: "/images/poster/poster05.webp",
-            video: "/videos/video05.mp4"
-        },
-        {
-            _id: 6,
-            title: "مهمانان ناخوانده‌ای که از پرواز جا ماندند!",
-            poster: "/images/poster/poster06.webp",
-            video: "/videos/video06.mp4"
-        },
-        {
-            _id: 7,
-            title: "حادثه عجیب هواپیمای دریم‌لاینر لوفت‌هانزا!",
-            poster: "/images/poster/poster07.webp",
-            video: "/videos/video07.mp4"
-        },
-        {
-            _id: 8,
-            title: "بازیگوشی فک‌ها با گردشگران!",
-            poster: "/images/poster/poster08.webp",
-            video: "/videos/video08.mp4"
-        },
-        {
-            _id: 9,
-            title: "کشتی پر از گردشگر مقابل دوربین‌ها غرق شد!",
-            poster: "/images/poster/poster09.webp",
-            video: "/videos/video09.mp4"
-        },
-        {
-            _id: 10,
-            title: "شنا در فواره تاریخی برای لایک!",
-            poster: "/images/poster/poster10.webp",
-            video: "/videos/video10.mp4"
-        },
-    ];
+    const [showVideo, setShowVideo] = useState<boolean>(false);
 
     const playVideoHandle = () => {
         setShowVideo(true)
@@ -82,6 +24,10 @@ const KojaroVideos = () => {
             document.body.style.overflow = "auto"
         }
     }, [showVideo]);
+
+    useEffect(() => {
+        dispatch(fetchReels()).unwrap()
+    }, [dispatch]);
 
     return (
         <>
@@ -124,17 +70,17 @@ const KojaroVideos = () => {
                             }}
                         >
                             {
-                                shortVideos.map((shortVideo) => (
-                                    <SwiperSlide key={shortVideo._id}>
+                                reels.map((reel) => (
+                                    <SwiperSlide key={reel._id}>
                                         <div onClick={playVideoHandle} className=" h-61.75 rounded-sm block bg-cover bg-no-repeat relative cursor-pointer"
-                                            style={{ backgroundImage: `url(${shortVideo.poster})` }}
+                                            style={{ backgroundImage: `url(${reel.poster})` }}
                                         >
                                             <div className="absolute top-2.5 right-2.5">
                                                 <svg viewBox="0 0 16 16" className='fill-white' width="24" height="24"><path d="M8 0C3.589 0 0 3.589 0 8s3.589 8 8 8 8-3.589 8-8-3.589-8-8-8zm2.841 8.284-4.333 2.667a.336.336 0 0 1-.337.007.334.334 0 0 1-.171-.291V5.334a.334.334 0 0 1 .508-.284l4.334 2.666a.333.333 0 0 1 0 .568z" fillRule="nonzero"></path></svg>
                                             </div>
                                             <div className="absolute bottom-2.5 right-2.5">
                                                 <span className='text-[12px] text-white font-IRANYekan-Bold'>
-                                                    {shortVideo.title}
+                                                    {reel.title}
                                                 </span>
                                             </div>
                                         </div>
@@ -155,7 +101,7 @@ const KojaroVideos = () => {
                 showVideo &&
                 <VideoPlayer
                     closeVideo={() => setShowVideo(false)}
-                    shortVideo={shortVideos}
+                    shortVideo={reels}
                 />
             }
         </>

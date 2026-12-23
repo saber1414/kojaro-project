@@ -35,13 +35,13 @@ const Table = () => {
     ];
 
     return (
-        <div className='bg-white w-full lg:w-[80%] p-4 rounded-lg shadow-sm sm:mt-4 md:mt-0'>
+        <div className='bg-white dark:bg-dark w-full lg:w-[80%] p-4 rounded-lg shadow-sm sm:mt-4 md:mt-0'>
             <div className="mb-4">
-                <span className="text-[14px] text-gray-icon font-IRANYekan-Bold">
+                <span className="text-[14px] text-gray-icon font-IRANYekan-Bold dark:text-white">
                     کاربران جدید 🎉
                 </span>
             </div>
-            <div className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr_3fr_3fr] text-[14px] text-center bg-gray-100 rounded-lg py-4 mb-2">
+            <div className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr_3fr_3fr] text-[14px] text-center bg-gray-100 dark:bg-dark2 rounded-lg py-4 mb-2">
                 <div className="flex items-center justify-center">
                     <input type="checkbox" className='w-4 h-4 rounded border-gray-300 cursor-pointer' />
                 </div>
@@ -60,7 +60,7 @@ const Table = () => {
                     ref={tableListRef}
                     className={`
                         h-full
-                        scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-500
+                        scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 dark:scrollbar-track-dark2 pl-1 hover:scrollbar-thumb-gray-500
                         transition-all duration-300
                         ${hasOverflow ? "overflow-y-auto" : "overflow-hidden"}
                     `}
@@ -68,7 +68,7 @@ const Table = () => {
                     {users.map((user, index) => (
                         <div
                             key={user.id}
-                            className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr_3fr_3fr] text-center items-center text-[13px] text-gray-icon font-IRANYekan-Bold bg-gray-50 rounded-lg py-4 mt-2"
+                            className="grid grid-cols-[1fr_1fr_3fr_3fr_3fr_3fr_3fr] text-center items-center text-[13px] text-gray-icon font-IRANYekan-Bold bg-gray-50 dark:bg-dark2 rounded-lg py-4 mt-2"
                         >
                             <div className="flex items-center justify-center">
                                 <input

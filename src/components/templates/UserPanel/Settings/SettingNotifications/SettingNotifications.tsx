@@ -4,7 +4,7 @@ const SettingNotifications = () => {
     return (
         <>
             <div className="w-full pt-8 pb-2 xl:px-8 lg:px-4 px-2 container">
-                <div className="bg-white shadow shadow-gray-200 p-4 rounded-sm">
+                <div className="bg-white dark:bg-dark2 dark:shadow-none shadow shadow-gray-200 p-4 rounded-sm">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center">
                             <span className="block bg-blueMenu w-1 h-6 ml-4"></span>

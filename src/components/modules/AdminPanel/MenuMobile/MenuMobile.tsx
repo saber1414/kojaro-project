@@ -72,7 +72,7 @@ const MenuMobile = ({ isOpen, onClose }: MenuMobileProps) => {
         </svg>
       ),
       subMenu: [
-        { name: "دسته بندی", href: "/adminPanel/articlesCategories" },
+        { name: "دسته بندی", href: "/adminPanel/articlesCategory" },
         { name: "لیست", href: "/adminPanel/lists" }
       ]
     },
@@ -166,7 +166,7 @@ const MenuMobile = ({ isOpen, onClose }: MenuMobileProps) => {
   }, [openMenu]);
 
   return (
-    <div ref={sidebarRef} className={`w-70 flex flex-col fixed z-30 top-0 ${isOpen ? "translate-x-0" : "translate-x-full"} bottom-0 bg-gray-12 transition-all duration-300 ease-in-out p-1`}>
+    <div ref={sidebarRef} className={`w-70 flex flex-col fixed z-30 top-0 ${isOpen ? "translate-x-0" : "translate-x-full"} bottom-0 bg-gray-12 dark:bg-dark transition-all duration-300 ease-in-out p-1`}>
       <div>
         <Link href="/" className='flex items-center gap-x-4 justify-center mt-2'>
           <img src="/images/kojaro.png" className='w-11' alt="" />
@@ -204,7 +204,7 @@ const MenuMobile = ({ isOpen, onClose }: MenuMobileProps) => {
                       </button>
                     </div>
                   ) : (
-                    <li className={`${pathname === item.href && "bg-white"} h-10 rounded-lg flex pr-4 mb-4`}>
+                    <li className={`${pathname === item.href && "bg-white dark:bg-dark2"} h-10 rounded-lg flex pr-4 mb-4`}>
                       <Link href={item?.href || "#"} className='flex items-center justify-between'>
                         <div className="flex items-center gap-x-4">
                           {item.icon}
@@ -236,7 +236,7 @@ const MenuMobile = ({ isOpen, onClose }: MenuMobileProps) => {
         }
       </ul>
       <div className="mt-auto">
-        <button type="button" className='cursor-pointer text-[14px] bg-white rounded-lg w-full h-10'>
+        <button type="button" className='cursor-pointer text-[14px] bg-white dark:bg-dark2 dark:text-white rounded-lg w-full h-10'>
           <span>خروج از حساب</span>
         </button>
       </div>

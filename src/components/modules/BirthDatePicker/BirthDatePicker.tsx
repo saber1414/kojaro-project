@@ -144,7 +144,7 @@ const BirthDatePicker = ({ onchage, defaultValue, className, required }: BirthDa
                     <select
                         value={year}
                         onChange={handleYearChange}
-                        className="w-full h-10 px-3 border border-gray-300 rounded-md text-[14px] focus:outline-none focus:border-blue-500 bg-white appearance-none"
+                        className="w-full h-10 px-3 dark:bg-dark dark:text-white border border-gray-300 rounded-md text-[14px] focus:outline-none focus:border-blue-500 bg-white appearance-none"
                     >
                         <option value="">سال</option>
                         {years.map((y) => (
@@ -156,7 +156,7 @@ const BirthDatePicker = ({ onchage, defaultValue, className, required }: BirthDa
                     <select
                         value={month}
                         onChange={handleMonthChange}
-                        className="w-full h-10 px-3 border border-gray-300 rounded-md text-[14px] focus:outline-none focus:border-blue-500 bg-white appearance-none"
+                        className="w-full h-10 px-3 dark:bg-dark dark:text-white border border-gray-300 rounded-md text-[14px] focus:outline-none focus:border-blue-500 bg-white appearance-none"
                     >
                         <option value="">ماه</option>
                         {months.map((m) => (
@@ -169,7 +169,7 @@ const BirthDatePicker = ({ onchage, defaultValue, className, required }: BirthDa
                         value={day}
                         onChange={handleDayChange}
                         disabled={!year || !month}
-                        className={`w-full h-10 px-3 border border-gray-300 rounded-md text-[14px] focus:outline-none focus:border-blue-500 bg-white appearance-none ${!year || !month ? 'opacity-50 cursor-not-allowed' : ''
+                        className={`w-full h-10 px-3 dark:bg-dark dark:text-white border border-gray-300 rounded-md text-[14px] focus:outline-none focus:border-blue-500 bg-white appearance-none ${!year || !month ? 'opacity-50 cursor-not-allowed' : ''
                             }`}
                     >
                         <option value="">روز</option>

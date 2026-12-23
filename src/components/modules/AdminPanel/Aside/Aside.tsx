@@ -68,7 +68,7 @@ const Aside = () => {
                 </svg>
             ),
             subMenu: [
-                { name: "دسته بندی", href: "/adminPanel/articlesCategories" },
+                { name: "دسته بندی", href: "/adminPanel/articleCategory" },
                 { name: "لیست", href: "/adminPanel/showcases" },
             ]
         },
@@ -162,7 +162,7 @@ const Aside = () => {
     }, [openMenu]);
 
     return (
-        <div ref={sidebarRef} className='aside bg-gray-12 lg:flex flex-col shadow shadow-l-gray-100 hidden'>
+        <div ref={sidebarRef} className='aside bg-gray-12 dark:bg-dark dark:border-l dark:border-gray-200 lg:flex flex-col shadow shadow-l-gray-100 hidden'>
             <div>
                 <Link href="/" className='flex items-center gap-x-4 justify-center'>
                     <img src="/images/kojaro.png" className='w-11' alt="" />
@@ -200,7 +200,7 @@ const Aside = () => {
                                             </button>
                                         </div>
                                     ) : (
-                                        <li className={`${pathname === item.href && "bg-white shadow shadow-gray-200"}  h-10 rounded-lg flex pr-4 mb-4`}>
+                                        <li className={`${pathname === item.href && "bg-white shadow shadow-gray-200 dark:bg-dark2 dark:shadow-none"} h-10 rounded-lg flex pr-4 mb-4`}>
                                             <Link href={item?.href || "#"} className='flex items-center justify-between'>
                                                 <div className="flex items-center gap-x-4">
                                                     {item.icon}

@@ -16,7 +16,7 @@ const DetailsArticle = ({ content, close }: DetailsArticleProps) => {
         <div onClick={close} className='fixed bg-overview top-0 right-0 left-0 bottom-0 z-50'>
             <div
                 onClick={(e) => e.stopPropagation()}
-                className="2xl:w-[70%] xl:w-[40%] lg:w-[50%] md:w-[60%] sm:w-[70%] w-[95%] absolute top-[5%] right-0 left-0 mx-auto my-0 bg-white flex flex-col">
+                className="2xl:w-[70%] xl:w-[40%] lg:w-[50%] md:w-[60%] sm:w-[70%] w-[95%] absolute top-[5%] right-0 left-0 mx-auto my-0 bg-white dark:bg-dark flex flex-col">
                 <div className="flex items-center justify-between p-4">
                     <div className="flex items-center">
                         <span className='block w-1 h-5 absolute right-0 bg-green-500'></span>

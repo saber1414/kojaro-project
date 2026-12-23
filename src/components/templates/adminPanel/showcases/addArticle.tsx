@@ -98,7 +98,7 @@ const AddArticle = ({ _id, onClose }: AddArticleProps) => {
         >
             <div
                 onClick={(e) => e.stopPropagation()}
-                className="w-[60%] p-4 bg-gray-50 mx-auto my-0 right-0 left-0 absolute top-[10%] flex flex-col"
+                className="w-[60%] p-4 bg-gray-50 dark:bg-dark2 mx-auto my-0 right-0 left-0 absolute top-[10%] flex flex-col"
             >
                 <div className="flex items-center justify-between">
                     <div className="flex items-center">
@@ -130,7 +130,7 @@ const AddArticle = ({ _id, onClose }: AddArticleProps) => {
 
                         <button
                             type="button"
-                            className="bg-white rounded-sm px-4 border h-12 border-gray-200 cursor-pointer relative text-start"
+                            className="bg-white dark:bg-dark dark:border-gray-400 rounded-sm px-4 border h-12 border-gray-200 cursor-pointer relative text-start"
                             onClick={() => setIsOpen((prev) => !prev)}
                         >
                             <div className="flex items-center justify-between">
@@ -155,10 +155,10 @@ const AddArticle = ({ _id, onClose }: AddArticleProps) => {
 
                             <div
                                 className={`${isOpen ? "block opacity-100" : "hidden opacity-0"
-                                    } bg-white border z-20 border-gray-200 rounded-sm p-2 absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg max-h-80 overflow-hidden`}
+                                    } bg-white dark:bg-dark2 border z-20 border-gray-200 rounded-sm p-2 absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg max-h-80 overflow-hidden`}
                                 onClick={(e) => e.stopPropagation()}
                             >
-                                <div className="flex items-center justify-between border border-gray-200 rounded-sm px-4 bg-gray-100">
+                                <div className="flex items-center justify-between border border-gray-200 rounded-sm px-4 bg-gray-100 dark:bg-dark2 dark:border-gray-400">
                                     <input
                                         type="text"
                                         value={search}
@@ -185,10 +185,10 @@ const AddArticle = ({ _id, onClose }: AddArticleProps) => {
                                                     onClick={() => toggleSelect(article._id!)}
                                                     className={`mt-2 border p-1 text-[14px] flex items-center justify-between rounded-sm transition-all duration-200
                                                          ${alreadyInList
-                                                            ? "bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed opacity-70"
+                                                            ? "bg-gray-100 dark:bg-dark2 dark:border-gray-400 border-gray-200 text-gray-400 cursor-not-allowed opacity-70"
                                                             : isSelected
                                                                 ? "bg-green-50 border-green-400 cursor-pointer"
-                                                                : "border-gray-200 hover:bg-gray-50 cursor-pointer"
+                                                                : "border-gray-200 hover:bg-gray-50 cursor-pointer dark:hover:bg-dark"
                                                         }`}
                                                 >
                                                     <div className="flex items-center gap-x-2 pr-2">
@@ -204,7 +204,7 @@ const AddArticle = ({ _id, onClose }: AddArticleProps) => {
                                                                 ? "text-gray-400"
                                                                 : isSelected
                                                                     ? "text-green-700 font-medium"
-                                                                    : "text-gray-700"
+                                                                    : "text-gray-700 dark:text-white"
                                                                 }`}
                                                         >
                                                             {article.title}

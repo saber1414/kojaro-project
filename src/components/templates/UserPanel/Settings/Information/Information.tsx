@@ -83,7 +83,7 @@ const InformationBox = () => {
 
     return (
         <>
-            <div className="w-full pt-8 pb-2 xl:px-8 lg:px-4 px-2 container">
+            <div className="w-full pt-8 pb-2  xl:px-8 lg:px-4 px-2 container">
                 <div className="flex items-center gap-x-4">
                     <button type="button" className='cursor-pointer gap-x-2 h-8.5 flex items-center justify-between transition-all ease-in-out hover:bg-dark2 hover:text-white px-4 border border-gray-200 rounded-full'>
                         <svg width="16" height="16" fill="currentColor" className="bi bi-person-fill fill-blueMenu" viewBox="0 0 16 16">
@@ -104,7 +104,7 @@ const InformationBox = () => {
                         <span className='text-[13px]'>وب‌سایت‌ها</span>
                     </button>
                 </div>
-                <div className="mt-10 shadow shadow-gray-200 bg-white p-4 rounded-sm">
+                <div className="mt-10 shadow shadow-gray-200 bg-white p-4 rounded-sm dark:bg-dark2 dark:shadow-none">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center">
                             <span className="block bg-red-500 w-1 h-6 ml-4"></span>
@@ -119,7 +119,7 @@ const InformationBox = () => {
                                 <span className='text-[14px] font-IRANYekan-Light'>نام و نام‌خانوادگی</span>
                                 {
                                     editingField !== "fullname" && (
-                                        <p className='text-[14px] text-gray-500 font-IRANYekan-Bold'>
+                                        <p className='text-[14px] text-gray-500 font-IRANYekan-Bold dark:text-white'>
                                             {user?.fullname ?? "ثبت نشده است"}
                                         </p>
                                     )
@@ -132,7 +132,7 @@ const InformationBox = () => {
                                                 name='fullname'
                                                 value={form.fullname}
                                                 onChange={inputChangeHandle}
-                                                className='border-2 rounded-sm font-IRANYekan-Light text-[14px] border-dark px-2 w-full h-8' />
+                                                className='border-2 rounded-sm font-IRANYekan-Light text-[14px] border-dark px-2 w-full h-8 dark:text-white dark:bg-dark' />
                                         </div>
                                     )
                                 }
@@ -164,7 +164,7 @@ const InformationBox = () => {
                             <button
                                 type="button"
                                 onClick={() => startEdit("fullname")}
-                                className='cursor-pointer h-8 border border-dark rounded-full text-[13px] font-IRANYekan-Bold w-26'>ویرایش</button>
+                                className='cursor-pointer h-8 border border-dark rounded-full text-[13px] font-IRANYekan-Bold w-26 dark:bg-dark dark:text-white'>ویرایش</button>
                         </div>
                         <span className='w-full h-px bg-gray-200 my-4 block'></span>
                         {/* username */}
@@ -173,7 +173,7 @@ const InformationBox = () => {
                                 <span className='text-[14px] font-IRANYekan-Light'>نام کاربری</span>
                                 {
                                     editingField !== "username" && (
-                                        <p className='text-[14px] text-gray-500 font-IRANYekan-Bold'>
+                                        <p className='text-[14px] text-gray-500 font-IRANYekan-Bold dark:text-white'>
                                             {user?.username ?? "ثبت نشده است"}
                                         </p>
                                     )
@@ -186,7 +186,7 @@ const InformationBox = () => {
                                                 name='username'
                                                 value={form.username}
                                                 onChange={inputChangeHandle}
-                                                className='border-2 rounded-sm font-IRANYekan-Light text-[14px] border-dark px-2 w-full h-8' />
+                                                className='border-2 rounded-sm font-IRANYekan-Light text-[14px] border-dark px-2 w-full h-8 dark:text-white dark:bg-dark' />
                                         </div>
                                     )
                                 }
@@ -218,7 +218,7 @@ const InformationBox = () => {
                             <button
                                 type="button"
                                 onClick={() => startEdit("username")}
-                                className='cursor-pointer h-8 border border-dark rounded-full text-[13px] font-IRANYekan-Bold w-26'>ویرایش</button>
+                                className='cursor-pointer h-8 border border-dark rounded-full text-[13px] font-IRANYekan-Bold w-26 dark:bg-dark dark:text-white'>ویرایش</button>
                         </div>
                         <span className='w-full h-px bg-gray-200 my-4 block'></span>
                         {/* date of birth */}
@@ -227,7 +227,7 @@ const InformationBox = () => {
                                 <span className='text-[14px] font-IRANYekan-Light'>تاریخ تولد</span>
                                 {
                                     editingField !== "dateOfBirth" && (
-                                        <p className='text-[14px] text-gray-500 font-IRANYekan-Bold'>
+                                        <p className='text-[14px] text-gray-500 font-IRANYekan-Bold dark:text-white'>
                                             {user?.dateOfBirth ?? "ثبت نشده است"}
                                         </p>
                                     )
@@ -279,7 +279,7 @@ const InformationBox = () => {
                             <button
                                 type="button"
                                 onClick={() => startEdit("dateOfBirth")}
-                                className='cursor-pointer h-8 border border-dark rounded-full text-[13px] font-IRANYekan-Bold w-26'>ویرایش</button>
+                                className='cursor-pointer h-8 border border-dark rounded-full text-[13px] font-IRANYekan-Bold w-26 dark:bg-dark dark:text-white'>ویرایش</button>
                         </div>
                         <span className='w-full h-px bg-gray-200 my-4 block'></span>
                         {/* email */}
@@ -288,7 +288,7 @@ const InformationBox = () => {
                                 <span className='text-[14px] font-IRANYekan-Light'>ایمیل</span>
                                 {
                                     editingField !== "email" && (
-                                        <p className='text-[14px] text-gray-500 font-IRANYekan-Bold'>
+                                        <p className='text-[14px] text-gray-500 font-IRANYekan-Bold dark:text-white'>
                                             {user?.email ?? "ثبت نشده است"}
                                         </p>
                                     )
@@ -301,7 +301,7 @@ const InformationBox = () => {
                                                 name='email'
                                                 value={form.email}
                                                 onChange={inputChangeHandle}
-                                                className='border-2 rounded-sm font-IRANYekan-Light text-[14px] border-dark px-2 w-full h-8' />
+                                                className='border-2 rounded-sm font-IRANYekan-Light text-[14px] border-dark px-2 w-full h-8 dark:text-white dark:bg-dark' />
                                         </div>
                                     )
                                 }
@@ -333,7 +333,7 @@ const InformationBox = () => {
                             <button
                                 type="button"
                                 onClick={() => startEdit("email")}
-                                className='cursor-pointer h-8 border border-dark rounded-full text-[13px] font-IRANYekan-Bold w-26'>ویرایش</button>
+                                className='cursor-pointer h-8 border border-dark rounded-full text-[13px] font-IRANYekan-Bold w-26 dark:bg-dark dark:text-white'>ویرایش</button>
                         </div>
                         <span className='w-full h-px bg-gray-200 my-4 block'></span>
                         {/* phone */}
@@ -342,7 +342,7 @@ const InformationBox = () => {
                                 <span className='text-[14px] font-IRANYekan-Light'>موبایل</span>
                                 {
                                     editingField !== "phone" && (
-                                        <p className='text-[14px] text-gray-500 font-IRANYekan-Bold'>
+                                        <p className='text-[14px] text-gray-500 font-IRANYekan-Bold dark:text-white'>
                                             {user?.phone ?? "ثبت نشده است"}
                                         </p>
                                     )
@@ -355,7 +355,7 @@ const InformationBox = () => {
                                                 name='phone'
                                                 value={form.phone}
                                                 onChange={inputChangeHandle}
-                                                className='border-2 rounded-sm font-IRANYekan-Light text-[14px] border-dark px-2 w-full h-8' />
+                                                className='border-2 rounded-sm font-IRANYekan-Light text-[14px] border-dark px-2 w-full h-8 dark:text-white dark:bg-dark' />
                                         </div>
                                     )
                                 }
@@ -387,7 +387,7 @@ const InformationBox = () => {
                             <button
                                 type="button"
                                 onClick={() => startEdit("phone")}
-                                className='cursor-pointer h-8 border border-dark rounded-full text-[13px] font-IRANYekan-Bold w-26'>ویرایش</button>
+                                className='cursor-pointer h-8 border border-dark rounded-full text-[13px] font-IRANYekan-Bold w-26 dark:bg-dark dark:text-white'>ویرایش</button>
                         </div>
                     </div>
                 </div>

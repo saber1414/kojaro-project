@@ -11,7 +11,7 @@ const UserInfo = () => {
                 {
                     isLoading ? (
                         Array.from({ length: 6 }).map((_, i) => (
-                            <div key={i} className="bg-white animate-pulse shadow shadow-gray-200 p-4 rounded-sm">
+                            <div key={i} className="bg-white dark:bg-dark2 dark:shadow-none animate-pulse shadow shadow-gray-200 p-4 rounded-sm">
                                 <div className="mt-5 flex flex-col">
                                     <div className="flex items-center gap-x-20 w-full">
                                         <h4 className="bg-gray-200 w-30 h-4 rounded-full"></h4>
@@ -21,7 +21,7 @@ const UserInfo = () => {
                             </div>
                         ))
                     ) : (
-                        <div className="bg-white shadow shadow-gray-200 p-4 rounded-sm">
+                        <div className="bg-white dark:bg-dark2 dark:shadow-none shadow shadow-gray-200 p-4 rounded-sm">
                             <div className="flex items-center">
                                 <span className="block bg-blueMenu w-1 h-6 ml-4"></span>
                                 <h4 className="font-IRANYekan-Bold md:text-[18px]">اطلاعات کاربری</h4>

@@ -1,28 +1,13 @@
 "use client"
+import { Reel } from '@/types/reel';
 import React, { useState, useRef, useEffect, useCallback } from 'react'
 
-// ============================================
-// Types
-// ============================================
-type ShortVideo = {
-    _id: number;
-    title: string;
-    poster: string;
-    video: string;
-}
-
 type VideoPlayerProps = {
-    shortVideo: ShortVideo[];
+    shortVideo: Reel[];
     closeVideo: () => void
-}
+};
 
-// ============================================
-// Component
-// ============================================
 const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
-    // ============================================
-    // State
-    // ============================================
     const [currentIndex, setCurrentIndex] = useState<number>(0);
     const [isPlaying, setIsPlaying] = useState<boolean>(false);
     const [isMuted, setIsMuted] = useState<boolean>(true);
@@ -31,24 +16,15 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [showControls, setShowControls] = useState<boolean>(true);
 
-    // ============================================
-    // Refs
-    // ============================================
     const videoRef = useRef<HTMLVideoElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const progressRef = useRef<HTMLDivElement>(null);
     const hideControlsTimeout = useRef<NodeJS.Timeout | null>(null);
 
-    // ============================================
-    // Computed
-    // ============================================
     const currentVideo = shortVideo[currentIndex];
     const isFirst = currentIndex === 0;
     const isLast = currentIndex === shortVideo.length - 1;
 
-    // ============================================
-    // Handlers - Video Controls
-    // ============================================
     const togglePlay = useCallback(() => {
         if (!videoRef.current) return;
         
@@ -66,9 +42,7 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
         setIsMuted(!isMuted);
     }, [isMuted]);
 
-    // ============================================
-    // Handlers - Navigation
-    // ============================================
+
     const goToNext = useCallback(() => {
         if (isLast) return;
         setCurrentIndex(prev => prev + 1);
@@ -85,9 +59,6 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
         setIsLoading(true);
     }, [isFirst]);
 
-    // ============================================
-    // Handlers - Progress
-    // ============================================
     const handleProgressChange = useCallback((e: React.MouseEvent<HTMLDivElement> | React.TouchEvent<HTMLDivElement>) => {
         if (!videoRef.current || !progressRef.current) return;
 
@@ -107,9 +78,6 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
         setProgress(percent * 100);
     }, [duration]);
 
-    // ============================================
-    // Handlers - Keyboard & Mouse Wheel
-    // ============================================
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === 'ArrowRight') {
@@ -143,9 +111,6 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
         };
     }, [goToNext, goToPrev, togglePlay, toggleMute]);
 
-    // ============================================
-    // Effects - Auto-hide controls
-    // ============================================
     useEffect(() => {
         if (hideControlsTimeout.current) {
             clearTimeout(hideControlsTimeout.current);
@@ -166,9 +131,6 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
         };
     }, [isPlaying, currentIndex]);
 
-    // ============================================
-    // Effects - Video events
-    // ============================================
     useEffect(() => {
         const video = videoRef.current;
         if (!video) return;
@@ -200,11 +162,8 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
         video.addEventListener('loadeddata', handleLoadedData);
         video.addEventListener('waiting', handleWaiting);
         video.addEventListener('canplay', handleCanPlay);
-
-        // Auto-play with mute
         video.muted = true;
         video.play().catch(() => {
-            // Auto-play prevented by browser
             setIsPlaying(false);
         });
 
@@ -217,9 +176,6 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
         };
     }, [currentIndex]);
 
-    // ============================================
-    // Effects - Body scroll lock
-    // ============================================
     useEffect(() => {
         document.body.style.overflow = 'hidden';
         return () => {
@@ -227,9 +183,6 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
         };
     }, []);
 
-    // ============================================
-    // Render
-    // ============================================
     return (
         <div 
             ref={containerRef}
@@ -244,42 +197,27 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
                 }, 3000);
             }}
         >
-            {/* ==========================================
-                Container
-                ========================================== */}
             <div className="relative w-full max-w-5xl h-[80vh] bg-black rounded-2xl overflow-hidden">
-                
-                {/* ==========================================
-                    Video Element
-                    ========================================== */}
                 <video
                     ref={videoRef}
-                    src={currentVideo.video}
+                    src={currentVideo.reels}
                     poster={currentVideo.poster}
                     className="w-full h-full object-contain"
                     onClick={togglePlay}
+                    autoPlay
                     playsInline
                     preload="metadata"
                 />
-
-                {/* ==========================================
-                    Loading Overlay
-                    ========================================== */}
                 {isLoading && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black/50">
                         <div className="w-16 h-16 border-4 border-white/20 border-t-white rounded-full animate-spin"></div>
                     </div>
                 )}
-
-                {/* ==========================================
-                    Controls Overlay
-                    ========================================== */}
                 <div 
                     className={`absolute inset-0 transition-opacity duration-500 ${
                         showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'
                     }`}
                 >
-                    {/* Close Button - Top Right */}
                     <button
                         onClick={closeVideo}
                         className="absolute top-4 right-4 z-20 p-2 bg-black/50 hover:bg-black/70 rounded-full transition-colors"
@@ -289,11 +227,9 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
                             <path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/>
                         </svg>
                     </button>
-
-                    {/* Mute Button - Top Left */}
                     <button
                         onClick={toggleMute}
-                        className="absolute top-4 left-4 z-20 p-2 bg-black/50 hover:bg-black/70 rounded-full transition-colors"
+                        className="absolute top-4 cursor-pointer left-4 z-20 p-2 bg-black/50 hover:bg-black/70 rounded-full transition-colors"
                         aria-label={isMuted ? 'صدا دار' : 'بی صدا'}
                     >
                         {isMuted ? (
@@ -306,13 +242,11 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
                             </svg>
                         )}
                     </button>
-
-                    {/* Navigation Buttons - Left Side */}
                     <div className="absolute top-1/2 -translate-y-1/2 left-4 flex flex-col gap-4 z-20">
                         <button
                             onClick={goToPrev}
                             disabled={isFirst}
-                            className={`p-3 rounded-full transition-all ${
+                            className={`p-3 rounded-full transition-all cursor-pointer ${
                                 isFirst 
                                     ? 'bg-black/20 cursor-not-allowed opacity-50' 
                                     : 'bg-black/50 hover:bg-black/70'
@@ -326,7 +260,7 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
                         <button
                             onClick={goToNext}
                             disabled={isLast}
-                            className={`p-3 rounded-full transition-all ${
+                            className={`p-3 rounded-full transition-all cursor-pointer ${
                                 isLast 
                                     ? 'bg-black/20 cursor-not-allowed opacity-50' 
                                     : 'bg-black/50 hover:bg-black/70'
@@ -338,8 +272,6 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
                             </svg>
                         </button>
                     </div>
-
-                    {/* Play/Pause Button - Center */}
                     <button
                         onClick={togglePlay}
                         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 p-4 bg-black/50 hover:bg-black/70 rounded-full transition-colors"
@@ -356,10 +288,7 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
                             </svg>
                         )}
                     </button>
-
-                    {/* Bottom Controls */}
-                    <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent z-20">
-                        {/* Video Info */}
+                    <div className="absolute bottom-0 left-0 right-0 p-4 bg-linear-to-t from-black/80 to-transparent z-20">
                         <div className="mb-3">
                             <h3 className="text-white font-bold text-lg line-clamp-1">
                                 {currentVideo.title}
@@ -368,8 +297,6 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
                                 {currentIndex + 1} از {shortVideo.length}
                             </p>
                         </div>
-
-                        {/* Progress Bar */}
                         <div 
                             ref={progressRef}
                             className="relative w-full h-1.5 bg-white/20 rounded-full cursor-pointer group"
@@ -378,6 +305,7 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
                             onTouchMove={handleProgressChange}
                         >
                             <div 
+                                dir="ltr"
                                 className="h-full bg-white rounded-full transition-all"
                                 style={{ width: `${progress}%` }}
                             />
@@ -386,8 +314,6 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
                                 style={{ left: `calc(${progress}% - 6px)` }}
                             />
                         </div>
-
-                        {/* Time Display */}
                         <div className="flex justify-between mt-2">
                             <span className="text-white/60 text-xs">
                                 {formatTime((progress / 100) * duration)}
@@ -398,10 +324,6 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
                         </div>
                     </div>
                 </div>
-
-                {/* ==========================================
-                    Keyboard Shortcuts Hint
-                    ========================================== */}
                 <div className="absolute bottom-20 left-1/2 -translate-x-1/2 text-white/30 text-xs transition-opacity duration-1000">
                     {showControls && (
                         <span>⌨️ ← → برای تغییر ویدیو • Space برای پخش/مکث • M برای صدا</span>

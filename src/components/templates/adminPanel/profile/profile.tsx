@@ -11,7 +11,7 @@ const ProfileMe = () => {
 
     return (
         <>
-            <div className="bg-white p-4 rounded-lg">
+            <div className="bg-white dark:bg-dark p-4 rounded-lg">
                 <div className="flex items-center gap-x-8">
                     <button
                         type="button"

@@ -200,7 +200,7 @@ const EditSubMenu = ({ closeBtn, _id, onSuccess }: EditSubMenuProps) => {
     return (
         <>
             <div onClick={closeBtn} className="fixed bg-overview z-60 top-0 right-0 left-0 bottom-0">
-                <div onClick={(e) => e.stopPropagation()} className="w-[60%] p-4 bg-gray-50 mx-auto my-0 right-0 left-0 absolute top-[10%] flex flex-col">
+                <div onClick={(e) => e.stopPropagation()} className="w-[60%] p-4 bg-gray-50 dark:bg-dark mx-auto my-0 right-0 left-0 absolute top-[10%] flex flex-col">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center">
                             <span className='block w-1 h-5 absolute right-0 bg-fuchsia-500'></span>
@@ -224,7 +224,7 @@ const EditSubMenu = ({ closeBtn, _id, onSuccess }: EditSubMenuProps) => {
                                 name='name'
                                 value={form.name}
                                 onChange={inputChangeHandel}
-                                className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'
+                                className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm dark:bg-dark2 dark:border-gray-400 dark:text-white'
                                 placeholder='نام منو' />
                         </div>
                         <div className="w-[48%] flex flex-col">
@@ -235,13 +235,13 @@ const EditSubMenu = ({ closeBtn, _id, onSuccess }: EditSubMenuProps) => {
                                 value={form.slug}
                                 onChange={inputChangeHandel}
                                 dir='ltr'
-                                className='bg-white pl-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'
+                                className='bg-white dark:bg-dark2 dark:border-gray-400 dark:text-white pl-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'
                                 placeholder='url' />
                         </div>
                         <div className="w-[48%] flex flex-col">
                             <label className='text-[14px] mb-4'>آیکون منو</label>
-                            <label {...getRootProps()} htmlFor="cover-article" className='bg-white flex items-center justify-center p-4 rounded-sm h-12 cursor-pointer border-gray-icon border-dashed border'>
-                                <span className='text-[13px] text-gray-icon flex gap-x-2'>
+                            <label {...getRootProps()} htmlFor="cover-article" className='bg-white dark:bg-dark flex items-center justify-center p-4 rounded-sm h-12 cursor-pointer border-gray-icon border-dashed border'>
+                                <span className='text-[13px] dark:text-white text-gray-icon flex gap-x-2'>
                                     آیکون را انتخاب کنید
                                     <svg
                                         xmlns='http://www.w3.org/2000/svg'
@@ -268,7 +268,7 @@ const EditSubMenu = ({ closeBtn, _id, onSuccess }: EditSubMenuProps) => {
                                         <button
                                             type="button"
                                             onClick={removeIcon}
-                                            className='cursor-pointer absolute top-3.5 left-1.5 bg-white2 w-10 flex items-center justify-center rounded-sm h-6'>
+                                            className='cursor-pointer absolute top-3.5 left-1.5 bg-white2 dark:bg-dark2 w-10 flex items-center justify-center rounded-sm h-6'>
                                             <svg
                                                 xmlns='http://www.w3.org/2000/svg'
                                                 width='16'
@@ -288,11 +288,11 @@ const EditSubMenu = ({ closeBtn, _id, onSuccess }: EditSubMenuProps) => {
                             <label className='text-[14px] mb-4'>دسته بندی منو</label>
                             <button
                                 type="button"
-                                className='bg-white rounded-sm px-4 border h-12 border-gray-200 cursor-pointer relative text-start'
+                                className='bg-white dark:bg-dark2 dark:border-gray-400 rounded-sm px-4 border h-12 border-gray-200 cursor-pointer relative text-start'
                                 onClick={() => setIsOpenMenu(!isOpenMenu)}
                             >
                                 <div className="flex items-center justify-between">
-                                    <span className={`text-start block truncate text-[13px] ${selectedParent ? "text-dark" : "text-gray-400"}`}>
+                                    <span className={`text-start block truncate text-[13px] ${selectedParent ? "text-dark dark:text-white" : "text-gray-400 dark:text-white"}`}>
                                         {selectedParent ? selectedParent.name : "یک دسته بندی را انتخاب کنید"}
                                     </span>
                                     <svg
@@ -306,8 +306,8 @@ const EditSubMenu = ({ closeBtn, _id, onSuccess }: EditSubMenuProps) => {
                                         <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                                     </svg>
                                 </div>
-                                <div className={`${isOpenMenu ? "block opacity-100" : "hidden opacity-0"} bg-white border z-20 border-gray-200 rounded-sm p-2 absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg max-h-80 overflow-hidden`}>
-                                    <div className="flex items-center justify-between border border-gray-200 rounded-sm px-4 bg-gray-100">
+                                <div className={`${isOpenMenu ? "block opacity-100" : "hidden opacity-0"} bg-white dark:bg-dark2 border z-20 border-gray-200 rounded-sm p-2 absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg max-h-80 overflow-hidden`}>
+                                    <div className="flex items-center dark:bg-dark2 dark:border-gray-400 justify-between border border-gray-200 rounded-sm px-4 bg-gray-100">
                                         <input
                                             type="text"
                                             value={search}
@@ -342,12 +342,12 @@ const EditSubMenu = ({ closeBtn, _id, onSuccess }: EditSubMenuProps) => {
                                                         className={`
                                                             mt-2 border p-1 text-[14px] flex items-center justify-between rounded-sm cursor-pointer transition-all duration-200
                                                             ${isSelected
-                                                                ? 'border-green-400 bg-green-50'
-                                                                : 'border-gray-200 hover:bg-gray-50'
+                                                                ? 'border-green-400 bg-green-50 dark:bg-dark'
+                                                                : 'border-gray-200 hover:bg-gray-50 dark:hover:bg-dark'
                                                             }
                                                         `}
                                                     >
-                                                        <p className={`h-8 flex items-center pr-2 rounded-sm text-[13px] ${isSelected ? 'text-green-600' : 'text-gray-700'}`}>
+                                                        <p className={`h-8 flex items-center pr-2 rounded-sm text-[13px] ${isSelected ? 'text-green-600' : 'text-gray-700 dark:text-white'}`}>
                                                             {subMenu.name}
                                                         </p>
                                                         {isSelected && (

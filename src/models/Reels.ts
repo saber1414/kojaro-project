@@ -3,6 +3,7 @@ import { Schema, Document, Types, model, models } from "mongoose";
 export interface IReels extends Document {
     title: string;
     reels: string;
+    poster: string;
     user: Types.ObjectId
 };
 
@@ -15,6 +16,10 @@ const schema: Schema<IReels> = new Schema({
         maxlength: 200,
     },
     reels: {
+        type: String,
+        required: true
+    },
+    poster: {
         type: String,
         required: true
     },

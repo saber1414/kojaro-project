@@ -48,7 +48,7 @@ const CreateNotification = ({ close }: CreateNotificationProps) => {
 
     return (
         <div onClick={close} className='fixed top-0 right-0 left-0 bottom-0 bg-overview z-20'>
-            <div onClick={(e) => e.stopPropagation()} className="w-[60%] p-4 bg-gray-50 mx-auto my-0 right-0 left-0 absolute top-[10%] flex flex-col">
+            <div onClick={(e) => e.stopPropagation()} className="w-[60%] p-4 bg-gray-50 dark:bg-dark2 mx-auto my-0 right-0 left-0 absolute top-[10%] flex flex-col">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center">
                         <span className='block w-1 h-5 absolute right-0 bg-blueMenu'></span>
@@ -70,7 +70,7 @@ const CreateNotification = ({ close }: CreateNotificationProps) => {
                             name="title"
                             value={form.title}
                             onChange={inputChangeHandel}
-                            className='bg-white pr-4 h-10 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'
+                            className='bg-white pr-4 h-10 dark:bg-dark2 dark:border-gray-400 dark:text-white border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm'
                             placeholder='عنوان' />
                         {error && <small className="mt-1 text-red-400">{error.title}</small>}
                     </div>
@@ -80,7 +80,7 @@ const CreateNotification = ({ close }: CreateNotificationProps) => {
                             name="description"
                             value={form.description}
                             onChange={inputChangeHandel}
-                            className='bg-white pr-4 h-50 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm pt-2'
+                            className='bg-white pr-4 dark:bg-dark2 dark:border-gray-400 dark:text-white h-50 border border-gray-200 text-[14px] placeholder:text-[13px] text-gray-icon rounded-sm pt-2'
                             placeholder='توضیحات'></textarea>
                         {error && <small className="mt-1 text-red-400">{error.description}</small>}
                     </div>
