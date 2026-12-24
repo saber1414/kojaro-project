@@ -5,9 +5,10 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 type VideoPlayerProps = {
     shortVideo: Reel[];
     closeVideo: () => void;
+    initialIndex?: number;
 };
 
-const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
+const VideoPlayer = ({ closeVideo, shortVideo, initialIndex }: VideoPlayerProps) => {
     const [currentIndex, setCurrentIndex] = useState<number>(0);
     const [isPlaying, setIsPlaying] = useState<boolean>(false);
     const [isMuted, setIsMuted] = useState<boolean>(true);
@@ -56,7 +57,7 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
         const nextMuted = !video.muted;
         video.muted = nextMuted;
         setIsMuted(nextMuted);
-        mutedRef.current = nextMuted; 
+        mutedRef.current = nextMuted;
     }, []);
 
     const goToNext = useCallback(() => {
@@ -103,6 +104,10 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
             console.error("Fullscreen error:", err);
         }
     }, []);
+
+    useEffect(() => {
+        setCurrentIndex(initialIndex!);
+    }, [initialIndex]);
 
     useEffect(() => {
         const handleFullscreenChange = () => {
@@ -268,9 +273,8 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
                     </div>
                 )}
                 <div
-                    className={`absolute inset-0 transition-opacity duration-500 ${
-                        showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                    }`}
+                    className={`absolute inset-0 transition-opacity duration-500 ${showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                        }`}
                 >
                     <button
                         onClick={closeVideo}
@@ -300,11 +304,10 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
                         <button
                             onClick={goToPrev}
                             disabled={isFirst}
-                            className={`p-3 rounded-full transition-all cursor-pointer ${
-                                isFirst
+                            className={`p-3 rounded-full transition-all cursor-pointer ${isFirst
                                     ? 'bg-black/20 cursor-not-allowed opacity-50'
                                     : 'bg-black/50 hover:bg-black/70'
-                            }`}
+                                }`}
                             aria-label="قبلی"
                         >
                             <svg width="20" height="20" viewBox="0 0 256 256" className="fill-white">
@@ -314,11 +317,10 @@ const VideoPlayer = ({ closeVideo, shortVideo }: VideoPlayerProps) => {
                         <button
                             onClick={goToNext}
                             disabled={isLast}
-                            className={`p-3 rounded-full transition-all cursor-pointer ${
-                                isLast
+                            className={`p-3 rounded-full transition-all cursor-pointer ${isLast
                                     ? 'bg-black/20 cursor-not-allowed opacity-50'
                                     : 'bg-black/50 hover:bg-black/70'
-                            }`}
+                                }`}
                             aria-label="بعدی"
                         >
                             <svg width="20" height="20" viewBox="0 0 256 256" className="fill-white rotate-180">

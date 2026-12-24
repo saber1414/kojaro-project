@@ -9,24 +9,25 @@ import { fetchReels } from '@/features/reels/reels';
 
 const KojaroVideos = () => {
     const dispatch = useAppDispatch();
-    const { isLoading, reels } = useAppSelector(state => state.reels);
+    const { reels } = useAppSelector(state => state.reels);
 
     const [showVideo, setShowVideo] = useState<boolean>(false);
+    const [activeIndex, setActiveIndex] = useState(0);
 
-    const playVideoHandle = () => {
-        setShowVideo(true)
+    const playVideoHandle = (index: number) => {
+        setActiveIndex(index);
+        setShowVideo(true);
     };
 
     useEffect(() => {
-        if (showVideo) {
-            document.body.style.overflow = "hidden"
-        } else {
-            document.body.style.overflow = "auto"
-        }
+        document.body.style.overflow = showVideo ? "hidden" : "auto";
+        return () => {
+            document.body.style.overflow = "auto";
+        };
     }, [showVideo]);
 
     useEffect(() => {
-        dispatch(fetchReels()).unwrap()
+        dispatch(fetchReels());
     }, [dispatch]);
 
     return (
@@ -70,9 +71,9 @@ const KojaroVideos = () => {
                             }}
                         >
                             {
-                                reels.map((reel) => (
+                                reels.map((reel,index) => (
                                     <SwiperSlide key={reel._id}>
-                                        <div onClick={playVideoHandle} className=" h-61.75 rounded-sm block bg-cover bg-no-repeat relative cursor-pointer"
+                                        <div onClick={() => playVideoHandle(index)} className=" h-61.75 rounded-sm block bg-cover bg-no-repeat relative cursor-pointer"
                                             style={{ backgroundImage: `url(${reel.poster})` }}
                                         >
                                             <div className="absolute top-2.5 right-2.5">
@@ -102,6 +103,7 @@ const KojaroVideos = () => {
                 <VideoPlayer
                     closeVideo={() => setShowVideo(false)}
                     shortVideo={reels}
+                    initialIndex={activeIndex}
                 />
             }
         </>
