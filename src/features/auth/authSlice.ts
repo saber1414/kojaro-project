@@ -2,16 +2,23 @@ import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { User } from "@/types/user";
 import axios, { AxiosError } from "axios";
 
+export type AuthStatus =
+    | "checking"
+    | "authenticated"
+    | "unauthenticated"
+    | "error";
+
 export interface AuthState {
     user: User | null;
     token: string | null;
     isLoading: boolean;
     isAuthenticated: boolean;
+    authStatus: AuthStatus;
     error: string | null;
     step: "request" | "verify" | "setPassword" | "complete";
     identifier: string | null;
     isNewUser: boolean;
-    needsPassword: boolean
+    needsPassword: boolean;
 };
 
 const initialState: AuthState = {
@@ -19,6 +26,7 @@ const initialState: AuthState = {
     token: null,
     isLoading: false,
     isAuthenticated: false,
+    authStatus: "checking",
     error: null,
     step: "request",
     identifier: null,
@@ -57,7 +65,7 @@ export const verifyOTP = createAsyncThunk("auth/loginWithPassword", async ({ ide
 
 export const setPassword = createAsyncThunk("auth/setPassword", async (password: string, { rejectWithValue }) => {
     try {
-        const response = await axios.post("/api/auth/set-passwprd", { password });
+        const response = await axios.post("/api/auth/set-password", { password });
         return response.data;
     } catch (error: any) {
         const axiosError = error as AxiosError<any>;
@@ -74,20 +82,29 @@ export const loginWithGoogle = createAsyncThunk("auth/loginWithGoogle", async (_
     }
 });
 
+
 export const getCurrentUser = createAsyncThunk("auth/getCurrentUser", async (_, { rejectWithValue }) => {
     try {
-        const response = await axios.get('/api/auth/me', {
+        const response = await axios.get("/api/auth/me", {
             withCredentials: true,
         });
+
         return response.data;
-    } catch (error: any) {
+
+    } catch (error) {
         const axiosError = error as AxiosError<any>;
+
         if (axiosError.response?.status === 401) {
-            return rejectWithValue(null);
+            return rejectWithValue("UNAUTHORIZED");
         }
-        return rejectWithValue(axiosError.response?.data?.message || 'خطا در دریافت اطلاعات کاربر');
+
+        return rejectWithValue(
+            axiosError.response?.data?.message ||
+            "خطا در دریافت اطلاعات کاربر"
+        );
     }
 });
+
 
 export const logout = createAsyncThunk("auth/logout", async (_, { rejectWithValue }) => {
     try {
@@ -125,7 +142,7 @@ const authSlice = createSlice({
     initialState,
     reducers: {
         clearError: (state) => {
-            state.error || null
+            state.error = null;
         },
         resetAuth: (state) => {
             state.step = "request";
@@ -237,18 +254,29 @@ const authSlice = createSlice({
             })
             .addCase(getCurrentUser.pending, (state) => {
                 state.isLoading = true;
+                state.authStatus = "checking";
                 state.error = null;
             })
+
             .addCase(getCurrentUser.fulfilled, (state, action) => {
                 state.isLoading = false;
                 state.user = action.payload.data;
                 state.isAuthenticated = true;
+                state.authStatus = "authenticated";
                 state.error = null;
             })
-            .addCase(getCurrentUser.rejected, (state) => {
+
+            .addCase(getCurrentUser.rejected, (state, action) => {
                 state.isLoading = false;
-                state.user = null;
-                state.isAuthenticated = false;
+
+                if (action.payload === null) {
+                    state.user = null;
+                    state.isAuthenticated = false;
+                    state.authStatus = "unauthenticated";
+                } else {
+                    state.authStatus = "error";
+                    state.error = action.payload as string;
+                }
             });
     },
 });

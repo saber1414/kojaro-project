@@ -1,5 +1,4 @@
 "use client";
-
 import React, { useState } from "react";
 
 type Role = "author" | "user" | "moderator";
@@ -46,7 +45,7 @@ const ChangeRole = ({ currentRole, onConfirm, onCancel, loading }: ChangeRolePro
         >
             <div
                 onClick={(e) => e.stopPropagation()}
-                className="w-[40%] p-4 bg-gray-50 mx-auto absolute top-[10%] right-0 left-0 flex flex-col"
+                className="w-[40%] p-4 bg-gray-50 dark:bg-dark mx-auto absolute top-[10%] right-0 left-0 flex flex-col"
             >
                 <div className="flex items-center justify-between">
                     <div className="flex items-center">
@@ -71,7 +70,7 @@ const ChangeRole = ({ currentRole, onConfirm, onCancel, loading }: ChangeRolePro
                         <label className="text-[14px] mb-4">نقش جدید</label>
                         <button
                             type="button"
-                            className="bg-white rounded-sm px-4 border h-10 border-gray-200 cursor-pointer relative text-start"
+                            className="bg-white dark:bg-dark2 rounded-sm px-4 border h-10 border-gray-200 cursor-pointer relative text-start"
                             onClick={() => setIsOpenMenu((v) => !v)}
                         >
                             <div className="flex items-center justify-between">
@@ -93,10 +92,10 @@ const ChangeRole = ({ currentRole, onConfirm, onCancel, loading }: ChangeRolePro
                             </div>
                             {isOpenMenu && (
                                 <div
-                                    className="bg-white border z-20 border-gray-200 rounded-sm p-2 absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg"
+                                    className="bg-white dark:bg-dark dark:border-gray-400 border z-20 border-gray-200 rounded-sm p-2 absolute right-0 left-0 top-[calc(100%+4px)] shadow-lg"
                                     onClick={(e) => e.stopPropagation()}
                                 >
-                                    <div className="flex items-center border border-gray-200 rounded-sm px-4 bg-gray-100">
+                                    <div className="flex items-center border border-gray-200 rounded-sm px-4 bg-gray-100 dark:bg-dark2 dark:border-gray-400">
                                         <input
                                             type="text"
                                             value={roleSearch}
@@ -116,9 +115,9 @@ const ChangeRole = ({ currentRole, onConfirm, onCancel, loading }: ChangeRolePro
                                                         setIsOpenMenu(false);
                                                         setRoleSearch("");
                                                     }}
-                                                    className={`hover:bg-gray-200 h-8 pr-2 flex items-center rounded-sm cursor-pointer text-[13px] ${
+                                                    className={`hover:bg-gray-200 dark:hover:bg-dark2 h-8 pr-2 flex items-center rounded-sm cursor-pointer text-[13px] ${
                                                         selectedRole === item.value
-                                                            ? "bg-gray-100 font-bold"
+                                                            ? "bg-gray-100 font-bold dark:bg-dark2"
                                                             : ""
                                                     }`}
                                                 >

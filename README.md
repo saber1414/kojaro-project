@@ -1,36 +1,295 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌍 Kojaro | کجارو
 
-## Getting Started
+![پوستر 1](/public/images/professional-marketing-poster.jpg)
+![پوستر 2](/public/images/Untitled.jpg)
 
-First, run the development server:
+## 📦 نصب و راه‌اندازی
+
+اول از همه پیکج های مورد نیاز رو نصب می کنیم با
+
+```bash
+npm instal
+```
+
+جهت اجرای پروزه از دستور
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+## * جهت دانلود و نصب فایل های دیتابیس mongodb به آدرس زیر مراجه نمایید*
+
+[برای دانلود روی این لینک کلیک کنید](https://github.com/saber1414/kojaro-db)
+
+## 📌 درباره پروژه
+
+**کجارو (Kojaro)** یک پلتفرم محتوایی با محوریت گردشگری و سفر است که با هدف ارائه تجربه‌ای مدرن، سریع و کاربرپسند برای مطالعه و انتشار مطالب گردشگری توسعه داده شده است.
+
+این پروژه با استفاده از تکنولوژی‌های روز توسعه وب ساخته شده و شامل صفحات متنوع، سیستم مدیریت محتوا، پنل مدیریت، پنل کاربری و امکانات کاربردی برای مدیریت مقالات و دسته‌بندی‌ها است.
+
+تمرکز اصلی در توسعه کجارو بر موارد زیر بوده است:
+
+- طراحی رابط کاربری مدرن و حرفه‌ای
+- تجربه کاربری مناسب و ساده
+- معماری ساختاریافته و توسعه‌پذیر
+- مدیریت متمرکز اطلاعات با Redux Toolkit
+- طراحی واکنش‌گرا برای دستگاه‌های مختلف
+- پیاده‌سازی قابلیت‌های مدیریتی و تعاملی
+
+## ✨ امکانات و قابلیت‌ها
+
+### 🎨 رابط کاربری و طراحی
+
+- طراحی مدرن و کاملاً فارسی (RTL)
+- پشتیبانی از زبان فارسی و فونت‌های مناسب
+- قابلیت تغییر تم روشن و تاریک (Light / Dark Mode)
+- طراحی واکنش‌گرا برای موبایل، تبلت و دسکتاپ
+- صفحات متنوع با تجربه کاربری یکپارچه
+- کامپوننت‌های قابل استفاده مجدد
+- رابط کاربری بهینه و ساختاریافته
+
+### 📰 سیستم مدیریت مقالات
+
+- ایجاد، ویرایش و حذف مقالات
+- مدیریت وضعیت انتشار مقالات
+- نمایش مقالات جدید و منتخب
+- دسته‌بندی مقالات
+- پشتیبانی از دسته‌بندی‌های والد و زیرمجموعه
+- جستجو و فیلتر مقالات
+- مرتب‌سازی مقالات
+- صفحه‌بندی (Pagination)
+- نمایش اطلاعات نویسنده و جزئیات مقاله
+
+### 👤 سیستم کاربران و احراز هویت
+
+- ثبت‌نام و ورود کاربران
+- احراز هویت با کد یک‌بارمصرف ایمیل (OTP)
+- مدیریت اطلاعات حساب کاربری
+- مدیریت نقش‌ها و سطح دسترسی کاربران
+- پشتیبانی از نقش‌های مدیریتی و نویسندگی
+- مدیریت پروفایل کاربران
+
+### ❤️ امکانات تعاملی کاربران
+
+- سیستم بوکمارک و ذخیره مقالات
+- دنبال کردن نویسندگان
+- دنبال کردن دسته‌بندی‌ها
+- نمایش تعداد دنبال‌کنندگان
+- دریافت مقالات مرتبط با دنبال‌شده‌ها
+- سیستم واکنش به مقالات (Like / Dislike)
+
+### 📊 پنل مدیریت
+
+- داشبورد مدیریتی
+- نمایش آمار و اطلاعات کلی
+- مدیریت کاربران
+- مدیریت مقالات
+- مدیریت دسته‌بندی‌ها و زیر دسته‌ها
+- مدیریت تبلیغات
+- مدیریت محتوای منتشرشده
+- نمایش اطلاعات و گزارش‌های مدیریتی
+
+### 📢 سیستم تبلیغات
+
+- مدیریت تبلیغات
+- نمایش تبلیغات بر اساس موقعیت مشخص
+- فعال و غیرفعال کردن تبلیغات
+- نمایش تبلیغات در بخش‌های مختلف سایت
+
+### 🚀 بهینه‌سازی و عملکرد
+
+- استفاده از TypeScript برای افزایش امنیت نوع داده‌ها
+- مدیریت وضعیت متمرکز با Redux Toolkit
+- ساختار کامپوننتی و قابل توسعه
+- استفاده از قابلیت‌های Next.js
+- طراحی مناسب برای دستگاه‌های مختلف
+- ساختار مناسب برای توسعه و نگهداری پروژه
+
+---
+
+## 🖥️ پیش‌نمایش صفحات پروژه
+
+### صفحه اصلی و رابط کاربری
+
+\<p align="center">
+&#x20; \<img src="./public/images/kojaro-preview\.webp" alt="Kojaro Main Preview" width="100%" />
+\</p>
+
+### پوستر معرفی امکانات پروژه
+
+\<p align="center">   \<img src="./public/images/kojaro-poster.webp" alt="Kojaro Promotional Poster" width="75%" /> \</p>
+
+---
+
+## 🛠️ تکنولوژی‌های استفاده‌شده
+
+| تکنولوژی           | کاربرد                            |
+| ------------------ | --------------------------------- |
+| Next.js            | فریم‌ورک اصلی پروژه               |
+| TypeScript         | تایپ‌گذاری و توسعه امن‌تر         |
+| Tailwind CSS       | طراحی و استایل‌دهی                |
+| Redux Toolkit      | مدیریت وضعیت برنامه               |
+| Axios              | ارتباط با API                     |
+| MongoDB            | پایگاه داده                       |
+| Mongoose           | مدیریت مدل‌ها و ارتباط با دیتابیس |
+| Next.js App Router | مسیریابی و ساختار صفحات           |
+
+---
+
+## 📁 ساختار کلی پروژه
+
+```text
+kojaro/
+│
+├── public/
+│   ├── images/
+│   ├── icons/
+│   └── fonts/
+│
+├── src/
+│   ├── app/
+│   │   ├── (auth)/
+│   │   ├── (dashboard)/
+│   │   ├── api/
+│   │   └── ...
+│   │
+│   ├── components/
+│   │   ├── common/
+│   │   ├── layout/
+│   │   └── ...
+│   │
+│   ├── features/
+│   │   ├── articles/
+│   │   ├── auth/
+│   │   ├── categories/
+│   │   ├── follows/
+│   │   └── ...
+│   │
+│   ├── models/
+│   ├── lib/
+│   ├── types/
+│   ├── utils/
+│   └── ...
+│
+├── package.json
+├── tsconfig.json
+├── tailwind.config.ts
+└── README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+*ساختار بالا یک نمای کلی پیشنهادی است؛ نام پوشه‌ها را با ساختار واقعی مخزن هماهنگ کن.*
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ⚙️ نصب و راه‌اندازی پروژه
 
-## Learn More
+### 1. دریافت سورس پروژه
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+git clone YOUR_REPOSITORY_URL
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. ورود به پوشه پروژه
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+cd kojaro
+```
 
-## Deploy on Vercel
+### 3. نصب وابستگی‌ها
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm install
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 4. تنظیم متغیرهای محیطی
+
+یک فایل با نام `.env.local` در ریشه پروژه ایجاد کنید و متغیرهای موردنیاز پروژه را در آن قرار دهید.
+
+نمونه:
+
+```env
+MONGODB_URI=
+JWT_SECRET=
+EMAIL_HOST=
+EMAIL_PORT=
+EMAIL_USER=
+EMAIL_PASS=
+```
+
+> نام متغیرها باید مطابق تنظیمات واقعی پروژه و فایل‌های پیکربندی آن باشد.
+
+### 5. اجرای پروژه در محیط توسعه
+
+```bash
+npm run dev
+```
+
+پس از اجرای موفق، پروژه از آدرس زیر قابل مشاهده خواهد بود:
+
+```text
+http://localhost:3000
+```
+
+### 6. ساخت نسخه نهایی
+
+```bash
+npm run build
+```
+
+### 7. اجرای نسخه Production
+
+```bash
+npm start
+```
+
+---
+
+## 🔐 امنیت و مدیریت دسترسی
+
+در توسعه کجارو، مدیریت دسترسی کاربران و کنترل درخواست‌های API از بخش‌های مهم معماری پروژه است.
+
+- اعتبارسنجی درخواست‌های ورودی
+- بررسی احراز هویت کاربران
+- کنترل سطح دسترسی بر اساس نقش کاربری
+- محافظت از مسیرهای مدیریتی
+- مدیریت خطاهای ارتباط با API
+- جلوگیری از عملیات تکراری در بخش‌های تعاملی
+
+---
+
+## 📱 طراحی واکنش‌گرا
+
+رابط کاربری کجارو برای نمایش صحیح در اندازه‌های مختلف صفحه طراحی شده است.
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile
+
+---
+
+## 🔮 توسعه‌های آینده
+
+- تکمیل سیستم واکنش به مقالات
+- توسعه سیستم اعلان‌ها
+- توسعه ابزارهای تحلیل و آمار
+- بهبود سیستم جستجوی پیشرفته
+- توسعه امکانات شخصی‌سازی پنل کاربری
+- گسترش امکانات مدیریت محتوا
+
+---
+
+## 👨‍💻 توسعه‌دهنده
+
+**Kojaro Project**
+
+توسعه‌یافته با ❤️ و تکنولوژی‌های مدرن وب.
+
+---
+
+\<p align="center">
+&#x20; \<strong>کجارو؛ تجربه‌ای متفاوت از دنیای گردشگری و سفر 🌍\</strong>
+\</p>
+
+\<p align="center">
+&#x20; اگر این پروژه برای شما مفید بود، از طریق ⭐ به آن امتیاز دهید.
+\</p>

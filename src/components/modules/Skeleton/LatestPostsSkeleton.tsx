@@ -18,7 +18,7 @@ const LatestPostsSkeleton = () => {
                     </div>
                 </div>
                 <div className='sm:w-35 w-full sm:h-35 h-full'>
-                    <span className='w-[inherit] h-[inherit] rounded-lg block bg-gray-300 dark:bg-dark2'></span>
+                    <span className='w-[inherit] h-[inherit] rounded-lg block bg-gray-300 dark:bg-dark'></span>
                 </div>
             </div>
         ))
