@@ -185,7 +185,7 @@ kojaro/
 ### 1. دریافت سورس پروژه
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone git@github.com:saber1414/kojaro-project.git
 ```
 
 ### 2. ورود به پوشه پروژه
@@ -207,12 +207,24 @@ npm install
 نمونه:
 
 ```env
-MONGODB_URI=
-JWT_SECRET=
-EMAIL_HOST=
-EMAIL_PORT=
-EMAIL_USER=
-EMAIL_PASS=
+MONGODB_URL
+JWT_SECRET
+NEXTAUTH_URL
+NEXTAUTH_SECRET
+GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET
+SMTP_HOST
+SMTP_PORT
+SMTP_SECURE
+EMAIL_USER
+EMAIL_PASS
+CLOUDINARY_CLOUD_NAME
+CLOUDINARY_API_KEY
+CLOUDINARY_API_SECRET
+KAVENEGAR_API_KEY
+NODE_ENV
+NEXT_PUBLIC_API_URL
+API_URL
 ```
 
 > نام متغیرها باید مطابق تنظیمات واقعی پروژه و فایل‌های پیکربندی آن باشد.
@@ -286,10 +298,10 @@ npm start
 
 ---
 
-\<p align="center">
-&#x20; \<strong>کجارو؛ تجربه‌ای متفاوت از دنیای گردشگری و سفر 🌍\</strong>
-\</p>
+<p align="center">
+<strong>کجارو؛ تجربه‌ای متفاوت از دنیای گردشگری و سفر 🌍</strong> 
+</p>
 
-\<p align="center">
+<p align="center">
 &#x20; اگر این پروژه برای شما مفید بود، از طریق ⭐ به آن امتیاز دهید.
-\</p>
+</p>
