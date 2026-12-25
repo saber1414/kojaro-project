@@ -1,6 +1,11 @@
 import Aside from '@/components/modules/AdminPanel/Aside/Aside';
 import Header from '@/components/modules/AdminPanel/Header/Header';
 import BannersList from '@/components/templates/AdminPanel/banners/banners';
+import { Metadata } from 'next';
+
+export const metadata:Metadata = {
+    title: "پنل مدیریت | بنرها"
+};
 
 const Banners = () => {
   return (

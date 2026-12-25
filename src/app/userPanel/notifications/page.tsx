@@ -1,11 +1,13 @@
-"use client"
 import AdsAbove from '@/components/modules/AdsAbove/AdsAbove';
 import MobileNavbar from '@/components/modules/Header/MobileNavbar';
 import Navbar from '@/components/modules/Header/Navbar';
 import Profile from '@/components/modules/UserPandel/Profile';
 import NotificationsBox from '@/components/templates/UserPanel/Notifications/NotificationsBox';
-import Link from 'next/link';
-import React from 'react'
+import { Metadata } from 'next'
+
+export const metadata:Metadata = {
+    title: "پنل کاربری"
+};
 
 const Notifications = () => {
     return (

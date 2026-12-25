@@ -4,6 +4,11 @@ import MobileNavbar from '@/components/modules/Header/MobileNavbar'
 import Navbar from '@/components/modules/Header/Navbar'
 import Profile from '@/components/modules/UserPandel/Profile'
 import SettingsBox from '@/components/templates/UserPanel/Settings/SettingsBox'
+import { Metadata } from 'next'
+
+export const metadata:Metadata = {
+    title: "پنل کاربری"
+};
 
 const Settings = () => {
     return (

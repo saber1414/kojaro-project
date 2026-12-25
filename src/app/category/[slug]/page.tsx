@@ -8,6 +8,41 @@ import HeadCategory from '@/components/templates/Categories/HeadCategory'
 import Advertisement from '@/components/templates/Index/Advertisement/Advertisement'
 import AdvertisementMobile from '@/components/templates/Index/Advertisement/AdvertisementMobile'
 import Special from '@/components/templates/Index/Special/Special'
+import { Metadata } from 'next'
+
+type Props = {
+    params: Promise<{ slug: string }>
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { slug } = await params;
+
+    try {
+        const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
+        const url = `${baseUrl}/api/categories/${slug}`;
+
+        const response = await fetch(url, { cache: "no-store" });
+
+        if (!response.ok) {
+            console.error("API responded with status:", response.status);
+            throw new Error(`HTTP ${response.status}`);
+        };
+
+        const data = await response.json();
+
+        if (data.success && data.data?.name) {
+            return {
+                title: `${data.data.name} - کجارو`,
+            };
+        };
+    } catch (err) {
+        console.error('❌ Error in generateMetadata:', err);
+    };
+
+    return {
+        title: 'دسته بندی | پربازدیدترین رسانه گردشگری ایران',
+    };
+}
 
 const Category = () => {
     return (

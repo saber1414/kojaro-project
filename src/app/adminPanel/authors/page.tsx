@@ -1,7 +1,11 @@
 import Aside from '@/components/modules/AdminPanel/Aside/Aside'
 import Header from '@/components/modules/AdminPanel/Header/Header'
 import AuthorList from '@/components/templates/AdminPanel/usersList/authors'
-import React from 'react'
+import { Metadata } from 'next';
+
+export const metadata:Metadata = {
+    title: "پنل مدیریت | نویسندگان"
+};
 
 const Authors = () => {
   return (

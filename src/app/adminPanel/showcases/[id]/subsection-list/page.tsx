@@ -1,6 +1,11 @@
 import Aside from '@/components/modules/AdminPanel/Aside/Aside'
 import Header from '@/components/modules/AdminPanel/Header/Header'
 import SubsectionBox from '@/components/templates/AdminPanel/showcases/subsection/SubsectionBox';
+import { Metadata } from 'next';
+
+export const metadata:Metadata = {
+    title: "پنل مدیریت | لیست انتخابی"
+};
 
 const Subsection = () => {
     return (

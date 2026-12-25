@@ -1,7 +1,11 @@
 import Aside from '@/components/modules/AdminPanel/Aside/Aside';
 import Header from '@/components/modules/AdminPanel/Header/Header';
-
 import AdvertisementList from '@/components/templates/AdminPanel/advertisement/advertisement';
+import { Metadata } from 'next';
+
+export const metadata:Metadata = {
+    title: "پنل مدیریت | تبلیغات"
+};
 
 const Advertisement = () => {
     return (

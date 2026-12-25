@@ -1,8 +1,12 @@
-"use client"
 import AdsAbove from '@/components/modules/AdsAbove/AdsAbove'
 import MobileNavbar from '@/components/modules/Header/MobileNavbar'
 import Navbar from '@/components/modules/Header/Navbar'
 import UserPanelBox from '@/components/templates/UserPanel/UserPanel'
+import { Metadata } from 'next'
+
+export const metadata:Metadata = {
+    title: "پنل کاربری"
+};
 
 const userPanel = () => {
     return (

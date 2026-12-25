@@ -1,5 +1,4 @@
 import ForgetPassBox from '@/components/templates/SignIn/ForgetPass'
-import React from 'react'
 
 const ForgetPass = () => {
   return (

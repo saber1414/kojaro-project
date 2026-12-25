@@ -1,6 +1,11 @@
 import Aside from '@/components/modules/AdminPanel/Aside/Aside'
 import Header from '@/components/modules/AdminPanel/Header/Header'
 import CommentsList from '@/components/templates/AdminPanel/comments/comments'
+import { Metadata } from 'next';
+
+export const metadata:Metadata = {
+    title: "پنل مدیریت | دیدگاه ها"
+};
 
 const Comments = () => {
     return (

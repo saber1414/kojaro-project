@@ -3,7 +3,11 @@ import MobileNavbar from '@/components/modules/Header/MobileNavbar';
 import Navbar from '@/components/modules/Header/Navbar';
 import Profile from '@/components/modules/UserPandel/Profile';
 import ActivitiesBox from '@/components/templates/UserPanel/Activities/ActivitiesBox';
-import React from 'react'
+import { Metadata } from 'next'
+
+export const metadata:Metadata = {
+    title: "پنل کاربری"
+};
 
 const Activities = () => {
   return (

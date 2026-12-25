@@ -5,6 +5,11 @@ import InformationBox from '@/components/templates/UserPanel/Settings/Informatio
 import Password from '@/components/templates/UserPanel/Settings/Information/Password';
 import Sponsor from '@/components/templates/UserPanel/Settings/Information/Sponsor';
 import Link from 'next/link';
+import { Metadata } from 'next'
+
+export const metadata:Metadata = {
+    title: "پنل کاربری"
+};
 
 const Information = () => {
     return (

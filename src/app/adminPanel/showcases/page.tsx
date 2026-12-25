@@ -1,6 +1,11 @@
 import Aside from '@/components/modules/AdminPanel/Aside/Aside'
 import Header from '@/components/modules/AdminPanel/Header/Header'
 import ShowcasesList from '@/components/templates/AdminPanel/showcases/showcases';
+import { Metadata } from 'next';
+
+export const metadata:Metadata = {
+    title: "پنل مدیریت | لیست انتخابی"
+};
 
 const Showcases = () => {
     return (

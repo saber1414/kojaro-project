@@ -1,6 +1,11 @@
 import Aside from '@/components/modules/AdminPanel/Aside/Aside'
 import Header from '@/components/modules/AdminPanel/Header/Header'
 import NotificationsList from '@/components/templates/AdminPanel/notifications/notifications';
+import { Metadata } from 'next';
+
+export const metadata:Metadata = {
+    title: "پنل مدیریت | اعلان ها"
+};
 
 const Notifications = () => {
     return (

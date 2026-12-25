@@ -1,5 +1,10 @@
 import Navbar from '@/components/modules/Header/Navbar'
 import SignInBox from '@/components/templates/SignIn/SignIn'
+import { Metadata } from 'next';
+
+export const metadata:Metadata = {
+    title: "ورود یا ثبت نام"
+};
 
 const SignIn = () => {
   return (

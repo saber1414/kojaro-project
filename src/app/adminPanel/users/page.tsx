@@ -1,6 +1,11 @@
 import Aside from '@/components/modules/AdminPanel/Aside/Aside';
 import Header from '@/components/modules/AdminPanel/Header/Header';
 import UserList from '@/components/templates/AdminPanel/usersList/users';
+import { Metadata } from 'next';
+
+export const metadata:Metadata = {
+    title: "پنل مدیریت | کاربران"
+};
 
 const Users = () => {
     return (

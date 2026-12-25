@@ -1,6 +1,11 @@
 import Aside from '@/components/modules/AdminPanel/Aside/Aside'
 import Header from '@/components/modules/AdminPanel/Header/Header'
 import CreateArticleTemp from '@/components/templates/AdminPanel/createArticle/createArticle'
+import { Metadata } from 'next';
+
+export const metadata:Metadata = {
+    title: "پنل مدیریت | مقالات"
+};
 
 const CreateArticle = () => {
   return (

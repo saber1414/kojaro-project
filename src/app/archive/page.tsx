@@ -5,6 +5,11 @@ import MobileNavbar from '@/components/modules/Header/MobileNavbar'
 import Navbar from '@/components/modules/Header/Navbar'
 import ArchiveBox from '@/components/templates/Archives/ArchiveBox'
 import Loading from '@/components/templates/Loading/Loading'
+import { Metadata } from 'next'
+
+export const metadata:Metadata = {
+    title: "مرور جدیدترین مطالب کجارو"
+}
 
 const Archive = () => {
     return (
@@ -26,4 +31,4 @@ const Archive = () => {
     )
 }
 
-export default Archive
+export default Archive;

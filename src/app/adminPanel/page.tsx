@@ -1,7 +1,11 @@
 import Aside from '@/components/modules/AdminPanel/Aside/Aside'
 import Header from '@/components/modules/AdminPanel/Header/Header'
 import Main from '@/components/modules/AdminPanel/Main/Main'
+import { Metadata } from 'next'
 
+export const metadata:Metadata = {
+    title: "پنل مدیریت"
+};
 
 const AdminPadel = () => {
     return (

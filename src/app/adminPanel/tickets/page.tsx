@@ -1,6 +1,11 @@
 import Aside from '@/components/modules/AdminPanel/Aside/Aside'
 import Header from '@/components/modules/AdminPanel/Header/Header'
 import TicketsList from '@/components/templates/AdminPanel/tickets/teckets';
+import { Metadata } from 'next';
+
+export const metadata:Metadata = {
+    title: "پنل مدیریت | تیکت ها"
+};
 
 const Tickets = () => {
     return (

@@ -2,6 +2,11 @@ import AdsAbove from '@/components/modules/AdsAbove/AdsAbove'
 import MobileNavbar from '@/components/modules/Header/MobileNavbar'
 import Navbar from '@/components/modules/Header/Navbar'
 import BookmarksTopics from '@/components/templates/UserPanel/BookmarksTopics/BookmarksTopics'
+import { Metadata } from 'next'
+
+export const metadata:Metadata = {
+    title: "پنل کاربری"
+};
 
 const bookmarks = () => {
   return (

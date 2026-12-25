@@ -2,6 +2,26 @@ import { Suspense } from "react";
 import MobileNavbar from '@/components/modules/Header/MobileNavbar'
 import Navbar from '@/components/modules/Header/Navbar'
 import SearchBox from '@/components/templates/Search/SearchBox'
+import { Metadata } from "next";
+
+type Props = {
+    searchParams: Promise<{ q?: string }>
+};
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+    const { q } = await searchParams;
+    const query = q?.trim();
+
+    if (query) {
+        return {
+            title: `جستوجو "${query}" - کجارو`
+        }
+    };
+
+    return {
+        title: 'جستجو | پربازدیدترین رسانه گردشگری ایران',
+    };
+};
 
 const Search = () => {
     return (
