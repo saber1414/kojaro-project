@@ -1,7 +1,12 @@
 # 🌍 Kojaro | کجارو
 
-![پوستر 1](/public/images/professional-marketing-poster.jpg)
-![پوستر 2](/public/images/Untitled.jpg)
+<p align="center">
+&#x20; <img src="./public/images/professional-marketing-poster.jpg" alt="Kojaro Main Preview" width="100%" />
+</p>
+
+### پوستر معرفی امکانات پروژه
+
+<p align="center"><img src="./public/images/Untitled.jpg" alt="Kojaro Promotional Poster" width="75%" /></p>
 
 ## 📦 نصب و راه‌اندازی
 
@@ -104,21 +109,6 @@ npm run dev
 - طراحی مناسب برای دستگاه‌های مختلف
 - ساختار مناسب برای توسعه و نگهداری پروژه
 
----
-
-## 🖥️ پیش‌نمایش صفحات پروژه
-
-### صفحه اصلی و رابط کاربری
-
-\<p align="center">
-&#x20; \<img src="./public/images/kojaro-preview\.webp" alt="Kojaro Main Preview" width="100%" />
-\</p>
-
-### پوستر معرفی امکانات پروژه
-
-\<p align="center">   \<img src="./public/images/kojaro-poster.webp" alt="Kojaro Promotional Poster" width="75%" /> \</p>
-
----
 
 ## 🛠️ تکنولوژی‌های استفاده‌شده
 
